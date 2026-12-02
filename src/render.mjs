@@ -149,8 +149,14 @@ ${pageScript ? `  <script type="module" src="${pageScript}"></script>\n` : ''}  
         </div>
         <nav class="desktop-nav" aria-label="${escape(t.primaryNav)}">
           ${desktopNav}
-          <a class="nav-trigger" href="${escape(destination('academy',lang))}">${escape(labels.academy)}</a>
-          <a class="nav-trigger" href="${escape(destination('icost',lang))}">${escape(labels.icost)}</a>
+          <a class="nav-trigger nav-link--wide" href="${escape(destination('academy',lang))}">${escape(labels.academy)}</a>
+          <a class="nav-trigger nav-link--wide" href="${escape(destination('icost',lang))}">${escape(labels.icost)}</a>
+          <div class="nav-item nav-item--compact">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="panel-training">${escape(labels.training)}${icon('down')}</button>
+            <div class="mega-panel mega-panel--training" id="panel-training" hidden>
+              <div class="container mega-panel__inner">${list(['academy', 'icost'])}</div>
+            </div>
+          </div>
           <a class="nav-trigger" href="${escape(destination('contacts',lang))}">${escape(labels.contacts)}</a>
         </nav>
       </div>

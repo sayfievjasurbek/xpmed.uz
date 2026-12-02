@@ -3,7 +3,7 @@ document.addEventListener('pointerdown',()=>{document.documentElement.dataset.in
 document.addEventListener('keydown',event=>{if(event.key==='Tab'||event.key.startsWith('Arrow')||['Home','End','PageUp','PageDown'].includes(event.key))document.documentElement.dataset.inputMode='keyboard';},{capture:true});
 const header = document.querySelector('.site-header');
 const desktopNav = header.querySelector('.desktop-nav');
-const desktopQuery = window.matchMedia('(min-width: 1051px)');
+const desktopQuery = window.matchMedia('(min-width: 1025px)');
 const mobileMenu = document.querySelector('#mobile-menu');
 const triggers = [...desktopNav.querySelectorAll(':scope > .nav-item > button[aria-controls]')];
 let activeTrigger;

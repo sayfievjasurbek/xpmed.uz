@@ -403,7 +403,8 @@ a.partner-card:hover .partner-card__more, a.partner-card:focus-visible .partner-
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   min-height: calc(var(--header-height) - 1px);
-  gap: 26px;
+  /* 64px of air between the logo and the first navigation item. */
+  gap: 26px 64px;
 }
 
 .header-side {
@@ -477,7 +478,24 @@ a.partner-card:hover .partner-card__more, a.partner-card:focus-visible .partner-
 .home-contact-strip h2 { margin:8px 0 0; }
 @media(max-width:800px){.info-story-grid,.info-contact-grid { grid-template-columns:1fr; }.info-story img { height:360px; }.info-stats .container { grid-template-columns:repeat(2,1fr); }.info-brand-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.info-map iframe { height:360px; }}
 @media(max-width:520px){.info-stats .container,.info-brand-grid { grid-template-columns:1fr; }.info-contacts dl { grid-template-columns:1fr; }.info-contacts dt { margin-top:10px; }.info-hero { min-height:300px; padding:96px 0 40px; }}
-.desktop-nav { display: flex; align-items: center; min-height: 44px; gap: clamp(28px, 4vw, 64px); }
+/* The navigation sits against the right edge of the container, so its last
+   item lines up with the search icon in the row above. */
+.desktop-nav { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; gap: 40px; }
+/* Above 1280px the Academy and ICOST links stand on their own; below it they
+   fold into one "Обучение и события" menu so the row never reaches the logo. */
+/* Scoped to the row, because the .nav-item rule below would otherwise win
+   on equal specificity and show both the folded menu and the two links. */
+.desktop-nav > .nav-item--compact { display: none; }
+@media (max-width: 1279px) {
+  .desktop-nav > .nav-link--wide { display: none; }
+  .desktop-nav > .nav-item--compact { display: flex; }
+  /* Folding the two links into one menu is not enough on its own: the
+     Russian labels still need the row to tighten as it approaches the
+     hamburger breakpoint, or "Контакты" and the search icon run off the
+     right edge. */
+  .desktop-nav { gap: clamp(24px, 1.9vw, 40px); }
+  .desktop-nav .nav-trigger { font-size: clamp(16px, 1.35vw, 18px); }
+}
 .nav-item { display: flex; }
 
 .nav-trigger {
@@ -488,7 +506,7 @@ a.partner-card:hover .partner-card__more, a.partner-card:focus-visible .partner-
   padding: 0;
   border: 0;
   background: var(--white);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 300;
   white-space: nowrap;
 }
@@ -693,7 +711,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--navy) 62%, transparent);
 
 .mobile-menu { display: none; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1024px) {
   :root { --header-height: 110px; --section-space: 80px; }
   /* No room to sit the utility links beside the logo once the navigation
      collapses, so they take their own row again and the logo spans both. */

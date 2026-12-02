@@ -49,7 +49,7 @@ test('Every page links to the academy from the navigation and the footer', async
   for (const [lang, home, route] of [['ru', 'dist/index.html', '/academy/'], ['en', 'dist/en/index.html', '/en/academy/']]) {
     const html = await fs.readFile(home, 'utf8');
     const label = lang === 'ru' ? 'Академия' : 'Academy';
-    assert.ok(html.includes(`class="nav-trigger" href="${route}">${label}`), `${lang}: top-level navigation link`);
+    assert.match(html, new RegExp(`class="nav-trigger[^"]*" href="${route}">${label}`), `${lang}: top-level navigation link`);
     assert.ok(html.split('<footer').pop().includes(`href="${route}"`), `${lang}: footer link`);
   }
   // And the route the navigation points at is in the sitemap.

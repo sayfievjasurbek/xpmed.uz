@@ -63,6 +63,7 @@ export default {
     specialties: 'Specialties',
     about: 'About',
     icost: 'ICOST',
+    training: 'Training & events',
     academy: 'Academy',
     contacts: 'Contacts',
     double: 'Double Medical Technology',
