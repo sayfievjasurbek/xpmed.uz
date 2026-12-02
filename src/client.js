@@ -124,3 +124,24 @@ if (revealing.length && 'IntersectionObserver' in window
     reveal.observe(section);
   }
 }
+
+// /brands: filter the partner cards by clinical area. The buttons are hidden
+// in the markup and unhidden here, so with no script every partner shows and
+// there is nothing dead to click.
+const partnerFilters = document.querySelector('[data-partner-filters]');
+if (partnerFilters) {
+  const buttons = [...partnerFilters.querySelectorAll('[data-partner-filter]')];
+  const cards = [...document.querySelectorAll('.partner-card[data-partner-areas]')];
+  partnerFilters.hidden = false;
+  for (const button of buttons) button.addEventListener('click', () => {
+    const area = button.dataset.partnerFilter;
+    for (const other of buttons) {
+      const active = other === button;
+      other.classList.toggle('is-active', active);
+      other.setAttribute('aria-pressed', String(active));
+    }
+    for (const card of cards) {
+      card.hidden = area !== 'all' && !card.dataset.partnerAreas.split(' ').includes(area);
+    }
+  });
+}

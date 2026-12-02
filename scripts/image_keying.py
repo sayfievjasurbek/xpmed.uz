@@ -62,20 +62,38 @@ def photograph(source, target, width: int, quality: int = 86) -> str:
 
 def logo(source, target, box=(420, 200)) -> str:
     image = Image.open(source).convert('RGBA')
-    # A PNG's own transparency is flattened onto white, not onto the black
-    # that convert('RGB') would leave behind.
-    flat = Image.new('RGB', image.size, (255, 255, 255))
-    flat.paste(image, (0, 0), image)
-    array = np.asarray(flat)
-    on_white = border_is_white(array)
-    alpha = background_alpha(array) if on_white else coloured_alpha(array)
-    rgba = Image.fromarray(np.dstack([array, alpha]), 'RGBA')
+    pixels = np.asarray(image)
+    source_alpha = pixels[:, :, 3]
+    opaque = pixels[source_alpha > 200][:, :3]
+    # Artwork that is itself white, on transparency, is left exactly as it
+    # is: flattening it onto white to key it would erase it, which is what
+    # happened to Boneunion's white wordmark. The test is deliberately strict
+    # - nearly every opaque pixel white - so that a logo merely sitting on a
+    # pale background still goes through the keying.
+    if (source_alpha < 250).mean() > 0.05 and len(opaque) and (opaque >= WHITE).all(axis=1).mean() > 0.95:
+        rgba = image
+        array = np.asarray(image)[:, :, :3]
+        keyed = 'alpha kept'
+    else:
+        # Otherwise flatten onto white - not the black convert('RGB') leaves -
+        # and key the background out.
+        flat = Image.new('RGB', image.size, (255, 255, 255))
+        flat.paste(image, (0, 0), image)
+        array = np.asarray(flat)
+        on_white = border_is_white(array)
+        alpha = background_alpha(array) if on_white else coloured_alpha(array)
+        rgba = Image.fromarray(np.dstack([array, alpha]), 'RGBA')
+        keyed = 'white keyed' if on_white else 'chroma keyed'
     bbox = rgba.getbbox()
     if bbox:
         rgba = rgba.crop(bbox)
     rgba.thumbnail(box, Image.LANCZOS)
     target.parent.mkdir(parents=True, exist_ok=True)
     rgba.save(target, 'WEBP', quality=94, method=6)
-    transparent = int((np.asarray(rgba)[:, :, 3] == 0).sum())
-    keyed = 'white keyed' if on_white else 'chroma keyed'
-    return f'{image.width}x{image.height} -> {rgba.width}x{rgba.height}, {keyed}, {transparent / (rgba.width * rgba.height) * 100:.0f}% transparent'
+    final = np.asarray(rgba)
+    visible = final[final[:, :, 3] > 40][:, :3]
+    # Whether the artwork is light tells the page whether to invert it on a
+    # white card, so the scripts report it rather than leaving it to guesswork.
+    tone = 'light artwork' if len(visible) and visible.mean() > 190 else 'dark artwork'
+    transparent = int((final[:, :, 3] == 0).sum())
+    return f'{image.width}x{image.height} -> {rgba.width}x{rgba.height}, {keyed}, {tone}, {transparent / (rgba.width * rgba.height) * 100:.0f}% transparent'

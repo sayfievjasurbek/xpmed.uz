@@ -67,6 +67,7 @@ Stylesheets follow the pages that need them: `styles.css` (shell, every page),
 | `content/products/<brand>/<slug>.json` | The authoritative product data, one file per system. |
 | `content/catalogs/`, `content/system.schema.json` | Catalog manifests and the record schema. |
 | `content/academy/` | XPMED Academy photographs and partner logos. Drop files in, run `scripts/prepare-academy-assets.py`; see its `README.md`. |
+| `content/partners.json` | The manufacturer partners: name, country, logo, areas, website, description. One record feeds the homepage section, /brands and About. |
 | `content/icost/` | XPMED ICOST artwork from xpmed-icost.com. Run `scripts/prepare-icost-assets.py` after changing it. |
 | `catalogs-source/` | The manufacturer PDFs imports are made from. See its `AGENTS.md`. |
 | `scripts/` | The reusable import pipeline, OCR, verification and the review server. |

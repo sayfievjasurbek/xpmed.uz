@@ -85,21 +85,27 @@ export function render(lang, t, year, products, scope, otherLanguage, system = n
   const areaPanels=areaKeys.map((area,index)=>{const members=products.filter(p=>p.area===area);const subs=clinicalAreas[area].subcategories.filter(sub=>members.some(p=>p.taxonomySubcategory===sub));const areaBrands=orderedBrands(members.map(p=>p.brand).filter(brand=>brand&&!['unassigned','unspecified'].includes(brand)));return `<section class="area-menu__panel" id="area-panel-${area}" role="tabpanel" aria-labelledby="area-tab-${area}"${index?' hidden':''}><header class="area-menu__header"><div><h3>${escape(taxonomyLabel(lang,area))}</h3><p>${escape(clinicalAreas[area].description[lang])}</p></div><small>${escape(productCount(lang,members.length))}</small></header><div class="area-menu__subcategories">${subs.map(sub=>{const count=members.filter(p=>p.taxonomySubcategory===sub).length;return `<a href="${escape(areaRoute(lang,area,sub))}"><span>${escape(taxonomyLabel(lang,sub))}</span><small>${escape(String(count))}</small></a>`}).join('')}</div><footer class="area-menu__footer"><div class="area-menu__brands"><span>${escape(lang==='ru'?'Бренды:':'Brands:')}</span>${areaBrands.map(brand=>brandChip(brand,area)).join('')}</div><a class="button area-menu__all" href="${escape(areaRoute(lang,area))}">${escape(lang==='ru'?'Все продукты раздела →':'All products in this area →')}</a></footer></section>`}).join('');
   const productMenu=`<div class="product-menu-shell"><div class="area-menu"><div class="area-menu__areas" role="tablist" aria-label="${escape(labels.products)}">${areaKeys.map((area,index)=>`<button id="area-tab-${area}" role="tab" aria-controls="area-panel-${area}" aria-selected="${!index}" tabindex="${index?'-1':'0'}">${areaIcon(area)}<span>${escape(taxonomyLabel(lang,area))}</span></button>`).join('')}</div><div class="area-menu__panels">${areaPanels}</div></div>${catalogLink()}</div>`;
   const mobileProductMenu=`<div class="mobile-area-menu">${areaKeys.map(area=>{const members=products.filter(p=>p.area===area),subs=clinicalAreas[area].subcategories.filter(sub=>members.some(p=>p.taxonomySubcategory===sub));return `<details><summary>${areaIcon(area)}<span>${escape(taxonomyLabel(lang,area))}</span><small>${escape(String(members.length))}</small>${icon('plus')}</summary><div><p>${escape(clinicalAreas[area].description[lang])}</p><ul class="link-list">${subs.map(sub=>{const count=members.filter(p=>p.taxonomySubcategory===sub).length;return `<li><a href="${escape(areaRoute(lang,area,sub))}"><span>${escape(taxonomyLabel(lang,sub))}</span><small>${escape(String(count))}</small></a></li>`}).join('')}</ul><a class="text-link" href="${escape(areaRoute(lang,area))}">${escape(lang==='ru'?'Все продукты раздела':'All products in this area')}${icon('circleArrow')}</a></div></details>`}).join('')}</div>${catalogLink()}`;
+  // A specialty with no published products behind it is left out of the
+  // menus: ENT is defined but not yet stocked.
+  const stockedSpecialties = specialties.filter(key => products.some(product => (product.specialty || []).includes(key)));
   const panelContent = (key) => key === 'products'
     ? productMenu
-    : list(key === 'specialties' ? specialties : about);
+    : list(key === 'specialties' ? stockedSpecialties : about);
 
+  // "Партнёры" is a plain link, not a dropdown, and sits between the
+  // products and specialties menus.
+  const partnersLink = (className) => `<a class="${className}" href="${escape(destination('partners-page', lang))}">${escape(labels['partners-page'])}${className === 'mobile-nav__link' ? icon('arrow') : ''}</a>`;
   const desktopNav = sections.map((key) => `<div class="nav-item">
     <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="panel-${key}">${escape(navigationLabels[key])}${icon('down')}</button>
     <div class="mega-panel mega-panel--${key}" id="panel-${key}" hidden>
       <div class="container mega-panel__inner">${panelContent(key)}</div>
     </div>
-  </div>`).join('');
+  </div>${key === 'products' ? partnersLink('nav-trigger') : ''}`).join('');
 
   const mobileNav = sections.map((key) => `<details name="mobile-sections">
     <summary>${escape(navigationLabels[key])}${icon('plus')}</summary>
     <div class="accordion-body">${key==='products'?mobileProductMenu:panelContent(key)}</div>
-  </details>`).join('');
+  </details>${key === 'products' ? partnersLink('mobile-nav__link') : ''}`).join('');
 
   const footerGroup = (key, keys) => `<div class="footer-nav__group">
     <p>${escape(navigationLabels[key])}</p>${list(keys)}
@@ -169,7 +175,7 @@ ${pageScript ? `  <script type="module" src="${pageScript}"></script>\n` : ''}  
         </div>
         <nav class="footer-nav" aria-label="${escape(t.footerNav)}">
           ${footerGroup('products', ['catalog', 'catalogs', 'brands', 'new'])}
-          ${footerGroup('specialties', specialties)}
+          ${footerGroup('specialties', stockedSpecialties)}
           ${footerGroup('about', about)}
         </nav>
       </div>

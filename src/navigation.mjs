@@ -31,7 +31,10 @@ const categoryDestinations = {
   needles: ['synimed', { q: 'cannula' }],
 };
 
-export const specialties = ['orthopedics', 'traumatology', 'spine', 'sports', 'surgery'];
+// ENT is listed here so a product tagged with it is filterable at once; the
+// menus leave out any specialty no published product carries, so it stays
+// out of sight until then.
+export const specialties = ['orthopedics', 'traumatology', 'spine', 'sports', 'surgery', 'ent'];
 
 export function destination(key, lang) {
   if (key === 'contacts') return homeRoute(lang) + 'contacts/';
@@ -45,6 +48,7 @@ export function destination(key, lang) {
   if (key === 'certificates' || key === 'clients') return homeRoute(lang) + 'about/#' + key;
   if (key === 'partners') return homeRoute(lang) + 'contacts/#partnership';
   if (key === 'company') return homeRoute(lang) + 'about/';
+  if (key === 'partners-page') return homeRoute(lang) + 'brands/';
   if (key === 'academy') return homeRoute(lang) + 'academy/';
   if (key === 'icost') return homeRoute(lang) + 'icost/';
   return homeRoute(lang) + 'contacts/';
@@ -56,7 +60,7 @@ export const brands = {
   synimed: ['cement', 'needles'],
 };
 
-export const about = ['company', 'academy', 'icost', 'certificates', 'clients', 'partners'];
+export const about = ['company', 'academy', 'icost', 'partners-page', 'certificates', 'clients', 'partners'];
 
 export const contact = {
   phones: [

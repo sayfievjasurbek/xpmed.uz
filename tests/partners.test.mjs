@@ -1,0 +1,96 @@
+// The manufacturer partners. One record each in content/partners.json feeds
+// the homepage section, /brands and the About page, so the tests are mostly
+// about those three agreeing, about a partner whose products the site does
+// not carry never linking to an empty catalog page, and about ENT being
+// defined as a specialty while staying out of the product menus.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {partners, partnerAreas, partnerHasProducts} from '../src/partners.mjs';
+import {specialties} from '../src/navigation.mjs';
+import {loadSystems, listing, legacyListing} from '../src/catalog-data.mjs';
+import {publicProductContent} from '../src/public-product-content.mjs';
+
+const read = path => fs.readFile('dist/' + path, 'utf8');
+const products = (await loadSystems()).filter(s => s.status === 'published')
+  .map(publicProductContent).map(listing).map(legacyListing);
+
+test('Every partner is on the homepage, on /brands and on About, in one order', async () => {
+  for (const [home, brands, about] of [['index.html', 'brands/index.html', 'about/index.html'],
+    ['en/index.html', 'en/brands/index.html', 'en/about/index.html']]) {
+    const pages = await Promise.all([read(home), read(brands), read(about)]);
+    for (const partner of partners) {
+      for (const [index, html] of pages.entries()) {
+        assert.ok(html.includes(partner.logo), `${[home, brands, about][index]}: ${partner.key} logo`);
+      }
+    }
+    // Same order everywhere, and nothing else slipped in.
+    const order = html => partners.map(p => [p.key, html.indexOf(p.logo)]).sort((a, b) => a[1] - b[1]).map(([key]) => key);
+    assert.deepEqual(order(pages[0]), partners.map(p => p.key), `${home}: order`);
+    assert.deepEqual(order(pages[1]), partners.map(p => p.key), `${brands}: order`);
+    assert.equal((pages[0].match(/class="partner-card"/g) || []).length, partners.length, `${home}: card count`);
+    assert.equal((pages[1].match(/class="partner-card partner-card--detailed"/g) || []).length, partners.length, `${brands}: card count`);
+  }
+});
+
+test('A partner with no products on the site never links to an empty catalog', async () => {
+  const html = await read('brands/index.html');
+  const stocked = partners.filter(partner => partnerHasProducts(partner, products)).map(p => p.key);
+  assert.deepEqual(stocked, ['double-medical', 'conmed', 'synimed', 'spinendos']);
+  for (const partner of partners) {
+    const card = html.slice(html.indexOf(`id="${partner.key}"`));
+    const action = card.slice(0, card.indexOf('</article>'));
+    if (stocked.includes(partner.key)) {
+      assert.ok(action.includes(`href="/catalog/${partner.brand === 'double' ? 'double-medical' : partner.brand}/"`), `${partner.key}: catalog link`);
+    } else {
+      assert.ok(action.includes('Продукция по запросу') && action.includes('href="/contacts/"'), `${partner.key}: sales link`);
+      // ... and no catalog page was generated for it either.
+      await assert.rejects(fs.access(`dist/catalog/${partner.key}/index.html`), `${partner.key} has an empty catalog page`);
+    }
+    assert.ok(action.includes(`href="${partner.website}" target="_blank" rel="noopener"`), `${partner.key}: manufacturer site`);
+  }
+});
+
+test('Areas, chips and the filter cover what the partners actually do', async () => {
+  const html = await read('brands/index.html');
+  for (const area of partnerAreas) assert.ok(html.includes(`data-partner-filter="${area}"`), `no filter chip for ${area}`);
+  assert.ok(html.includes('data-partner-filter="all"'));
+  // The filter row starts hidden: without script every partner is shown.
+  assert.match(html, /class="partner-filters"[^>]*hidden>/);
+  for (const partner of partners) {
+    assert.ok(html.includes(`data-partner-areas="${partner.areas.join(' ')}"`), `${partner.key}: areas`);
+    assert.ok(partner.areas.length, `${partner.key} has no areas`);
+  }
+  assert.deepEqual(partners.find(p => p.key === 'bonss').areas, ['spine', 'ent']);
+  assert.deepEqual(partners.find(p => p.key === 'boneunion').areas, ['trauma', 'spine']);
+});
+
+test('ENT is a specialty, and the menus list only specialties with products', async () => {
+  assert.ok(specialties.includes('ent'), 'ENT should be a known specialty');
+  // Six CONMED HALL items are tagged ENT, so the specialty is stocked and
+  // the menus show it. The rule is the mechanism, not the hard-coded list:
+  // every specialty the menu offers has to have products behind it.
+  const ent = products.filter(product => (product.specialty || []).includes('ent'));
+  assert.ok(ent.length > 0, 'nothing is tagged ENT any more');
+  for (const page of ['index.html', 'en/index.html']) {
+    const html = await read(page);
+    for (const specialty of specialties) {
+      const linked = html.includes(`specialty=${specialty}`);
+      const stocked = products.some(product => (product.specialty || []).includes(specialty));
+      assert.equal(linked, stocked, `${page}: ${specialty} is ${linked ? 'linked' : 'missing'} but ${stocked ? 'has' : 'has no'} products`);
+    }
+  }
+});
+
+test('"Партнёры" is in the main navigation and the footer, pointing at /brands', async () => {
+  for (const [page, route, label] of [['index.html', '/brands/', 'Партнёры'], ['en/index.html', '/en/brands/', 'Partners']]) {
+    const html = await read(page);
+    assert.ok(html.includes(`<a class="nav-trigger" href="${route}">${label}</a>`), `${page}: main menu link`);
+    assert.ok(html.split('<footer').pop().includes(`href="${route}"`), `${page}: footer link`);
+    // Between the products and specialties menus, as asked.
+    const navStart = html.indexOf('class="desktop-nav"');
+    const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
+    assert.ok(nav.indexOf('panel-products') < nav.indexOf(`href="${route}"`), `${page}: before products`);
+    assert.ok(nav.indexOf(`href="${route}"`) < nav.indexOf('panel-specialties'), `${page}: after specialties`);
+  }
+});

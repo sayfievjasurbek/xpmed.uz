@@ -18,6 +18,7 @@ import {legacyCategoryAreas} from './src/catalog-engine.js';
 import {existsSync} from 'node:fs';
 import {ACADEMY_IMAGES} from './src/academy-media.mjs';
 const ICOST_IMAGES = new URL('./public/images/icost/', import.meta.url);
+const PARTNER_IMAGES = new URL('./public/images/partners/', import.meta.url);
 
 // The public/catalogs/<brand>/<name>/source.pdf copies are byte-identical to the
 // originals in catalogs-source/, so only the originals are in version control.
@@ -181,6 +182,9 @@ await Promise.all([
   // The congress artwork, downloaded from xpmed-icost.com and normalised by
   // scripts/prepare-icost-assets.py.
   existsSync(ICOST_IMAGES) ? cp(ICOST_IMAGES, new URL('images/icost/', output), { recursive: true }) : null,
+  // Manufacturer-partner logos that are not part of the brand marks in
+  // src/assets; scripts/prepare-partner-assets.py writes them.
+  existsSync(PARTNER_IMAGES) ? cp(PARTNER_IMAGES, new URL('images/partners/', output), { recursive: true }) : null,
   cp(new URL('assets/', source), new URL('assets/', output), { recursive: true }),
 ]);
 

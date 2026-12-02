@@ -3,6 +3,7 @@ import {renderClients, renderCertificates} from './about-sections.mjs';
 import {brandCatalogRoute, contact, destination, socialLinks} from './navigation.mjs';
 import {orderedBrands} from './site-settings.mjs';
 import {renderBrandMark} from './brand-media.mjs';
+import {partners, partnerAreas, areaLabel, partnerProductLink, renderPartnerCard} from './partners.mjs';
 import {brandName} from './i18n/discovery.mjs';
 import {escape} from './html.mjs';
 
@@ -18,8 +19,23 @@ export function renderInfoPage(lang,t,products,scope,siteData={}) {
   const c=t.info,about=scope==='about-page',brandsPage=scope==='brands-page',notFound=scope==='not-found',title=notFound?c.notFoundTitle:about?c.aboutTitle:brandsPage?c.brandsPageTitle:c.contactsTitle,description=notFound?c.notFoundDescription:about?c.aboutDescription:brandsPage?c.brandsPageDescription:c.contactsDescription;
   if(notFound)return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">404</p><h1>${escape(title)}</h1><p>${escape(description)}</p><a class="button" href="${escape(destination('catalog',lang))}">${escape(c.notFoundAction)}</a></div></section>`;
   const social=Object.entries(socialLinks).map(([key,url])=>`<li>${url?`<a href="${escape(url)}" target="_blank" rel="noopener">${escape(t.platforms[key])}</a>`:`<span>${escape(t.platforms[key])} · ${escape(c.socialPending)}</span>`}</li>`).join('');
-  const brands=orderedBrands(products.map(p=>p.brand).filter(brand=>brand&&!['unassigned','unspecified'].includes(brand))).map(brand=>`<a class="logo-card info-brand" href="${escape(brandCatalogRoute(lang,brand))}" title="${escape(brandName(brand))}">${renderBrandMark(brand,brandName(brand),escape)}<span class="info-brand__go" aria-hidden="true">↗</span></a>`).join('');
-  if(brandsPage){const tiles=orderedBrands(products.map(p=>p.brand).filter(brand=>brand&&!['unassigned','unspecified'].includes(brand))).map(brand=>`<a class="brand-tile" href="${escape(brandCatalogRoute(lang,brand))}"><span class="brand-tile__mark">${renderBrandMark(brand,brandName(brand),escape)}</span><span>${escape(c.brandProducts)} ↗</span></a>`).join('');return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">XPMED</p><h1>${escape(title)}</h1><p>${escape(description)}</p></div></section><section class="section brands-page"><div class="container"><div class="brand-tile-grid">${tiles}</div></div></section>`;}
+  // The same seven manufacturers the homepage and /brands show, from
+  // content/partners.json, so the three lists cannot disagree.
+  const brands=partners.map(partner=>`<a class="logo-card info-brand" href="${escape(partnerProductLink(lang,t,partner,products).href)}" title="${escape(partner.name)}"><img src="${escape(partner.logo)}"${partner.light?' class="is-light-mark"':''} alt="${escape(partner.name)}" loading="lazy" decoding="async"><span class="info-brand__go" aria-hidden="true">↗</span></a>`).join('');
+  if(brandsPage){
+    // Every manufacturer, from content/partners.json - including the ones
+    // whose products the site does not carry, which link to the sales desk
+    // rather than to an empty catalog page.
+    const chips = [['all', c.partnersFilterAll ?? t.partners.filterAll], ...partnerAreas.map(area => [area, areaLabel(lang, t, area)])]
+      .map(([value, label], index) => `<button class="partner-filter${index ? '' : ' is-active'}" type="button" data-partner-filter="${escape(value)}" aria-pressed="${!index}">${escape(label)}</button>`).join('');
+    return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">XPMED</p><h1>${escape(title)}</h1><p>${escape(description)}</p></div></section>
+    <section class="section brands-page"><div class="container">
+      <div class="partner-filters" role="group" aria-label="${escape(t.partners.filterLabel)}" data-partner-filters hidden>${chips}</div>
+      <div class="partner-grid partner-grid--detailed">${partners.map((partner, index) =>
+        renderPartnerCard(lang, t, partner, products, {index, detailed: true})).join('')}</div>
+    </div></section>`;
+  }
+
   return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">XPMED</p><h1>${escape(title)}</h1><p>${escape(description)}</p></div></section>
   ${about?`<section class="info-story section"><div class="container info-story-grid"><div><p class="eyebrow">XPMED</p><h2>${escape(c.storyTitle)}</h2><p>${escape(c.story)}</p></div><img src="/assets/home/mission-clinicians.webp" alt="${escape(t.homepage.mission.image)}" loading="lazy" decoding="async"></div></section>
   <section class="info-stats sp-dark hex-pattern"><div class="container">${['8+','7000+','500+','3'].map((value,i)=>`<div><strong>${value}</strong><span>${escape(c.stats[i])}</span>${i===3?'<small>USA · France · China</small>':''}</div>`).join('')}</div></section>

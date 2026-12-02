@@ -6,6 +6,7 @@ import { areaKeys, areaRoute, productCount, taxonomyLabel } from './clinical-tax
 import { orderedBrands } from './site-settings.mjs';
 import { brandName } from './i18n/discovery.mjs';
 import { brandMarks } from './brand-media.mjs';
+import { partners, renderPartnerCard } from './partners.mjs';
 
 const assets = '/assets/home/';
 const videoIds = ['E3vn7Gq2PFI', 'mHY8uwnrGh4'];
@@ -193,6 +194,17 @@ export function renderHomepage(lang, t, products) {
         ${brandBar}
         <div class="brand-lines">${brandLines}</div>
         ${grids}
+      </div>
+    </section>
+
+    <section class="home-partners" aria-labelledby="home-partners-title" data-reveal-section>
+      <div class="container">
+        <p class="eyebrow">${escape(t.partners.eyebrow)}</p>
+        <h2 id="home-partners-title">${escape(t.partners.homeTitle)}</h2>
+        <p class="home-partners__lead">${escape(t.partners.lead)}</p>
+        <div class="partner-grid">${partners.map((partner, index) =>
+          renderPartnerCard(lang, t, partner, products, {index})).join('')}</div>
+        ${textLink(destination('partners-page', lang), t.partners.all)}
       </div>
     </section>
 

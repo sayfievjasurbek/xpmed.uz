@@ -1,0 +1,95 @@
+{
+  "comment": "The manufacturers XPMED distributes. One record per partner, used by the homepage section, /brands and the About page, so the three lists cannot drift apart. 'brand' is the catalog key when the site carries that manufacturer's products; a partner without one shows 'Продукция по запросу' instead of a catalog link. 'areas' are clinical-taxonomy keys, and 'focus' overrides the chip label where the partnership is narrower than the area. Logos: src/assets/home for the marks the site already had, public/images/partners for the ones prepared by scripts/prepare-partner-assets.py.",
+  "order": ["double-medical", "conmed", "synimed", "spinendos", "bonss", "xishan", "boneunion"],
+  "partners": {
+    "double-medical": {
+      "name": "Double Medical",
+      "brand": "double",
+      "country": {"ru": "Китай", "en": "China"},
+      "logo": "/assets/home/brand-double.webp",
+      "light": true,
+      "areas": ["trauma", "joint-replacement", "sports-arthroscopy", "spine"],
+      "website": "https://www.double-medical.com/home_5.html",
+      "description": {
+        "ru": "Ортопедические импланты для травматологии, эндопротезирования и хирургии позвоночника.",
+        "en": "Orthopedic implants for trauma, joint replacement and spine surgery."
+      }
+    },
+    "conmed": {
+      "name": "CONMED",
+      "brand": "conmed",
+      "country": {"ru": "США", "en": "USA"},
+      "logo": "/assets/home/brand-conmed.webp",
+      "light": true,
+      "areas": ["sports-arthroscopy"],
+      "website": "https://www.conmed.com/",
+      "description": {
+        "ru": "Оборудование и инструменты для артроскопии и спортивной медицины.",
+        "en": "Equipment and instruments for arthroscopy and sports medicine."
+      }
+    },
+    "synimed": {
+      "name": "Synimed",
+      "brand": "synimed",
+      "country": {"ru": "Франция", "en": "France"},
+      "logo": "/assets/home/brand-synimed.webp",
+      "light": true,
+      "areas": ["bone-cements"],
+      "website": "https://www.synimed.com/",
+      "description": {
+        "ru": "Костные цементы Synicem и изделия для ортопедии и хирургии позвоночника.",
+        "en": "Synicem bone cements and devices for orthopedics and spine surgery."
+      }
+    },
+    "spinendos": {
+      "name": "SPINENDOS",
+      "brand": "spinendos",
+      "country": {"ru": "Германия", "en": "Germany"},
+      "logo": "/assets/home/brand-spinendos.webp",
+      "light": false,
+      "areas": ["spine"],
+      "focus": {"ru": "Эндоскопическая хирургия позвоночника", "en": "Endoscopic spine surgery"},
+      "website": "https://spinendos.com/",
+      "description": {
+        "ru": "Эндоскопы и инструменты для малоинвазивной хирургии позвоночника, Мюнхен.",
+        "en": "Endoscopes and instruments for minimally invasive spine surgery, Munich."
+      }
+    },
+    "bonss": {
+      "name": "BONSS",
+      "country": {"ru": "Китай", "en": "China"},
+      "logo": "/images/partners/bonss.webp",
+      "light": false,
+      "areas": ["spine", "ent"],
+      "website": "https://en.bonss.com.cn/",
+      "description": {
+        "ru": "Радиочастотные плазменные системы и инструменты для спинальной и ЛОР-хирургии, Тайчжоу.",
+        "en": "Radiofrequency plasma systems and instruments for spine and ENT surgery, Taizhou."
+      }
+    },
+    "xishan": {
+      "name": "Xishan",
+      "country": {"ru": "Китай", "en": "China"},
+      "logo": "/images/partners/xishan.webp",
+      "light": false,
+      "areas": ["spine", "ent"],
+      "website": "https://xishanmed.com/",
+      "description": {
+        "ru": "Хирургические силовые инструменты и эндоскопические системы, с 1999 года, Чунцин.",
+        "en": "Surgical power tools and endoscopy systems, since 1999, Chongqing."
+      }
+    },
+    "boneunion": {
+      "name": "Boneunion Medical",
+      "country": {"ru": "Китай", "en": "China"},
+      "logo": "/images/partners/boneunion.webp",
+      "light": true,
+      "areas": ["trauma", "spine"],
+      "website": "https://www.boneunionmedical.com/",
+      "description": {
+        "ru": "Пластины, интрамедуллярные системы, аппараты внешней фиксации и спинальные изделия, Сямынь.",
+        "en": "Plates, intramedullary nails, external fixators and spinal devices, Xiamen."
+      }
+    }
+  }
+}
