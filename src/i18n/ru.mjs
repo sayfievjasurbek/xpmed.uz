@@ -2,11 +2,13 @@ import catalog from './catalog-ru.mjs';
 import homepage from './home-ru.mjs';
 import info from './info-ru.mjs';
 import academy from './academy-ru.mjs';
+import icost from './icost-ru.mjs';
 
 export default {
   homepage,
   info,
   academy,
+  icost,
   catalog,
   utilityPartners: 'Партнерам',
   utilitySales: 'Связаться с отделом продаж',
@@ -47,6 +49,7 @@ export default {
     products: 'Продукция',
     specialties: 'Специальности',
     about: 'О нас',
+    icost: 'ICOST',
     academy: 'Академия',
     contacts: 'Контакты',
     double: 'Double Medical Technology',
