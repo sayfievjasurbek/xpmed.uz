@@ -7,7 +7,7 @@
       "brand": "double",
       "country": {"ru": "Китай", "en": "China"},
       "logo": "/assets/home/brand-double.webp",
-      "light": true,
+      "light": false,
       "areas": ["trauma", "joint-replacement", "sports-arthroscopy", "spine"],
       "website": "https://www.double-medical.com/home_5.html",
       "description": {
@@ -20,7 +20,7 @@
       "brand": "conmed",
       "country": {"ru": "США", "en": "USA"},
       "logo": "/assets/home/brand-conmed.webp",
-      "light": true,
+      "light": false,
       "areas": ["sports-arthroscopy"],
       "website": "https://www.conmed.com/",
       "description": {
@@ -33,7 +33,7 @@
       "brand": "synimed",
       "country": {"ru": "Франция", "en": "France"},
       "logo": "/assets/home/brand-synimed.webp",
-      "light": true,
+      "light": false,
       "areas": ["bone-cements"],
       "website": "https://www.synimed.com/",
       "description": {
@@ -83,7 +83,7 @@
       "name": "Boneunion Medical",
       "country": {"ru": "Китай", "en": "China"},
       "logo": "/images/partners/boneunion.webp",
-      "light": true,
+      "light": false,
       "areas": ["trauma", "spine"],
       "website": "https://www.boneunionmedical.com/",
       "description": {

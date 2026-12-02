@@ -14,10 +14,10 @@ centred on one canvas size, so every card shows the logo at the same scale.
 Certificates: a WebP thumbnail for the card, plus a single-page PDF so the
 existing PDF viewer can open it full screen with its own zoom controls.
 
-Brand wordmarks: same white-keying as the client logos, trimmed to the artwork
-and capped so no one mark towers over the others on the brand wall. These are
-full-colour logos, so brandMarks in src/brand-media.mjs records light: false
-and nothing inverts them.
+Brand wordmarks: keyed by scripts/image_keying.py, trimmed to the artwork and
+capped so no one mark towers over the others on the brand wall. They are the
+manufacturers' own full-colour marks, so brandMarks in src/brand-media.mjs
+records light: false and nothing inverts them.
 
 Usage: .venv-catalog/bin/python scripts/prepare-brand-assets.py
 """
@@ -26,26 +26,14 @@ from pathlib import Path
 
 from PIL import Image
 import numpy as np
-from scipy import ndimage
+
+from image_keying import background_alpha, logo as keyed_logo
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGO_CANVAS = (360, 150)      # every client card gets the same frame
 LOGO_CONTENT = (300, 112)     # artwork is contained inside this
 CERT_THUMB_WIDTH = 720        # portrait card thumbnail
 MARK_BOX = (560, 190)         # brand wordmarks are contained inside this
-WHITE = 243                   # a pixel at or above this on every channel is "white"
-
-
-def background_alpha(rgb: np.ndarray) -> np.ndarray:
-    """Alpha channel with border-connected white removed, interior white kept."""
-    near_white = (rgb >= WHITE).all(axis=2)
-    labels, count = ndimage.label(near_white)
-    if count == 0:
-        return np.full(rgb.shape[:2], 255, np.uint8)
-    border = set(labels[0, :]) | set(labels[-1, :]) | set(labels[:, 0]) | set(labels[:, -1])
-    border.discard(0)
-    background = np.isin(labels, list(border))
-    return np.where(background, 0, 255).astype(np.uint8)
 
 
 def normalise_logo(source: Path, target: Path) -> str:
@@ -80,21 +68,8 @@ def prepare_certificate(source: Path, thumb: Path, document: Path) -> str:
 
 
 def normalise_mark(source: Path, target: Path) -> str:
-    """Brand wordmark: key the white away, trim, cap the size, keep the colour."""
-    image = Image.open(source).convert('RGBA')
-    flat = Image.new('RGB', image.size, (255, 255, 255))
-    flat.paste(image, (0, 0), image)
-    rgb = np.asarray(flat)
-    rgba = Image.fromarray(np.dstack([rgb, background_alpha(rgb)]), 'RGBA')
-    box = rgba.getbbox()
-    if box:
-        rgba = rgba.crop(box)
-    rgba.thumbnail(MARK_BOX, Image.LANCZOS)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    rgba.save(target, 'WEBP', quality=94, method=6)
-    transparent = int((np.asarray(rgba)[:, :, 3] == 0).sum())
-    share = transparent / (rgba.width * rgba.height) * 100
-    return f'{image.width}x{image.height} -> {rgba.width}x{rgba.height}, {share:.0f}% transparent'
+    """Brand wordmark: key the backing away, trim, cap the size, keep colour."""
+    return keyed_logo(source, target, MARK_BOX)
 
 
 def main() -> int:

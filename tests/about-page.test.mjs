@@ -92,9 +92,13 @@ test('Registration dates are formatted per language, not pasted', async () => {
   assert.ok(!pages.ru.includes('2019-06-14') && !pages.en.includes('2019-06-14'), 'raw ISO dates must not reach the page');
 });
 
-test('White brand wordmarks are inverted on light cards, colour ones are not', async () => {
-  assert.equal(renderBrandMark('conmed', 'CONMED', s => s).includes('is-light-mark'), true);
-  assert.equal(renderBrandMark('spinendos', 'SPINENDOS', s => s).includes('is-light-mark'), false);
+test('Brand wordmarks are the colour files, and none of them is inverted', async () => {
+  // Every mark is the manufacturer's own colour artwork now, so nothing asks
+  // for the inversion; the rule and the flag stay for a mark that arrives
+  // white-on-transparent again, which renderBrandMark still handles.
+  for (const brand of Object.keys(brandMarks)) {
+    assert.equal(renderBrandMark(brand, brand, s => s).includes('is-light-mark'), false, `${brand} is still inverted`);
+  }
   assert.equal(renderBrandMark('nope', 'Nope', s => s), '<strong>Nope</strong>');
   for (const [brand, mark] of Object.entries(brandMarks)) {
     await fs.access(`src/assets${mark.file.replace('/assets', '')}`);

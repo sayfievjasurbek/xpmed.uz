@@ -1,11 +1,13 @@
-// Brand wordmarks. Most are white artwork drawn for a dark background, so on a
-// light card they have to be inverted; Spinendos is full colour and must not be.
-// renderBrandMark() is the only place that decides this.
+// Brand wordmarks, each the manufacturer's own full-colour mark. None of them
+// is inverted any more: the white-artwork versions that needed it have been
+// replaced with the colour ones. light stays in the shape because a future
+// mark may arrive white-on-transparent again, and renderBrandMark() is still
+// the only place that decides.
 export const brandMarks = {
-  double: {file: '/assets/home/brand-double.webp', light: true},
-  'double-medical': {file: '/assets/home/brand-double.webp', light: true},
-  conmed: {file: '/assets/home/brand-conmed.webp', light: true},
-  synimed: {file: '/assets/home/brand-synimed.webp', light: true},
+  double: {file: '/assets/home/brand-double.webp', light: false},
+  'double-medical': {file: '/assets/home/brand-double.webp', light: false},
+  conmed: {file: '/assets/home/brand-conmed.webp', light: false},
+  synimed: {file: '/assets/home/brand-synimed.webp', light: false},
   spinendos: {file: '/assets/home/brand-spinendos.webp', light: false},
   biotechni: {file: '/assets/home/brand-biotechni.webp', light: false},
   'ge-healthcare': {file: '/assets/home/brand-ge-healthcare.webp', light: false},
