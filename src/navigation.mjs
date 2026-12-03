@@ -50,7 +50,7 @@ export function destination(key, lang) {
   if (key === 'company') return homeRoute(lang) + 'about/';
   if (key === 'partners-page') return homeRoute(lang) + 'brands/';
   if (key === 'academy') return homeRoute(lang) + 'academy/';
-  if (key === 'icost') return homeRoute(lang) + 'icost/';
+  if (key === 'conferences') return homeRoute(lang) + 'conferences/';
   return homeRoute(lang) + 'contacts/';
 }
 
@@ -60,7 +60,7 @@ export const brands = {
   synimed: ['cement', 'needles'],
 };
 
-export const about = ['company', 'academy', 'icost', 'partners-page', 'certificates', 'clients', 'partners'];
+export const about = ['company', 'academy', 'conferences', 'partners-page', 'certificates', 'clients', 'partners'];
 
 export const contact = {
   phones: [

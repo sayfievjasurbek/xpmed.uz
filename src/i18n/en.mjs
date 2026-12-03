@@ -2,13 +2,13 @@ import catalog from './catalog-en.mjs';
 import homepage from './home-en.mjs';
 import info from './info-en.mjs';
 import academy from './academy-en.mjs';
-import icost from './icost-en.mjs';
+import conferences from './conferences-en.mjs';
 
 export default {
   homepage,
   info,
   academy,
-  icost,
+  conferences,
   catalog,
   utilityPartners: 'For partners',
   utilitySales: 'Contact sales',
@@ -62,7 +62,7 @@ export default {
     products: 'Products',
     specialties: 'Specialties',
     about: 'About',
-    icost: 'Conferences',
+    conferences: 'Conferences',
     training: 'Training & events',
     academy: 'Academy',
     contacts: 'Contacts',

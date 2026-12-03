@@ -24,7 +24,7 @@ test('The desktop row carries the seven items in order', async () => {
   }
 });
 
-test('Academy and ICOST exist both standalone and folded into one menu', async () => {
+test('Academy and Conferences exist both standalone and folded into one menu', async () => {
   for (const [page, label] of [['dist/index.html', 'Обучение и события'], ['dist/en/index.html', 'Training &amp; events']]) {
     const row = nav(await read(page));
     assert.equal((row.match(/nav-link--wide/g) || []).length, 2, `${page}: two standalone links`);
@@ -32,7 +32,7 @@ test('Academy and ICOST exist both standalone and folded into one menu', async (
     assert.ok(row.includes(label), `${page}: the folded menu is not labelled`);
     assert.ok(row.includes('aria-controls="panel-training"'), `${page}: the folded menu has no panel`);
     const panel = row.slice(row.indexOf('id="panel-training"'));
-    for (const route of page.includes('/en/') ? ['/en/academy/', '/en/icost/'] : ['/academy/', '/icost/']) {
+    for (const route of page.includes('/en/') ? ['/en/academy/', '/en/conferences/'] : ['/academy/', '/conferences/']) {
       assert.ok(panel.includes(`href="${route}"`), `${page}: the folded menu is missing ${route}`);
     }
   }

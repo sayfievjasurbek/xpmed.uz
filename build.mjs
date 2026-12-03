@@ -156,14 +156,14 @@ await writeFile(new URL('search-index.json', output), JSON.stringify(discovery.s
 const pages = Object.entries(translations).flatMap(([lang, t]) => {
   const alternate = lang === 'ru' ? 'en' : 'ru';
   const otherLanguage = { lang: alternate, t: translations[alternate] };
-  return [null, ...Object.keys(catalogSlugs), ...taxonomyScopes, 'library', 'about-page', 'contacts-page', 'brands-page', 'academy-page', 'icost-page', 'not-found'].map(async (scope) => {
-    const route = scope === 'icost-page' ? homeRoute(lang)+'icost/' : scope === 'academy-page' ? homeRoute(lang)+'academy/' : scope === 'about-page' ? homeRoute(lang)+'about/' : scope === 'contacts-page' ? homeRoute(lang)+'contacts/' : scope === 'brands-page' ? homeRoute(lang)+'brands/' : scope === 'not-found' ? homeRoute(lang)+'404/' : scope === 'library' ? homeRoute(lang) + 'catalogs/' : scope ? catalogRoute(lang, scope) : homeRoute(lang);
+  return [null, ...Object.keys(catalogSlugs), ...taxonomyScopes, 'library', 'about-page', 'contacts-page', 'brands-page', 'academy-page', 'conferences-page', 'not-found'].map(async (scope) => {
+    const route = scope === 'conferences-page' ? homeRoute(lang)+'conferences/' : scope === 'academy-page' ? homeRoute(lang)+'academy/' : scope === 'about-page' ? homeRoute(lang)+'about/' : scope === 'contacts-page' ? homeRoute(lang)+'contacts/' : scope === 'brands-page' ? homeRoute(lang)+'brands/' : scope === 'not-found' ? homeRoute(lang)+'404/' : scope === 'library' ? homeRoute(lang) + 'catalogs/' : scope ? catalogRoute(lang, scope) : homeRoute(lang);
     const directory = new URL('.' + route, output);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL('index.html', directory), render(lang, t, year, products, scope, otherLanguage, null, siteData));
     // Only catalog listings have a tile grid, and only those with more than one
     // page of products need the rest of the tiles as a separate fragment.
-    if(scope && !['library','about-page','contacts-page','brands-page','academy-page','icost-page','not-found'].includes(scope)){
+    if(scope && !['library','about-page','contacts-page','brands-page','academy-page','conferences-page','not-found'].includes(scope)){
       const scoped=products.filter(product=>filterScope(scope,product));
       const rest=renderCatalogTileArray(lang,t,scoped,otherLanguage).slice(24);
       if(rest.length)await writeFile(new URL('catalog-products.html',directory),rest.join(''));
@@ -173,7 +173,7 @@ const pages = Object.entries(translations).flatMap(([lang, t]) => {
 
 await Promise.all([
   ...pages,
-  ...['styles.css', 'homepage.css', 'catalog.css', 'home.js', 'catalog.js', 'client.js', 'system.css', 'system.js', 'catalog-selection.js', 'catalog-engine.js', 'discovery.css', 'discovery.js', 'pdf-viewer.js', 'academy.css', 'academy.js', 'icost.css']
+  ...['styles.css', 'homepage.css', 'catalog.css', 'home.js', 'catalog.js', 'client.js', 'system.css', 'system.js', 'catalog-selection.js', 'catalog-engine.js', 'discovery.css', 'discovery.js', 'pdf-viewer.js', 'academy.css', 'academy.js', 'conferences.css']
     .map((file) => copyFile(new URL(file, source), new URL(file, output))),
   cp(new URL('./public/images/brands/', import.meta.url), new URL('images/brands/', output), { recursive: true }),
   // Academy photographs and club logos, once content/academy/ has been
@@ -222,7 +222,7 @@ const routes = new Set();
 for (const lang of ['ru','en']) {
   routes.add(homeRoute(lang));
   for (const scope of Object.keys(catalogSlugs)) routes.add(catalogRoute(lang,scope));
-  for (const extra of ['catalogs/','about/','contacts/','brands/','academy/','icost/']) routes.add(homeRoute(lang)+extra);
+  for (const extra of ['catalogs/','about/','contacts/','brands/','academy/','conferences/']) routes.add(homeRoute(lang)+extra);
   for(const scope of taxonomyScopes)routes.add(catalogRoute(lang,scope));
   for (const system of systems) routes.add(systemRoute(system,lang));
 }
@@ -248,6 +248,27 @@ for(const [legacy,area] of Object.entries(legacyCategoryAreas)){
   oldRoutes.set('/en/catalog/'+brand+'/?category='+legacy,'/en/catalog/'+area+'/');
  }
 }
+// /icost/ was the congress page before it became the conferences page.
+// vercel.json answers it with a 301; this stub keeps the old address working
+// on any other host, and in the local preview server, which serves files only.
+for (const [from, to] of [['icost/', 'conferences/'], ['en/icost/', 'en/conferences/']]) {
+  const directory = new URL(from, output);
+  await mkdir(directory, {recursive: true});
+  await writeFile(new URL('index.html', directory), `<!doctype html>
+<html lang="${from.startsWith('en/') ? 'en' : 'ru'}">
+<head>
+<meta charset="utf-8">
+<title>XPMED</title>
+<link rel="canonical" href="https://www.xpmed.uz/${to}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=/${to}">
+</head>
+<body><p><a href="/${to}">/${to}</a></p></body>
+</html>
+`);
+  oldRoutes.set('/' + from, '/' + to);
+}
+
 await writeFile(new URL('_redirects',output),[...oldRoutes].filter(([from,to])=>from!==to).map(([from,to])=>`${from} ${to} 301`).join('\n')+'\n');
 console.log(`Built ${systems.length} published systems; drafts and admin excluded.`);
 

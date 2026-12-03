@@ -1,0 +1,245 @@
+/* XPMED conferences. Loaded only on /conferences/ and /en/conferences/. Everything moves on
+   CSS keyframes; the only script involved is the shared observer in
+   client.js, which adds .is-in to a [data-reveal-section] when it comes into
+   view and nothing else. */
+.conferences-page { --ease-spring: cubic-bezier(.16, 1, .3, 1); }
+
+/* ---------- hero ---------- */
+/* The hub header opens the page; each conference then gets its own band. */
+.conference-intro { padding: clamp(84px, 9vw, 132px) 0 clamp(64px, 7vw, 96px); }
+.conference-intro .eyebrow { color: var(--green); }
+.conference-intro h1 {
+  max-width: 20ch;
+  margin: 14px 0 0;
+  font-size: clamp(34px, 4.6vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+.conference-intro__text { max-width: 68ch; margin: 20px 0 0; font-size: clamp(16px, 1.7vw, 19px); color: color-mix(in srgb, var(--white) 82%, var(--navy)); }
+.conference-jump { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 28px; }
+.conference-jump a { color: var(--white); font-size: 16px; border-bottom: 1px solid color-mix(in srgb, var(--green) 60%, transparent); text-decoration: none; }
+.conference-jump a:hover { color: var(--green); }
+
+.conference-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(84px, 10vw, 140px) 0 clamp(64px, 8vw, 110px);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.conference-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.conference-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--night) 94%, transparent) 30%, color-mix(in srgb, var(--navy) 72%, transparent)),
+    radial-gradient(60% 70% at 85% 15%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 70%);
+}
+.conference-hero__inner { max-width: 820px; }
+.conference-hero .eyebrow { color: var(--green); }
+.conference-hero h2 {
+  margin: 14px 0 0;
+  font-size: clamp(44px, 7vw, 86px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.conference-hero__subtitle {
+  max-width: 24ch;
+  margin: 18px 0 0;
+  font-size: clamp(19px, 2.3vw, 28px);
+  font-weight: 300;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--white) 92%, var(--navy));
+}
+.conference-hero__motto {
+  margin: 16px 0 30px;
+  font-size: 15px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--green) 72%, var(--white));
+}
+.conference-hero .button { color: var(--white); }
+
+/* ---------- about ---------- */
+.conference-about h3, .conference-tracks h3, .conference-edition h3, .conference-partners h3 {
+  margin: 12px 0 18px;
+  max-width: 24ch;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 300;
+  line-height: 1.14;
+}
+.conference-about__intro { max-width: 70ch; font-size: clamp(17px, 1.8vw, 20px); font-weight: 300; }
+.conference-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: clamp(36px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.conference-points li { display: grid; gap: 8px; padding-top: 22px; border-top: 1px solid #DEE4E7; }
+.conference-point__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  border: 1px solid #DEE4E7;
+  color: var(--green);
+}
+.conference-point__icon svg { width: 23px; height: 23px; }
+.conference-points strong { font-weight: 500; }
+.conference-points span { color: var(--caption); }
+
+/* ---------- symposium tracks ---------- */
+.conference-tracks .eyebrow { color: var(--green); }
+.conference-track-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: clamp(28px, 3vw, 44px); }
+.conference-track {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid rgba(255, 255, 255, .1);
+  transition: border-color .45s var(--ease-spring);
+}
+.conference-track__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease-spring);
+}
+.conference-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--night) 35%, transparent) 20%, color-mix(in srgb, var(--night) 92%, transparent) 78%);
+}
+/* The thin rule becomes the brand gradient and the photograph eases in. */
+.conference-track:hover { border-image-source: var(--gradient); border-image-slice: 1; }
+.conference-track:hover .conference-track__photo { transform: scale(1.06); }
+.conference-track__body { padding: 28px 26px 30px; }
+.conference-track h4 { font-size: 24px; font-weight: 400; line-height: 1.2; }
+.conference-track p { margin: 10px 0 16px; font-size: 15px; color: rgba(255, 255, 255, .72); }
+.conference-track ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.conference-track li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .86);
+}
+.conference-track li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 12px;
+  height: 2px;
+  background: var(--gradient);
+}
+
+/* ---------- past edition ---------- */
+.conference-edition__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.conference-timeline { margin: 0; padding: 0; list-style: none; }
+.conference-timeline li {
+  position: relative;
+  padding: 4px 0 4px 28px;
+  border-left: 1px solid #DEE4E7;
+}
+.conference-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+.conference-timeline__ordinal {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.conference-timeline strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 400; }
+.conference-timeline p { margin: 10px 0 16px; max-width: 54ch; color: var(--caption); }
+.conference-timeline__links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.conference-timeline__links a {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 1px solid color-mix(in srgb, var(--green) 60%, transparent);
+}
+.conference-timeline__links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+.conference-edition__photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* ---------- partners ---------- */
+.conference-partners { overflow: hidden; }
+.conference-partners__head { margin-bottom: 40px; }
+.conference-partners__head p { max-width: 70ch; }
+.conference-partner img { max-width: 160px; max-height: 68px; }
+
+/* ---------- entrance ---------- */
+.conferences-page [data-reveal-section].js-reveal > .container,
+.conferences-page [data-reveal-section].js-reveal > .client-marquee { opacity: 0; }
+.conferences-page [data-reveal-section].js-reveal.is-in > .container,
+.conferences-page [data-reveal-section].js-reveal.is-in > .client-marquee {
+  animation: conference-in .75s var(--ease-spring) forwards;
+}
+.conferences-page [data-reveal-section].js-reveal.is-in > .client-marquee { animation-delay: .1s; }
+.conferences-page [data-reveal-section].js-reveal.is-in .conference-points li,
+.conferences-page [data-reveal-section].js-reveal.is-in .conference-track {
+  animation: conference-item-in .7s var(--ease-spring) backwards;
+}
+.conferences-page [data-reveal-section].js-reveal.is-in .conference-points li { animation-delay: calc(var(--point-index) * 90ms + 120ms); }
+.conferences-page [data-reveal-section].js-reveal.is-in .conference-track { animation-delay: calc(var(--track-index) * 110ms + 120ms); }
+@keyframes conference-in {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes conference-item-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1000px) {
+  .conference-points, .conference-track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conference-edition__grid { grid-template-columns: 1fr; }
+  .conference-edition__photo { aspect-ratio: 16 / 9; }
+  .conference-track { min-height: 400px; }
+}
+@media (max-width: 680px) {
+  .conference-points, .conference-track-grid { grid-template-columns: 1fr; }
+  .conference-track { min-height: 340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conferences-page [data-reveal-section].js-reveal > .container,
+  .conferences-page [data-reveal-section].js-reveal > .client-marquee,
+  .conferences-page [data-reveal-section].js-reveal.is-in .conference-points li,
+  .conferences-page [data-reveal-section].js-reveal.is-in .conference-track { opacity: 1; animation: none; }
+  .conference-track, .conference-track__photo { transition: none; }
+  .conference-track:hover .conference-track__photo { transform: none; }
+}
