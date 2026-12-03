@@ -24,12 +24,12 @@ test('Both ICOST routes are built with every section and the closing band', asyn
 });
 
 test('Every page links to ICOST from the navigation and the footer', async () => {
-  for (const [lang, home, route] of [['ru', 'dist/index.html', '/icost/'], ['en', 'dist/en/index.html', '/en/icost/']]) {
+  for (const [lang, home, route, label] of [['ru', 'dist/index.html', '/icost/', 'Конференции'], ['en', 'dist/en/index.html', '/en/icost/', 'Conferences']]) {
     const html = await fs.readFile(home, 'utf8');
-    assert.match(html, new RegExp(`class="nav-trigger[^"]*" href="${route}">ICOST`), `${lang}: top-level navigation link`);
+    assert.match(html, new RegExp(`class="nav-trigger[^"]*" href="${route}">${label}`), `${lang}: top-level navigation link`);
     assert.ok(html.split('<footer').pop().includes(`href="${route}"`), `${lang}: footer link`);
     // ICOST sits after the Academy in the navigation, as asked.
-    assert.ok(html.indexOf(`href="${route}">ICOST`) > html.indexOf(`href="${route.replace('icost', 'academy')}"`), `${lang}: order`);
+    assert.ok(html.indexOf(`href="${route}">${label}`) > html.indexOf(`href="${route.replace('icost', 'academy')}"`), `${lang}: order`);
   }
   const sitemap = await fs.readFile('dist/sitemap.xml', 'utf8');
   for (const route of ['/icost/', '/en/icost/']) assert.ok(sitemap.includes('https://www.xpmed.uz' + route), route);

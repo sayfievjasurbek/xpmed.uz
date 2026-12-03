@@ -62,7 +62,7 @@ export default {
     products: 'Products',
     specialties: 'Specialties',
     about: 'About',
-    icost: 'ICOST',
+    icost: 'Conferences',
     training: 'Training & events',
     academy: 'Academy',
     contacts: 'Contacts',

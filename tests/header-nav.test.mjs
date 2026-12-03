@@ -12,8 +12,8 @@ const read = path => fs.readFile(path, 'utf8');
 const nav = html => html.slice(html.indexOf('class="desktop-nav"'), html.indexOf('</nav>', html.indexOf('class="desktop-nav"')));
 
 test('The desktop row carries the seven items in order', async () => {
-  for (const [page, items] of [['dist/index.html', ['Продукция', 'Партнёры', 'Специальности', 'О нас', 'Академия', 'ICOST', 'Контакты']],
-    ['dist/en/index.html', ['Products', 'Partners', 'Specialties', 'About', 'Academy', 'ICOST', 'Contacts']]]) {
+  for (const [page, items] of [['dist/index.html', ['Продукция', 'Партнёры', 'Специальности', 'О нас', 'Академия', 'Конференции', 'Контакты']],
+    ['dist/en/index.html', ['Products', 'Partners', 'Specialties', 'About', 'Academy', 'Conferences', 'Contacts']]]) {
     const row = nav(await read(page));
     let cursor = -1;
     for (const item of items) {
