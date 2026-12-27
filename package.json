@@ -14,6 +14,10 @@
   "dependencies": {
     "@napi-rs/canvas": "0.1.100",
     "fuse.js": "7.5.0",
+    "image-size": "2.4.0",
     "pdfjs-dist": "5.4.624"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

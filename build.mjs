@@ -1,3 +1,4 @@
+import {writeMediaDimensions} from './scripts/write-image-dimensions.mjs';
 import {applyMediaDimensions,registerMediaDimensions,constrainImageMarkup} from './src/media-presentation.mjs';
 import {loadEditorialData,copyInnovationAssets} from './src/editorial-data.mjs';
 import {prepareCertificateAssets} from './src/certificate-assets.mjs';
@@ -110,7 +111,9 @@ if (translationKeys(ru).join('\n') !== translationKeys(en).join('\n')) {
   throw new Error('Russian and English must define the same translation keys.');
 }
 
-execSync(`${existsSync('.venv-catalog/bin/python')?'.venv-catalog/bin/python':'python3'} scripts/write-image-dimensions.py`,{stdio:'inherit'});
+const mediaMetadata=await writeMediaDimensions();
+console.log(`Presentation image dimensions ${Object.keys(mediaMetadata.dimensions).length}`);
+if(mediaMetadata.skipped.length)console.warn(`Skipped ${mediaMetadata.skipped.length} unreadable image assets.`);
 const systems = (await loadSystems()).filter(s => s.status === 'published').map(publicProductContent).map(applyMediaDimensions);
 assertPartnerCatalog(systems);
 const index = systems.map(listing);

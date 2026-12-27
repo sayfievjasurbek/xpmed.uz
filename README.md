@@ -10,8 +10,17 @@ pipeline and the review workflow. Read it before changing anything under
 
 ## Running it
 
+Use Node.js 24 (also pinned for Vercel). The production build requires only npm
+dependencies; Python/Pillow are not required for deployment.
+
 ```
-npm install
+npm ci
+```
+
+Python is only needed for catalog maintenance, image enhancement and the Python
+test suite:
+
+```
 python3 -m venv .venv-catalog
 .venv-catalog/bin/pip install -r scripts/requirements-catalog.txt
 ```
@@ -167,8 +176,8 @@ It preserves pre-change files under each asset's `_originals/quality-audit-befor
 uses a light unsharp mask and conservative paper cutout, and writes WebP q90.
 Do not overwrite that batch's baseline or processing log for a new audit.
 
-Builds regenerate `src/media-dimensions.json` from decoded files using
-`scripts/write-image-dimensions.py`; dimensions and display caps are applied to
+Builds regenerate `src/media-dimensions.json` from image headers using the
+Node-only `scripts/write-image-dimensions.mjs`; dimensions and display caps are applied to
 in-memory rendering copies. Product JSON and catalog numbers are never rewritten.
 
 The full native-original pass is `scripts/upscale-audited-native-images.py`
