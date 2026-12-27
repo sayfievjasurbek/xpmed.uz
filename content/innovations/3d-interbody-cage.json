@@ -1,0 +1,32 @@
+{
+  "name": {
+    "ru": "3D-печатный межтеловой кейдж из PEEK",
+    "en": "3D-printed PEEK interbody cage"
+  },
+  "text": {
+    "ru": "Межтеловой кейдж Double Medical из полиэфирэфиркетона (PEEK), изготовленный методом аддитивного производства.",
+    "en": "An interbody cage from Double Medical made from polyetheretherketone (PEEK) using additive manufacturing."
+  },
+  "image": "/editorial/innovations/3d-interbody-cage.webp",
+  "link": "/contacts/",
+  "order": 2,
+  "featured": false,
+  "draft": false,
+  "brand": "Double Medical",
+  "sourceUrl": "https://www.double-medical.com/nwdt/137.html",
+  "sourceImageUrl": "https://omo-oss-image.thefastimg.com/portal-saas/pg2024092719322562875/cms/image/54de377d-a71a-4be0-993a-f00610a5f82c.png",
+  "imageWidth": 2160,
+  "imageHeight": 2160,
+  "contact": true,
+  "catalogMatch": "No exact catalog match verified; contact XPmed.",
+  "imageEnhancement": {
+    "model": "realesrgan-x4plus",
+    "scale": 2,
+    "originalSize": [
+      1080,
+      1080
+    ],
+    "pipeline": "Official manufacturer photograph; 4x inference downsampled to 2x, light unsharp mask, source-alpha preservation and paper cutout, WebP q90. No generated product design."
+  },
+  "backgroundRemoval": "U2NET cutout, thin-shaft edge preservation, source compared visually"
+}

@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
 const read = path => fs.readFile('dist/' + path, 'utf8');
-const withBand = ['catalog/index.html', 'catalog/conmed/index.html', 'about/index.html', 'brands/index.html', 'academy/index.html',
-  'en/catalog/index.html', 'en/about/index.html', 'en/brands/index.html', 'en/academy/index.html'];
+const withBand = ['catalog/index.html', 'catalog/conmed/index.html', 'certificates/index.html', 'brands/index.html', 'academy/index.html',
+  'en/catalog/index.html', 'en/certificates/index.html', 'en/brands/index.html', 'en/academy/index.html'];
 const withoutBand = ['index.html', 'en/index.html', 'contacts/index.html', 'en/contacts/index.html', '404/index.html', 'catalogs/index.html'];
 
 test('The band closes every page that should have one, and no others', async () => {
@@ -23,13 +23,13 @@ test('The band closes every page that should have one, and no others', async () 
 });
 
 test('The band carries the sales copy, the button and the phone', async () => {
-  for (const [page, title, phone] of [['catalog/index.html', 'Не нашли нужный продукт?', '+998 95 476 66 60'],
-    ['en/catalog/index.html', 'Looking for a product you couldn’t find?', '+998 95 476 66 60']]) {
+  for (const [page, title, phone] of [['catalog/index.html', 'Не нашли нужный продукт?', '+998 99 794 66 60'],
+    ['en/catalog/index.html', 'Looking for a product you couldn’t find?', '+998 99 794 66 60']]) {
     const html = await read(page);
     const band = html.slice(html.indexOf('data-cta-band'));
     assert.ok(band.includes(title), `${page}: title`);
     assert.ok(band.includes('cta-band__action'), `${page}: button`);
-    assert.ok(band.includes('href="tel:+998954766660"') && band.includes(phone), `${page}: phone`);
+    assert.ok(band.includes('href="tel:+998997946660"') && band.includes(phone), `${page}: phone`);
     assert.ok(band.includes('class="eyebrow"'), `${page}: eyebrow`);
   }
 });

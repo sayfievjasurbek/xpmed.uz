@@ -1,3 +1,4 @@
+import '/events.js';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
@@ -109,38 +110,41 @@ if (brandBar) {
   });
 }
 
-const testimonials = document.querySelector('#testimonials-dialog');
-let activeVideo;
+import {startHeroSequence} from './hero-sequence.js';
+const hero = document.querySelector('[data-hero-sequence]');
+if (hero) startHeroSequence(hero);
 
-function stopVideo() {
-  if (!activeVideo) return;
-  const { frame, link } = activeVideo;
-  frame.replaceChildren(link);
-  activeVideo = undefined;
+const numbersSection = document.querySelector('.home-numbers');
+if (numbersSection && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  const format = new Intl.NumberFormat(document.documentElement.lang);
+  numbersSection.classList.add('js-numbers');
+  const counterObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      counterObserver.unobserve(target);
+      const count = target.querySelector('[data-home-count]');
+      const final = Number(count.dataset.homeCount);
+      const delay = Number(target.style.getPropertyValue('--number-index')) * 60;
+      const start = performance.now() + delay;
+      count.textContent = '0';
+      target.classList.add('is-in');
+      const frame = now => {
+        const progress = reducedMotion.matches ? 1 : Math.max(0,Math.min((now-start)/1600,1));
+        count.textContent = format.format(Math.round(final*(1-(1-progress)**3))).replace(/[,.\u00a0\u202f]/g,' ');
+        if (progress < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  }, {threshold:.3});
+  numbersSection.querySelectorAll('.number-tile').forEach(cell=>counterObserver.observe(cell));
 }
-
-document.querySelector('[data-open="testimonials-dialog"]').addEventListener('click', stopVideo);
-testimonials.addEventListener('close', stopVideo);
-
-for (const link of document.querySelectorAll('[data-testimonial]')) {
-  link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    stopVideo();
-    const frame = link.closest('[data-video-frame]');
-    const video = document.createElement('iframe');
-    const { testimonial, videoTitle, watchLabel } = link.dataset;
-    video.src = `https://www.youtube-nocookie.com/embed/${testimonial}?autoplay=1&hl=${document.documentElement.lang}`;
-    video.title = videoTitle;
-    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.allowFullscreen = true;
-    const watch = document.createElement('a');
-    watch.className = 'video-frame__fallback';
-    watch.href = link.href;
-    watch.textContent = watchLabel;
-    frame.replaceChildren(video, watch);
-    activeVideo = { frame, link };
-    video.focus();
-  });
+const partnerMap = document.querySelector('[data-partner-map]');
+if (partnerMap && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  partnerMap.classList.add('js-map');
+  const mapObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    partnerMap.classList.add('is-in');
+    mapObserver.disconnect();
+  }, {threshold: 0.2});
+  mapObserver.observe(partnerMap);
 }

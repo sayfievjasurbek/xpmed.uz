@@ -11,5 +11,32 @@
     "en": "SYNICEM medical devices for arthroplasty procedures"
   },
   "registeredAt": "2021-03-19",
-  "order": 3
+  "order": 3,
+  "category": "uzbekistan-registration",
+  "title": {
+    "ru": "Изделия медицинского назначения SYNICEM для операций по эндопротезированию",
+    "en": "SYNICEM medical devices for arthroplasty procedures"
+  },
+  "image": "/images/certificates/tbx-04262-03-21.webp",
+  "document": "/catalogs/certificates/tbx-04262-03-21/source.pdf",
+  "issuer": {
+    "ru": "Государственный центр экспертизы и стандартизации лекарственных средств, изделий медицинского назначения и медицинской техники, Министерство здравоохранения Республики Узбекистан",
+    "en": "State Centre of Expertise and Standardization of Medicines, Medical Devices and Medical Equipment, Ministry of Health of the Republic of Uzbekistan"
+  },
+  "issuedAt": null,
+  "expiresAt": "2026-03-19",
+  "sourceUrl": "https://xpmed.uz/",
+  "fileUrl": null,
+  "file": "tbx-04262-03-21.jpg",
+  "sha256": "a1d9a332b09952e16b94ce1472edd59b9306fe975a177f261d9324ca558035df",
+  "sourceStatus": "preserved-existing",
+  "series": "tbx-04262-03-21",
+  "newerVersionSearch": {
+    "checkedAt": "2026-12-27",
+    "sources": [
+      "https://xpmed.uz/",
+      "https://old.uzpharm-control.uz/ru/pages/state-register-of-medicines-and-medical-products"
+    ],
+    "result": "No newer original certificate located. Existing supplied scan retained as instructed; its printed expiry is shown."
+  }
 }

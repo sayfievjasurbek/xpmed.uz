@@ -1,0 +1,52 @@
+[
+  {
+    "page": "https://www.conmed.com/en/products/implants-and-suture-anchors/knotless-suture-anchors/poplok",
+    "image": "https://www.conmed.com/-/media/conmed/images/product-images/implants-and-suture-anchors/knotless-suture-anchors/poplok-knotless-suture-anchors/knotlessanchors_poplok-knotless-_productlink_desktop.png?rev=2128f65304084ba797fb4a233e7134be",
+    "file": "reports/image-quality/_originals/official-candidates/0-0.png",
+    "size": [
+      800,
+      800
+    ],
+    "decision": "Reviewed official family image; does not establish an exact match to the preserved legacy configuration. Existing product image retained and enhanced."
+  },
+  {
+    "page": "https://www.conmed.com/en/products/implants-and-suture-anchors/knot-tying-suture-anchors/crossft-and-genesys-crossft-suture-anchors",
+    "image": "https://www.conmed.com/-/media/conmed/images/product-images/implants-and-suture-anchors/knot-tying-suture-anchors/crossft-and-genesys-crossft-suture-anchors/cft_group_straight_white.jpg?rev=18ecaa9587bf4d3cb87d239d2ae9765d",
+    "file": "reports/image-quality/_originals/official-candidates/1-0.jpg",
+    "size": [
+      5597,
+      3801
+    ],
+    "decision": "Reviewed official family image; does not establish an exact match to the preserved legacy configuration. Existing product image retained and enhanced."
+  },
+  {
+    "page": "https://www.conmed.com/en/home/products/implants-and-suture-anchors/meniscal-repair/sequent-meniscal-repair-device",
+    "image": "https://www.conmed.com/-/media/conmed/images/product-images/implants-and-suture-anchors/meniscal-repair/sequent-meniscal-repair-device/sequent_producthero.png?rev=142c84eed237480e874fded3d82f1dad",
+    "file": "reports/image-quality/_originals/official-candidates/2-0.png",
+    "size": [
+      800,
+      600
+    ],
+    "decision": "Reviewed official family image; does not establish an exact match to the preserved legacy configuration. Existing product image retained and enhanced."
+  },
+  {
+    "page": "https://www.conmed.com/en/home/products/implants-and-suture-anchors/meniscal-repair/sequent-meniscal-repair-device",
+    "image": "https://www.conmed.com/-/media/conmed/images/product-images/implants-and-suture-anchors/meniscal-repair/sequent-meniscal-repair-device/sequent-repair-configurations.png?rev=f40b34e5a7d2477da9da20128a86a20c&hash=3DCFDCBB1D20527D9508FE4646F50142",
+    "file": "reports/image-quality/_originals/official-candidates/2-1.png",
+    "size": [
+      500,
+      138
+    ],
+    "decision": "Reviewed official family image; does not establish an exact match to the preserved legacy configuration. Existing product image retained and enhanced."
+  },
+  {
+    "page": "https://www.synimed.com/",
+    "redirect": "https://biocomposites.com/",
+    "followupPages": [
+      "https://biocomposites.com/our-products/synicem/synicem-bone-cements/",
+      "https://biocomposites.com/our-products/synicem/synicem-for-vertebroplasty/",
+      "https://biocomposites.com/our-products/synicem/synicem-mixing-and-delivery/"
+    ],
+    "decision": "Official domain redirects to parent manufacturer. Direct product-page requests returned HTTP 403; no larger exact configuration could be downloaded. Preserved original enhanced."
+  }
+]

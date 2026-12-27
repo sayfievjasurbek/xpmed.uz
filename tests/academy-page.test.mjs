@@ -24,7 +24,7 @@ test('Both academy routes are built with every section and no missing copy', asy
 
 test('Academy copy is translated, not duplicated, and the stats match', () => {
   assert.equal(ru.stats.length, en.stats.length);
-  assert.deepEqual(ru.stats.map(s => s.value + s.suffix), ['8+', '15+', '100+', '20+']);
+  assert.deepEqual(ru.stats.map(s => s.value + s.suffix), ['15+', '100+', '20+']);
   assert.deepEqual(en.stats.map(s => s.value + s.suffix), ru.stats.map(s => s.value + s.suffix));
   assert.equal(ru.courses.items.length, 6);
   assert.equal(en.courses.items.length, ru.courses.items.length);
@@ -39,9 +39,9 @@ test('The academy links out to its own site and back to XPMED contacts', async (
   for (const lang of ['ru', 'en']) {
     const html = await page(lang);
     assert.ok(html.includes('href="https://xpmedacademy.com" target="_blank" rel="noopener"'), `${lang}: academy link`);
-    assert.ok(html.includes('mailto:info@xpmed.com'), `${lang}: XPMED email`);
+    assert.ok(html.includes('mailto:info@xpmedgroup.com'), `${lang}: XPMED email`);
     assert.ok(!html.includes('info@xpmed.uz'), `${lang}: the academy site's address leaked in`);
-    for (const tel of ['+998954766660', '+998773716660', '+998990226660']) assert.ok(html.includes('tel:' + tel), `${lang}: ${tel}`);
+    for (const tel of ['+998997946660']) assert.ok(html.includes('tel:' + tel), `${lang}: ${tel}`);
   }
 });
 

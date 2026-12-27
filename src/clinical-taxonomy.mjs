@@ -1,49 +1,244 @@
 import {legacyCategoryAreas} from './catalog-engine.js';
-export {legacyCategoryAreas};
+export {legacyCategoryAreas,productAreas,inArea} from './catalog-engine.js';
+import {hallAreaAssignments} from './hall-clinical-areas.mjs';
 export const productTypes=['implants','instruments','equipment'];
 
+// Client-approved order and manufacturer memberships; independent of product records.
 export const clinicalAreas={
-  'joint-replacement':{
-    label:{ru:'Эндопротезирование',en:'Joint replacement'},
-    description:{ru:'Эндопротезы тазобедренного, коленного, плечевого суставов и лучевой кости.',en:'Hip, knee, shoulder and radial head replacement systems.'},
-    subcategories:['hip','knee','shoulder','radius','instruments'],
+  "trauma": {
+    "label": {
+      "ru": "Травматология",
+      "en": "Trauma"
+    },
+    "description": {
+      "ru": "Травматология.",
+      "en": "Trauma."
+    },
+    "manufacturers": [
+      "double",
+      "boneunion"
+    ],
+    "subcategories": [
+      "plates-fixation",
+      "screws",
+      "nails",
+      "external-fixation",
+      "pediatric",
+      "patella",
+      "instruments",
+      "power-systems",
+      "blades",
+      "burs",
+      "powered-accessories"
+    ]
   },
-  trauma:{
-    label:{ru:'Травматология',en:'Trauma'},
-    description:{ru:'Пластины, винты, интрамедуллярные системы и аппараты внешней фиксации.',en:'Plates, screws, intramedullary systems and external fixation.'},
-    subcategories:['plates-fixation','screws','nails','external-fixation','pediatric','patella','instruments'],
+  "joint-replacement": {
+    "label": {
+      "ru": "Эндопротезирование",
+      "en": "Joint replacement"
+    },
+    "description": {
+      "ru": "Эндопротезирование.",
+      "en": "Joint replacement."
+    },
+    "manufacturers": [
+      "double",
+      "synimed"
+    ],
+    "subcategories": [
+      "hip",
+      "knee",
+      "shoulder",
+      "radius",
+      "instruments",
+      "blades"
+    ]
   },
-  spine:{
-    label:{ru:'Хирургия позвоночника',en:'Spine'},
-    description:{ru:'Импланты, малоинвазивные и эндоскопические системы для хирургии позвоночника.',en:'Implants, minimally invasive and endoscopic systems for spine surgery.'},
-    subcategories:['cervical','thoracolumbar','minimally-invasive','sacroiliac','mesh','endoscopic-spine','instruments'],
+  "sports-arthroscopy": {
+    "label": {
+      "ru": "Спортивная медицина и артроскопия",
+      "en": "Sports medicine & arthroscopy"
+    },
+    "description": {
+      "ru": "Спортивная медицина и артроскопия.",
+      "en": "Sports medicine & arthroscopy."
+    },
+    "manufacturers": [
+      "conmed",
+      "double",
+      "bonss",
+      "xishan"
+    ],
+    "subcategories": [
+      "shoulder",
+      "knee",
+      "hip",
+      "small-joint",
+      "anchors",
+      "meniscus",
+      "resection",
+      "fluid-management",
+      "arthroscopy-electrosurgery",
+      "manual-instruments",
+      "instruments",
+      "scopes"
+    ]
   },
-  'sports-arthroscopy':{
-    label:{ru:'Спортивная медицина и артроскопия',en:'Sports medicine & arthroscopy'},
-    description:{ru:'Артроскопия, фиксация мягких тканей, резекция и управление жидкостью.',en:'Arthroscopy, soft-tissue fixation, resection and fluid management.'},
-    subcategories:['shoulder','knee','hip','small-joint','anchors','meniscus','resection','fluid-management','arthroscopy-electrosurgery','manual-instruments','instruments'],
+  "spine": {
+    "label": {
+      "ru": "Хирургия позвоночника",
+      "en": "Spine surgery"
+    },
+    "description": {
+      "ru": "Хирургия позвоночника.",
+      "en": "Spine surgery."
+    },
+    "manufacturers": [
+      "double",
+      "spinendos",
+      "bonss",
+      "xishan",
+      "boneunion",
+      "synimed"
+    ],
+    "subcategories": [
+      "cervical",
+      "thoracolumbar",
+      "minimally-invasive",
+      "sacroiliac",
+      "mesh",
+      "endoscopic-spine",
+      "instruments"
+    ]
   },
-  'endoscopy-visualization':{
-    label:{ru:'Эндовидеохирургия и визуализация',en:'Endoscopy & visualization'},
-    description:{ru:'Камеры, источники света, мониторы, эндоскопы и хирургическая визуализация.',en:'Cameras, light sources, monitors, scopes and surgical imaging.'},
-    subcategories:['cameras','light-sources','monitors','scopes','video-accessories','surgical-imaging'],
+  "neurosurgery": {
+    "label": {
+      "ru": "Нейрохирургия",
+      "en": "Neurosurgery"
+    },
+    "description": {
+      "ru": "Нейрохирургия.",
+      "en": "Neurosurgery."
+    },
+    "manufacturers": [
+      "double",
+      "xishan",
+      "bns",
+      "synimed",
+      "bonss"
+    ],
+    "subcategories": []
   },
-  'general-surgery':{
-    label:{ru:'Общая и лапароскопическая хирургия',en:'General & laparoscopic surgery'},
-    description:{ru:'Лапароскопический доступ, инструменты, эвакуация дыма и электрохирургия.',en:'Laparoscopic access, instruments, smoke evacuation and electrosurgery.'},
-    subcategories:['access-insufflation','laparoscopic-instruments','smoke-evacuation','electrosurgery'],
+  "ent": {
+    "label": {
+      "ru": "Оториноларингология (ЛОР)",
+      "en": "ENT"
+    },
+    "description": {
+      "ru": "Оториноларингология (ЛОР).",
+      "en": "ENT."
+    },
+    "manufacturers": [
+      "bonss"
+    ],
+    "subcategories": []
   },
-  'powered-instruments':{
-    label:{ru:'Хирургические силовые инструменты',en:'Powered instruments'},
-    description:{ru:'Силовые системы HALL, лезвия, боры и принадлежности.',en:'HALL powered systems, blades, burs and accessories.'},
-    subcategories:['power-systems','blades','burs','powered-accessories'],
+  "urology": {
+    "label": {
+      "ru": "Урология",
+      "en": "Urology"
+    },
+    "description": {
+      "ru": "Урология.",
+      "en": "Urology."
+    },
+    "manufacturers": [
+      "bonss"
+    ],
+    "subcategories": []
   },
-  'bone-cements':{
-    label:{ru:'Костные цементы',en:'Bone cements'},
-    description:{ru:'Костные цементы и инструменты для их применения.',en:'Bone cements and application instruments.'},
-    subcategories:['cements','cement-instruments'],
+  "gynecology": {
+    "label": {
+      "ru": "Гинекология",
+      "en": "Gynecology"
+    },
+    "description": {
+      "ru": "Гинекология.",
+      "en": "Gynecology."
+    },
+    "manufacturers": [
+      "bonss"
+    ],
+    "subcategories": []
   },
+  "general-surgery": {
+    "label": {
+      "ru": "Общая хирургия",
+      "en": "General surgery"
+    },
+    "description": {
+      "ru": "Общая хирургия.",
+      "en": "General surgery."
+    },
+    "manufacturers": [
+      "conmed",
+      "xishan",
+      "bonss"
+    ],
+    "subcategories": [
+      "access-insufflation",
+      "laparoscopic-instruments",
+      "smoke-evacuation",
+      "electrosurgery",
+      "cameras",
+      "light-sources",
+      "monitors",
+      "scopes",
+      "video-accessories",
+      "surgical-imaging"
+    ]
+  },
+  "pain-management": {
+    "label": {
+      "ru": "Интервенционное лечение хронической боли",
+      "en": "Interventional pain management"
+    },
+    "description": {
+      "ru": "Интервенционное лечение хронической боли.",
+      "en": "Interventional pain management."
+    },
+    "manufacturers": [
+      "bns"
+    ],
+    "subcategories": []
+  },
+  "bone-cements": {
+    "label": {
+      "ru": "Костные цементы",
+      "en": "Bone cements"
+    },
+    "description": {
+      "ru": "Костные цементы.",
+      "en": "Bone cements."
+    },
+    "manufacturers": [
+      "synimed"
+    ],
+    "subcategories": [
+      "cements",
+      "cement-instruments"
+    ]
+  }
 };
+// The subsequent HALL instruction extends the original manufacturer table.
+for(const key of ['trauma','joint-replacement','spine','neurosurgery','ent','general-surgery']){
+ const area=clinicalAreas[key];
+ area.subcategories=[...new Set([...area.subcategories,'power-systems','blades','burs','powered-accessories'])];
+ if(!area.manufacturers.includes('conmed'))area.manufacturers.push('conmed');
+}
+export const manufacturerName=key=>({double:'Double Medical',conmed:'CONMED',synimed:'Synimed',spinendos:'SPINENDOS',bonss:'BONSS',xishan:'Xishan',boneunion:'Boneunion Medical',bns:'BNS'})[key]||key;
+export const areaManufacturers=Object.fromEntries(Object.entries(clinicalAreas).map(([key,area])=>[key,area.manufacturers]));
+export const onRequest=lang=>lang==='ru'?'Продукция по запросу':'Products on request';
 
 export const subcategoryLabels={
   hip:{ru:'Тазобедренный сустав',en:'Hip'},knee:{ru:'Коленный сустав',en:'Knee'},shoulder:{ru:'Плечевой сустав',en:'Shoulder'},radius:{ru:'Лучевая кость',en:'Radius'},
@@ -116,20 +311,23 @@ function poweredSubcategory(s){
   return'powered-accessories';
 }
 
-// One migrated Synimed record is a vertebroplasty puncture cannula filed under
-// the generic 'spine' category. Everything else with that category belongs to
-// the Spine area, so this single record carries its own mapping rather than
-// bending 'spine' towards bone cements for every future import.
+// Per-system exceptions may be added for reviewed partner-catalog imports.
 export const systemOverrides={
   'synimed/synicem-vertebroplasty-cannula':{area:'bone-cements',subcategory:'cement-instruments',type:'instruments'},
 };
 
-// The area always comes from legacyCategoryAreas; only the subcategory and the
-// product type are decided here.
+// Classification changes presentation only. Original category, references and source evidence remain intact.
 export function classifySystem(s){
   const override=systemOverrides[s.brand+'/'+s.slug];
   if(override)return{...override};
-  const c=s.category,area=legacyCategoryAreas[c]||'';
+  const c=s.category;
+  if(c==='hall-powered-instruments'){
+    const areas=hallAreaAssignments[s.slug];
+    if(!areas)throw Error(`Missing reviewed HALL placement: ${s.slug}`);
+    return{area:areas[0],areas:[...areas],subcategory:poweredSubcategory(s),type:/blade|bur|saw|rasp|attachment/i.test(textOf(s))?'instruments':'equipment'};
+  }
+  if(['endoscopy-visualization','imaging'].includes(c))return{area:/arthroscop|cannulas|sheath-and-bridge/.test(textOf(s))?'sports-arthroscopy':'general-surgery',subcategory:visualizationSubcategory(s),type:'equipment'};
+  const area=legacyCategoryAreas[c]||'';
   switch(area){
     case 'joint-replacement':return{area,subcategory:c==='arthroplasty-instrument-sets'?'instruments':(['hip','knee','shoulder','radius'].includes(originalSub(s))?originalSub(s):'hip'),type:c==='arthroplasty-instrument-sets'?'instruments':'implants'};
     case 'trauma':return{area,subcategory:traumaSubcategory(s),type:c==='trauma-instrument-sets'?'instruments':'implants'};

@@ -22,6 +22,466 @@
       "source": "/en/icost/",
       "destination": "/en/conferences/",
       "permanent": true
+    },
+    {
+      "source": "/catalog/biotechni/distal-locking-modular-reconstruction-stem/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/biotechni/distal-locking-modular-reconstruction-stem",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni/distal-locking-modular-reconstruction-stem/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni/distal-locking-modular-reconstruction-stem",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/distal-locking-modular-reconstruction-stem/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/distal-locking-modular-reconstruction-stem",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/distal-locking-modular-reconstruction-stem-2/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/distal-locking-modular-reconstruction-stem-2",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/biotechni/geo-system/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/biotechni/geo-system",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni/geo-system/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni/geo-system",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/geo-system/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/geo-system",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/geo-system-2/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/geo-system-2",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/ge-healthcare/oec-elite/",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/ge-healthcare/oec-elite",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/ge-healthcare/oec-elite/",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/ge-healthcare/oec-elite",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/oec-elite/",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/oec-elite",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/oec-elite-2/",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/oec-elite-2",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/unassigned/cemented-liner-cup/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/unassigned/cemented-liner-cup",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/unassigned/cemented-liner-cup/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/unassigned/cemented-liner-cup",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/cemented-liner-cup/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/novinki-2/cemented-liner-cup",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/cemented-liner-cup-2/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/new/cemented-liner-cup-2",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/biotechni",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/biotechni/",
+      "destination": "/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/biotechni/",
+      "destination": "/en/catalog/joint-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/ge-healthcare",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/ge-healthcare/",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/ge-healthcare",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/ge-healthcare/",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/cameras",
+      "destination": "/catalog/general-surgery/cameras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/light-sources",
+      "destination": "/catalog/general-surgery/light-sources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/monitors",
+      "destination": "/catalog/general-surgery/monitors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/scopes",
+      "destination": "/catalog/sports-arthroscopy/scopes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/video-accessories",
+      "destination": "/catalog/general-surgery/video-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/surgical-imaging",
+      "destination": "/catalog/general-surgery/surgical-imaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments",
+      "destination": "/catalog/trauma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/power-systems",
+      "destination": "/catalog/trauma/power-systems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/blades",
+      "destination": "/catalog/trauma/blades/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/burs",
+      "destination": "/catalog/trauma/burs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/powered-accessories",
+      "destination": "/catalog/trauma/powered-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/cameras",
+      "destination": "/en/catalog/general-surgery/cameras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/light-sources",
+      "destination": "/en/catalog/general-surgery/light-sources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/monitors",
+      "destination": "/en/catalog/general-surgery/monitors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/scopes",
+      "destination": "/en/catalog/sports-arthroscopy/scopes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/video-accessories",
+      "destination": "/en/catalog/general-surgery/video-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/surgical-imaging",
+      "destination": "/en/catalog/general-surgery/surgical-imaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments",
+      "destination": "/en/catalog/trauma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/power-systems",
+      "destination": "/en/catalog/trauma/power-systems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/blades",
+      "destination": "/en/catalog/trauma/blades/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/burs",
+      "destination": "/en/catalog/trauma/burs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/powered-accessories",
+      "destination": "/en/catalog/trauma/powered-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/",
+      "destination": "/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/cameras/",
+      "destination": "/catalog/general-surgery/cameras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/light-sources/",
+      "destination": "/catalog/general-surgery/light-sources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/monitors/",
+      "destination": "/catalog/general-surgery/monitors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/scopes/",
+      "destination": "/catalog/sports-arthroscopy/scopes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/video-accessories/",
+      "destination": "/catalog/general-surgery/video-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/endoscopy-visualization/surgical-imaging/",
+      "destination": "/catalog/general-surgery/surgical-imaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/",
+      "destination": "/catalog/trauma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/power-systems/",
+      "destination": "/catalog/trauma/power-systems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/blades/",
+      "destination": "/catalog/trauma/blades/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/burs/",
+      "destination": "/catalog/trauma/burs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/powered-instruments/powered-accessories/",
+      "destination": "/catalog/trauma/powered-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/about/",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/",
+      "destination": "/en/catalog/general-surgery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/cameras/",
+      "destination": "/en/catalog/general-surgery/cameras/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/light-sources/",
+      "destination": "/en/catalog/general-surgery/light-sources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/monitors/",
+      "destination": "/en/catalog/general-surgery/monitors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/scopes/",
+      "destination": "/en/catalog/sports-arthroscopy/scopes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/video-accessories/",
+      "destination": "/en/catalog/general-surgery/video-accessories/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/endoscopy-visualization/surgical-imaging/",
+      "destination": "/en/catalog/general-surgery/surgical-imaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/",
+      "destination": "/en/catalog/trauma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/power-systems/",
+      "destination": "/en/catalog/trauma/power-systems/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/blades/",
+      "destination": "/en/catalog/trauma/blades/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/burs/",
+      "destination": "/en/catalog/trauma/burs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/catalog/powered-instruments/powered-accessories/",
+      "destination": "/en/catalog/trauma/powered-accessories/",
+      "statusCode": 301
     }
   ]
 }

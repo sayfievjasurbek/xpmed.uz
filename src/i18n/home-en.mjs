@@ -1,17 +1,19 @@
 export default {
   hero: {
-    eyebrow: 'Exclusive distributor',
-    title: 'World-class medical technology in Uzbekistan',
-    description: 'Products from leading manufacturers in the USA, France and China.',
-    viewProducts: 'View products',
-    becomePartner: 'Become a partner',
+    eyebrow: 'XPMED MEDICAL COMPANY',
+    title: "Step into a Healthier Future",
+    description: "Implants, instruments and medical technology from leading global manufacturers",
+    viewProducts: 'Products →',
+    becomePartner: 'Partners',
+    facts: ["10 years of experience","10 international partners","3 000+ products"],
   },
 
   mission: {
     title: 'An exclusive distributor united by a shared purpose',
-    description: 'XPMED supplies implants, surgical instruments and consumables from leading manufacturers in the USA, France and China to hospitals and clinics across Uzbekistan and Central Asia.',
+    description: "At XPmed, our mission is to support healthcare professionals in delivering better care and improving patients' quality of life. As a medical device distributor in Uzbekistan, we partner with leading international manufacturers to provide advanced implants, surgical instruments, and medical technologies across orthopedics, neurosurgery, ENT, urology, gynecology, and general surgery.",
+    education: "Through XPmed Academy, we further our commitment to medical education by bringing together local and international experts to share knowledge, develop surgical skills, and advance clinical practice.",
     action: 'About XPMED',
-    image: 'Doctors walking through a modern hospital corridor',
+    image: 'XPmed Academy participants holding certificates',
   },
   videoFeature: {
     title: 'Doctors on our products',
@@ -61,8 +63,6 @@ export default {
       conmed: {country: 'USA', text: 'equipment and instruments for arthroscopy, endoscopy and general surgery'},
       synimed: {country: 'France', text: 'Synicem bone cements and devices for orthopedics'},
       spinendos: {country: 'Germany', text: 'endoscopic systems for minimally invasive spine surgery'},
-      biotechni: {country: 'France', text: 'implants for joint replacement'},
-      'ge-healthcare': {country: 'USA', text: 'surgical imaging equipment'},
     },
   },
   productsTitle: 'Our products',
@@ -70,7 +70,12 @@ export default {
   productCount: '{count} products',
   numbersTitle: 'XPMED in numbers',
   numbersNote: 'Illustrative figures',
-  stats: ['Years on the market', 'Hospitals and clinics served', 'Products in the catalog', 'Countries of origin'],
+  numbers: {
+    eyebrow: 'XPMED IN NUMBERS',
+    title: 'Trusted by doctors and clinics across Uzbekistan',
+    description: 'Experience. Partnership. Progress.',
+  },
+  stats: ["Years of Experience","International Partners","Healthcare Institutions","Healthcare Professionals","Surgical Procedures Supported Annually","Products","Educational Programs","Professionals Trained"],
   testimonialsTitle: 'What our clients say',
   testimonials: [
     { title: 'Doctors on our products', caption: 'First XPMED video testimonial' },

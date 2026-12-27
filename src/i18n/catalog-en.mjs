@@ -87,7 +87,6 @@ export default {
   },
   extraBrands: {
     spinendos: 'SPINENDOS',
-    'ge-healthcare': 'GE HealthCare',
   },
   manufacturerSite: 'Manufacturer’s website',
   brandIntro: {

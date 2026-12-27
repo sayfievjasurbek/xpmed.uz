@@ -7,7 +7,8 @@ import {brandMarks, renderBrandMark} from '../src/brand-media.mjs';
 import ru from '../src/i18n/ru.mjs';
 import en from '../src/i18n/en.mjs';
 
-const {clients, certificates} = await loadAboutData();
+const {clients, certificates:allCertificates} = await loadAboutData();
+const certificates=allCertificates.filter(c=>c.category==='uzbekistan-registration');
 
 test('Every client logo and certificate asset is built and shipped', async () => {
   assert.equal(clients.length, 9, 'expected the nine clinics');
@@ -48,8 +49,8 @@ test('The marquee carries each client once for screen readers and twice for the 
     // Only the nine real cards are announced; every duplicate is hidden.
     const named = [...html.matchAll(/<img [^>]*alt="([^"]+)"/g)].length;
     assert.equal(named, clients.length, `${lang}: ${named} cards carry a name, expected ${clients.length}`);
-    assert.ok(html.includes(t.info.clientsCount), `${lang}: client count label`);
-    assert.ok(html.includes('500+'), `${lang}: client count`);
+    assert.ok(!html.includes('info-clients__count'), `${lang}: obsolete count block`);
+    assert.ok(!html.includes('500+'), `${lang}: obsolete client count`);
   }
 });
 
@@ -86,7 +87,7 @@ test('Certificates show their source values and open in the PDF viewer', () => {
 });
 
 test('Registration dates are formatted per language, not pasted', async () => {
-  const pages = {ru: await fs.readFile('dist/about/index.html', 'utf8'), en: await fs.readFile('dist/en/about/index.html', 'utf8')};
+  const pages = {ru: await fs.readFile('dist/certificates/index.html', 'utf8'), en: await fs.readFile('dist/en/certificates/index.html', 'utf8')};
   assert.ok(pages.ru.includes('14 июня 2019'), 'Russian date');
   assert.ok(pages.en.includes('14 June 2019'), 'English date');
   assert.ok(!pages.ru.includes('2019-06-14') && !pages.en.includes('2019-06-14'), 'raw ISO dates must not reach the page');
@@ -107,7 +108,7 @@ test('Brand wordmarks are the colour files, and none of them is inverted', async
   const css = await fs.readFile('dist/styles.css', 'utf8');
   assert.match(css, /img\.is-light-mark\s*{[^}]*invert\(1\)/);
   // The placeholder brand must not appear as a card on either page.
-  for (const page of ['dist/about/index.html', 'dist/brands/index.html', 'dist/en/about/index.html']) {
+  for (const page of ['dist/certificates/index.html', 'dist/brands/index.html', 'dist/en/certificates/index.html']) {
     const html = await fs.readFile(page, 'utf8');
     assert.ok(!html.includes('>unspecified<'), `${page} shows the placeholder brand`);
   }

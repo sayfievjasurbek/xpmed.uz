@@ -1,4 +1,5 @@
 export default {
+  certificatesPageDescription: 'Manufacturer authorizations, registration certificates and conformity documents.',
   aboutTitle: 'About XPMED',
   aboutDescription: 'XPMED supplies medical equipment, implants and consumables to clinics in Uzbekistan and Central Asia.',
   storyTitle: 'Technology for a return to active life',
@@ -10,7 +11,7 @@ export default {
   brandsPageDescription: 'The manufacturers of medical equipment, implants and instruments XPMED represents in Uzbekistan and Central Asia.',
   brandProducts: 'View products',
   clientsTitle: 'Our clients',
-  clientsDescription: 'For more than 8 years we have worked with the Republican Specialized Scientific and Practical Medical Centre of Traumatology and Orthopaedics, and with leading clinics and hospitals across Uzbekistan.',
+  clientsDescription: 'We work with the Republican Specialized Scientific and Practical Medical Centre of Traumatology and Orthopaedics, and with leading clinics and hospitals across Uzbekistan.',
   clientsCount: 'regular clients',
   certificatesTitle: 'Certificates and registrations',
   certificatesDescription: 'Registration certificates from the Ministry of Health of the Republic of Uzbekistan',
@@ -23,7 +24,7 @@ export default {
   contactsTitle: 'Contact XPMED',
   contactsDescription: 'Get in touch with the XPMED sales team in Tashkent.',
   addressLabel: 'Address',
-  phonesLabel: 'Phones',
+  phonesLabel: 'Phone',
   emailLabel: 'Email',
   emailShortLabel: 'Email',
   websiteLabel: 'Website',

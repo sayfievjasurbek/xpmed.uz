@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {loadSystems,prepareSystem} from '../src/catalog-data.mjs';
 import {renderSystem} from '../src/system-page.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
+const retired=new Map(JSON.parse(await readFile('content/catalog-retirements.json','utf8')).map(r=>[`content/products/${r.brand}/${r.slug}.json`,r.archive]));
 const profile=await read('scripts/profiles/double-medical-trauma-part2.json');
 const report=await read('reports/double-medical/trauma-catalogue-part2.json');
 const all=await loadSystems();const systems=all.filter(s=>s.importPartition==='trauma-part2');
@@ -26,7 +27,7 @@ test('Trauma Part 2 is restricted to source index sections 5–8 and preserves a
   if(!m){
    const part3=await read('scripts/profiles/double-medical-trauma-part3.json'),later=part3.merges.find(m=>path.endsWith('/'+m.slug+'.json'));
    const sportsMerge=path.endsWith('/m-link-all-inside-meniscal-repair-system.json');
-   const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:later?`reports/double-medical/trauma-catalogue/merge-backups/${part3.sha256}/${later.slug}.json`:path;
+   const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:later?`reports/double-medical/trauma-catalogue/merge-backups/${part3.sha256}/${later.slug}.json`:(retired.get(path)||path);
    assert.equal(createHash('sha256').update(await readFile(original)).digest('hex'),hash,path);
    if(later||sportsMerge){const before=await read(original),after=await read(path);for(const field of protectedFields)assert.deepEqual(after[field],before[field],(later?.slug||'m-link')+': '+field);}
    continue;

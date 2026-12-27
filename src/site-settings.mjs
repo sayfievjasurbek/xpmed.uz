@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {brandName} from './i18n/discovery.mjs';
 export const siteSettings = JSON.parse(readFileSync(new URL('../content/settings.json', import.meta.url), 'utf8'));
-export const canonicalBrand = key => key === 'double' ? 'double-medical' : key === 'BIOTECHNI S.A.S.' ? 'biotechni' : key;
+export const canonicalBrand = key => key === 'double' ? 'double-medical' : key;
 export function orderedBrands(keys, order = siteSettings.brandOrder) {
   const priority = new Map(order.map((key, i) => [canonicalBrand(key), i]));
   return [...new Set(keys)].sort((a,b) => (priority.get(canonicalBrand(a)) ?? Infinity) - (priority.get(canonicalBrand(b)) ?? Infinity) || brandName(a).localeCompare(brandName(b), 'en'));

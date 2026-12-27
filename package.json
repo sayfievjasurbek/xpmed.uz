@@ -8,7 +8,8 @@
     "pretest": "node build.mjs",
     "test": "node scripts/test-all.mjs",
     "test:js": "node --test tests/*.test.mjs",
-    "test:python": "python3 -m unittest discover -s tests -p \"test_*.py\" -v"
+    "test:python": "python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+    "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "0.1.100",

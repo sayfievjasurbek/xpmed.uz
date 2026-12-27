@@ -59,3 +59,13 @@ for (const button of document.querySelectorAll('[data-expand-catalog]')) {
     animation.addEventListener('finish', () => list.style.height = '');
   });
 }
+
+// Image-only certificate records use a full-screen document view; PDFs retain
+// the existing PDF.js viewer and its page/zoom controls.
+for(const link of document.querySelectorAll('[data-open-certificate]'))link.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const dialog=document.querySelector('#certificate-image-viewer');if(!dialog)return;
+ event.preventDefault();
+ const image=dialog.querySelector('img');image.src=link.dataset.openCertificate;image.alt=link.dataset.certificateTitle;
+ dialog.querySelector('h2').textContent=link.dataset.certificateTitle;dialog.showModal();
+});

@@ -55,7 +55,7 @@ export default {
   privacyNotice: 'The privacy policy is in preparation. You can email us with questions about how personal data is handled.',
   socials: 'XPMED on social media',
   platforms: { telegram: 'Telegram', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' },
-  address: ['Tashkent City, Yakkasaray District', 'Solar Street, 12'],
+  address: ["Uzbekistan, 100022, Tashkent, Yakkasaray district, Dilbulok mahalla, Kushbegi massif, Solar street 12."],
   copyright: (year) => `© ${year} XPMED. All rights reserved.`,
   disclaimer: 'Information on this site does not constitute medical advice.',
   labels: {

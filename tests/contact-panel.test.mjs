@@ -16,11 +16,11 @@ async function htmlFiles(dir = 'dist') {
   return out;
 }
 
-const PHONES = ['+998954766660', '+998773716660', '+998990226660'];
+const PHONES = ['+998997946660'];
 const PAGE_SAMPLE = [
   'dist/index.html', 'dist/en/index.html',
   'dist/catalog/index.html', 'dist/en/catalog/index.html',
-  'dist/catalogs/index.html', 'dist/about/index.html', 'dist/contacts/index.html',
+  'dist/catalogs/index.html', 'dist/certificates/index.html', 'dist/contacts/index.html',
   'dist/brands/index.html', 'dist/404/index.html',
   'dist/catalog/conmed/cannulas/index.html', 'dist/en/catalog/conmed/cannulas/index.html',
 ];
@@ -47,9 +47,9 @@ test('Every page carries the contact panel with the real contact details', async
     const html = await fs.readFile(file, 'utf8');
     assert.ok(html.includes('id="contact-dialog"'), file);
     for (const tel of PHONES) assert.ok(html.includes(`href="tel:${tel}"`), `${file} is missing ${tel}`);
-    assert.ok(html.includes('href="mailto:info@xpmed.com"'), file);
+    assert.ok(html.includes('href="mailto:info@xpmedgroup.com"'), file);
     const panel = html.slice(html.indexOf('id="contact-dialog"'), html.indexOf('</dialog>', html.indexOf('id="contact-dialog"')));
-    assert.ok(/Солар|Solar Street/.test(panel), `${file} is missing the address`);
+    assert.ok(/Солар|Solar street/.test(panel), `${file} is missing the address`);
     assert.ok(!panel.includes('<form'), `${file} must not put a form in the panel`);
   }
 });
@@ -76,7 +76,7 @@ test('The panel offers copy and mailto for the selected catalog numbers', async 
   assert.ok(panel.includes('data-contact-selection'), 'selection block missing');
   assert.ok(panel.includes('data-contact-selection-list'), 'selection list missing');
   assert.ok(panel.includes('data-copy-selection'), 'copy button missing');
-  assert.match(panel, /data-email-selection[^>]*|href="mailto:info@xpmed\.com"/);
+  assert.match(panel, /data-email-selection[^>]*|href="mailto:info@xpmedgroup\.com"/);
   assert.ok(panel.includes('Скопировать список'), 'copy label missing');
   assert.ok(panel.includes('Отправить по email'), 'email label missing');
   const ui = JSON.parse(panel.match(/data-contact-ui>(.*?)<\/script>/s)[1]);

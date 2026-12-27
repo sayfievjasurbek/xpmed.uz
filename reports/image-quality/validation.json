@@ -1,0 +1,54 @@
+{
+  "javascript": {
+    "passed": 204,
+    "failed": 0,
+    "skipped": 0,
+    "verified": true
+  },
+  "python": {
+    "passed": 31,
+    "failed": 0,
+    "includesOCR": true,
+    "verified": true
+  },
+  "productRecords": 810,
+  "productRecordsByteIdentical": true,
+  "browser": [
+    {
+      "lang": "ru",
+      "cards": 3,
+      "contact": true,
+      "oversized": [],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "cards": 3,
+      "contact": true,
+      "oversized": [],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "localPreviewCards": 4,
+      "draftCup": 1
+    },
+    {
+      "productStatus": "Анкер POPLOK 3,3 мм | XPMED",
+      "hero": [
+        {
+          "src": "/images/products/conmed/anchor-3-3mm-poplok-single-strand-2-hifi/poplok.webp",
+          "natural": [
+            1280,
+            1280
+          ],
+          "display": [
+            584.90625,
+            584.90625
+          ]
+        }
+      ]
+    }
+  ]
+}

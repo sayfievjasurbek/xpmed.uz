@@ -1,0 +1,139 @@
+[
+  {
+    "lang": "ru",
+    "width": 1440,
+    "reducedMotion": true,
+    "heading": "Нам доверяют врачи и клиники Узбекистана",
+    "values": [
+      "10",
+      "10",
+      "100",
+      "300",
+      "7 000",
+      "3 000",
+      "50",
+      "200"
+    ],
+    "icons": 8,
+    "columns": 4,
+    "numberSize": "64px",
+    "weight": "300",
+    "background": "rgb(243, 246, 246)",
+    "tileBackground": "rgba(0, 0, 0, 0)",
+    "padding": "30px 16px 34px",
+    "visible": true,
+    "activeAnimations": 0,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "lang": "ru",
+    "width": 390,
+    "reducedMotion": true,
+    "heading": "Нам доверяют врачи и клиники Узбекистана",
+    "values": [
+      "10",
+      "10",
+      "100",
+      "300",
+      "7 000",
+      "3 000",
+      "50",
+      "200"
+    ],
+    "icons": 8,
+    "columns": 2,
+    "numberSize": "40px",
+    "weight": "300",
+    "background": "rgb(243, 246, 246)",
+    "tileBackground": "rgba(0, 0, 0, 0)",
+    "padding": "20px",
+    "visible": true,
+    "activeAnimations": 0,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "reducedMotion": true,
+    "heading": "Trusted by doctors and clinics across Uzbekistan",
+    "values": [
+      "10",
+      "10",
+      "100",
+      "300",
+      "7 000",
+      "3 000",
+      "50",
+      "200"
+    ],
+    "icons": 8,
+    "columns": 4,
+    "numberSize": "64px",
+    "weight": "300",
+    "background": "rgb(243, 246, 246)",
+    "tileBackground": "rgba(0, 0, 0, 0)",
+    "padding": "30px 16px 34px",
+    "visible": true,
+    "activeAnimations": 0,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "reducedMotion": true,
+    "heading": "Trusted by doctors and clinics across Uzbekistan",
+    "values": [
+      "10",
+      "10",
+      "100",
+      "300",
+      "7 000",
+      "3 000",
+      "50",
+      "200"
+    ],
+    "icons": 8,
+    "columns": 2,
+    "numberSize": "40px",
+    "weight": "300",
+    "background": "rgb(243, 246, 246)",
+    "tileBackground": "rgba(0, 0, 0, 0)",
+    "padding": "20px",
+    "visible": true,
+    "activeAnimations": 0,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "animation": {
+      "mid": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "final": [
+        "10",
+        "10",
+        "100",
+        "300",
+        "7 000",
+        "3 000",
+        "50",
+        "200"
+      ],
+      "restarted": false,
+      "hover": {
+        "opacity": "1",
+        "gradient": "linear-gradient(90deg, rgb(0, 187, 152), rgb(0, 154, 255))"
+      }
+    }
+  }
+]

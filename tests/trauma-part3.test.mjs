@@ -7,6 +7,7 @@ import {renderSystem} from '../src/system-page.mjs';
 import ru from '../src/i18n/ru.mjs';
 import en from '../src/i18n/en.mjs';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
+const retired=new Map(JSON.parse(await readFile('content/catalog-retirements.json','utf8')).map(r=>[`content/products/${r.brand}/${r.slug}.json`,r.archive]));
 const profile=await read('scripts/profiles/double-medical-trauma-part3.json');
 const report=await read('reports/double-medical/trauma-catalogue-part3.json');
 const all=await loadSystems(),systems=all.filter(s=>s.importPartition==='trauma-part3');
@@ -18,7 +19,7 @@ test('Trauma Part 3 uses only the five source-index ranges and preserves all ear
  for(const s of systems){assert.ok(s.sourcePages.every(p=>profile.authorizedPhysicalPages.includes(p)));assert.ok(!s.sourcePages.some(p=>profile.nonProductPages.includes(p)));if(s.slug==='2-0mm-kirschner-wire-with-olive-head')assert.equal(s.heroImage,'');else assert.ok(s.heroImage);assert.ok(s.specialty.includes('traumatology'));assert.ok(s.specialty.includes('orthopedics'));if(s.subcategories.includes('trauma-pediatric'))assert.ok(s.specialty.includes('pediatric-orthopedics'));}
  assert.equal(ru.labels['pediatric-orthopedics'],'Детская ортопедия');assert.equal(en.labels['pediatric-orthopedics'],'Pediatric orthopedics');
  for(const [path,hash]of Object.entries(await read('reports/double-medical/trauma-catalogue-part3/existing-system-hashes.json'))){
-  const merged=profile.merges.find(s=>path.endsWith('/'+s.slug+'.json'));const sportsMerge=path.endsWith('/m-link-all-inside-meniscal-repair-system.json');const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:merged?`reports/double-medical/trauma-catalogue/merge-backups/${profile.sha256}/${merged.slug}.json`:path;
+  const merged=profile.merges.find(s=>path.endsWith('/'+s.slug+'.json'));const sportsMerge=path.endsWith('/m-link-all-inside-meniscal-repair-system.json');const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:merged?`reports/double-medical/trauma-catalogue/merge-backups/${profile.sha256}/${merged.slug}.json`:(retired.get(path)||path);
   assert.equal(createHash('sha256').update(await readFile(original)).digest('hex'),hash,path);
   if(merged||sportsMerge){const before=await read(original),after=await read(path);for(const key of ['name','shortDescription','description','sourcePdf','sourcePages','status','specTables','heroImage','features','hotspots'])assert.deepEqual(after[key],before[key]);if(merged)for(const t of merged.referenceTables)assert.deepEqual(after.referenceTables.find(x=>x.id===t.id).rows,t.rows);}
  }

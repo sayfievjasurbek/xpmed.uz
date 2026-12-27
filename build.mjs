@@ -1,3 +1,8 @@
+import {applyMediaDimensions,registerMediaDimensions,constrainImageMarkup} from './src/media-presentation.mjs';
+import {loadEditorialData,copyInnovationAssets} from './src/editorial-data.mjs';
+import {prepareCertificateAssets} from './src/certificate-assets.mjs';
+import {inArea,productAreas} from './src/catalog-engine.js';
+import {assertPartnerCatalog} from './src/catalog-policy.mjs';
 import {buildDiscovery} from './src/discovery-data.mjs';
 import {loadAboutData, clientLogo, certificateThumb, certificateDocument} from './src/about-sections.mjs';
 import {publicProductContent} from './src/public-product-content.mjs';
@@ -105,7 +110,9 @@ if (translationKeys(ru).join('\n') !== translationKeys(en).join('\n')) {
   throw new Error('Russian and English must define the same translation keys.');
 }
 
-const systems = (await loadSystems()).filter(s => s.status === 'published').map(publicProductContent);
+execSync(`${existsSync('.venv-catalog/bin/python')?'.venv-catalog/bin/python':'python3'} scripts/write-image-dimensions.py`,{stdio:'inherit'});
+const systems = (await loadSystems()).filter(s => s.status === 'published').map(publicProductContent).map(applyMediaDimensions);
+assertPartnerCatalog(systems);
 const index = systems.map(listing);
 const products = index.map(legacyListing);
 // catalogSlugs is shared with the page renderer, and catalogRoute() reads it,
@@ -121,23 +128,24 @@ await writeFile(new URL('catalog-index.json', output), JSON.stringify(index));
 // Category cards use small derivatives so the catalog never downloads full-size source renders above the fold.
 const thumbs=new Map();
 const taxonomyScopes=areaKeys.flatMap(area=>[area,...clinicalAreas[area].subcategories.map(sub=>area+'/'+sub)]);
-const filterScope=(scope,product)=>{const taxonomy=parseTaxonomyScope(scope);return scope==='all'||(scope==='new'?product.isNew:taxonomy?product.area===taxonomy.area&&(!taxonomy.subcategory||product.taxonomySubcategory===taxonomy.subcategory):product.brand===scope);};
+const filterScope=(scope,product)=>{const taxonomy=parseTaxonomyScope(scope);return scope==='all'||(scope==='new'?product.isNew:taxonomy?inArea(product,taxonomy.area)&&(!taxonomy.subcategory||product.taxonomySubcategory===taxonomy.subcategory):product.brand===scope);};
 for(const scope of ['all','new',...Object.keys(catalogSlugs),...taxonomyScopes]){
   const scoped=products.filter(product=>filterScope(scope,product));
   const taxonomy=parseTaxonomyScope(scope);
   const facet=taxonomy?.area?'taxonomySubcategory':'area';
-  for(const category of new Set(scoped.map(product=>product[facet]))){
-    const matching=scoped.filter(product=>product[facet]===category);
+  for(const category of new Set(scoped.flatMap(product=>facet==='area'?productAreas(product):[product[facet]]))){
+    const matching=scoped.filter(product=>facet==='area'?inArea(product,category):product[facet]===category);
     if(matching.length) {const selected=categoryImageProduct(category,products,matching);thumbs.set(selected.image,categoryThumbnailPath(selected.image));}
   }
 }
 await mkdir(new URL('assets/catalog/',output),{recursive:true});
 for(const [src,dest] of thumbs){
   const image=await loadImage((src.startsWith('/assets/')?'src':'public')+src);
-  const scale=Math.min(1,800/Math.max(image.width,image.height));
+  const scale=Math.min(1,1600/Math.max(image.width,image.height));
   const canvas=createCanvas(Math.round(image.width*scale),Math.round(image.height*scale));
   canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-  await writeFile(new URL('.'+dest,output),canvas.toBuffer('image/webp'));
+  await writeFile(new URL('.'+dest,output),canvas.toBuffer('image/webp',90));
+  registerMediaDimensions(dest,{width:canvas.width,height:canvas.height});
 }
 
 const year = new Date().getUTCFullYear();
@@ -149,31 +157,32 @@ const discovery = await buildDiscovery(systems, translations);
 if (new Set(products.map(p => p.slug)).size !== products.length) throw new Error('Product slugs are no longer unique; the catalog filter maps by slug.');
 for (const product of products) product.catalogs = discovery.systemCatalogs[product.slug] || [];
 const about = await loadAboutData();
-const siteData = {...discovery, ...about};
+const editorial=await loadEditorialData({includeDrafts:false});
+const siteData = {...discovery, ...about,editorial};
 await writeFile(new URL('catalog-library-index.json', output), JSON.stringify(discovery.catalogs));
 await writeFile(new URL('search-index.json', output), JSON.stringify(discovery.search));
 
 const pages = Object.entries(translations).flatMap(([lang, t]) => {
   const alternate = lang === 'ru' ? 'en' : 'ru';
   const otherLanguage = { lang: alternate, t: translations[alternate] };
-  return [null, ...Object.keys(catalogSlugs), ...taxonomyScopes, 'library', 'about-page', 'contacts-page', 'brands-page', 'academy-page', 'conferences-page', 'not-found'].map(async (scope) => {
-    const route = scope === 'conferences-page' ? homeRoute(lang)+'conferences/' : scope === 'academy-page' ? homeRoute(lang)+'academy/' : scope === 'about-page' ? homeRoute(lang)+'about/' : scope === 'contacts-page' ? homeRoute(lang)+'contacts/' : scope === 'brands-page' ? homeRoute(lang)+'brands/' : scope === 'not-found' ? homeRoute(lang)+'404/' : scope === 'library' ? homeRoute(lang) + 'catalogs/' : scope ? catalogRoute(lang, scope) : homeRoute(lang);
+  return [null, ...Object.keys(catalogSlugs), ...taxonomyScopes, 'library', 'events-page', 'certificates-page', 'contacts-page', 'brands-page', 'academy-page', 'conferences-page', 'not-found'].map(async (scope) => {
+    const route = scope === 'conferences-page' ? homeRoute(lang)+'conferences/' : scope === 'academy-page' ? homeRoute(lang)+'academy/' : scope === 'events-page' ? homeRoute(lang)+'events/' : scope === 'certificates-page' ? homeRoute(lang)+'certificates/' : scope === 'contacts-page' ? homeRoute(lang)+'contacts/' : scope === 'brands-page' ? homeRoute(lang)+'brands/' : scope === 'not-found' ? homeRoute(lang)+'404/' : scope === 'library' ? homeRoute(lang) + 'catalogs/' : scope ? catalogRoute(lang, scope) : homeRoute(lang);
     const directory = new URL('.' + route, output);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL('index.html', directory), render(lang, t, year, products, scope, otherLanguage, null, siteData));
     // Only catalog listings have a tile grid, and only those with more than one
     // page of products need the rest of the tiles as a separate fragment.
-    if(scope && !['library','about-page','contacts-page','brands-page','academy-page','conferences-page','not-found'].includes(scope)){
+    if(scope && !['library','events-page','certificates-page','contacts-page','brands-page','academy-page','conferences-page','not-found'].includes(scope)){
       const scoped=products.filter(product=>filterScope(scope,product));
       const rest=renderCatalogTileArray(lang,t,scoped,otherLanguage).slice(24);
-      if(rest.length)await writeFile(new URL('catalog-products.html',directory),rest.join(''));
+      if(rest.length)await writeFile(new URL('catalog-products.html',directory),constrainImageMarkup(rest.join('')));
     }
   });
 });
 
 await Promise.all([
   ...pages,
-  ...['styles.css', 'homepage.css', 'catalog.css', 'home.js', 'catalog.js', 'client.js', 'system.css', 'system.js', 'catalog-selection.js', 'catalog-engine.js', 'discovery.css', 'discovery.js', 'pdf-viewer.js', 'academy.css', 'academy.js', 'conferences.css']
+  ...['editorial.css','editorial-engine.js','events.js','styles.css', 'homepage.css', 'catalog.css', 'hero-sequence.js', 'home.js', 'catalog.js', 'client.js', 'system.css', 'system.js', 'catalog-selection.js', 'catalog-engine.js', 'discovery.css', 'discovery.js', 'pdf-viewer.js', 'academy.css', 'academy.js', 'conferences.css']
     .map((file) => copyFile(new URL(file, source), new URL(file, output))),
   cp(new URL('./public/images/brands/', import.meta.url), new URL('images/brands/', output), { recursive: true }),
   // Academy photographs and club logos, once content/academy/ has been
@@ -185,14 +194,22 @@ await Promise.all([
   // Manufacturer-partner logos that are not part of the brand marks in
   // src/assets; scripts/prepare-partner-assets.py writes them.
   existsSync(PARTNER_IMAGES) ? cp(PARTNER_IMAGES, new URL('images/partners/', output), { recursive: true }) : null,
+  cp(new URL('./public/home/', import.meta.url), new URL('home/', output), {recursive: true}),
   cp(new URL('assets/', source), new URL('assets/', output), { recursive: true }),
 ]);
 
-for(const asset of [...about.clients.map(c=>clientLogo(c.id)),...about.certificates.flatMap(c=>[certificateThumb(c.id),certificateDocument(c.id)])]){
+await cp(new URL('./content/home/', import.meta.url), new URL('home/', output), {recursive: true, filter: file => !file.endsWith('.md')});
+
+for(const asset of about.clients.map(c=>clientLogo(c.id))){
   const target=new URL('.'+asset,output);
   await mkdir(new URL('.',target),{recursive:true});
-  await copyFile(path.resolve('public','.'+asset),target);
+  const dropped=path.resolve('content/certificates',path.basename(asset));
+  await copyFile(existsSync(dropped)&&asset.startsWith('/images/certificates/')?dropped:path.resolve('public','.'+asset),target);
 }
+
+for(const certificate of about.certificates)await prepareCertificateAssets(certificate,output);
+
+await copyInnovationAssets(editorial.innovations,output);
 
 const copiedSystemAssets = new Set();
 for (const system of systems) {
@@ -222,7 +239,7 @@ const routes = new Set();
 for (const lang of ['ru','en']) {
   routes.add(homeRoute(lang));
   for (const scope of Object.keys(catalogSlugs)) routes.add(catalogRoute(lang,scope));
-  for (const extra of ['catalogs/','about/','contacts/','brands/','academy/','conferences/']) routes.add(homeRoute(lang)+extra);
+  for (const extra of ['events/','catalogs/','certificates/','contacts/','brands/','academy/','conferences/']) routes.add(homeRoute(lang)+extra);
   for(const scope of taxonomyScopes)routes.add(catalogRoute(lang,scope));
   for (const system of systems) routes.add(systemRoute(system,lang));
 }
@@ -231,7 +248,7 @@ await writeFile(new URL('sitemap.xml',output),'<?xml version="1.0" encoding="UTF
 await writeFile(new URL('robots.txt',output),'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://www.xpmed.uz/sitemap.xml\n');
 await copyFile(new URL('404/index.html',output),new URL('404.html',output));
 const oldRoutes = new Map([
- ['/o-nas/','/about/'],['/about-us/','/en/about/'],['/kontakty/','/contacts/'],['/contacts/','/contacts/'],['/homepage/','/en/'],
+ ['/about/','/'],['/en/about/','/en/'],['/o-nas/','/'],['/about-us/','/en/'],['/kontakty/','/contacts/'],['/contacts/','/contacts/'],['/homepage/','/en/'],
 ]);
 for(const system of systems)for(const source of system.legacySources||[]){
  if(!source.url)continue;
@@ -248,6 +265,19 @@ for(const [legacy,area] of Object.entries(legacyCategoryAreas)){
   oldRoutes.set('/en/catalog/'+brand+'/?category='+legacy,'/en/catalog/'+area+'/');
  }
 }
+// Retired product URLs and original XPMED aliases go directly to their category.
+const retirements=JSON.parse(await readFile(new URL('./content/catalog-retirements.json',import.meta.url),'utf8'));
+for(const record of retirements)for(const {from,to}of record.redirects)oldRoutes.set(from,to);
+for(const [brand,area]of [['biotechni','joint-replacement'],['ge-healthcare','general-surgery']])for(const prefix of ['', '/en'])oldRoutes.set(prefix+'/catalog/'+brand+'/',prefix+'/catalog/'+area+'/');
+
+// Retired area routes go directly to their clinical destinations in both languages.
+const retiredAreas={
+ 'endoscopy-visualization':{'':'general-surgery',cameras:'general-surgery/cameras','light-sources':'general-surgery/light-sources',monitors:'general-surgery/monitors',scopes:'sports-arthroscopy/scopes','video-accessories':'general-surgery/video-accessories','surgical-imaging':'general-surgery/surgical-imaging'},
+ 'powered-instruments':{'':'trauma','power-systems':'trauma/power-systems',blades:'trauma/blades',burs:'trauma/burs','powered-accessories':'trauma/powered-accessories'},
+};
+for(const prefix of ['', '/en'])for(const [area,subs]of Object.entries(retiredAreas))for(const [sub,target]of Object.entries(subs))oldRoutes.set(prefix+'/catalog/'+area+'/'+(sub?sub+'/':''),prefix+'/catalog/'+target+'/');
+for(const [from,to]of oldRoutes){if(to.includes('/catalog/endoscopy-visualization/'))oldRoutes.set(from,to.replace('/catalog/endoscopy-visualization/','/catalog/general-surgery/'));}
+
 // /icost/ was the congress page before it became the conferences page.
 // vercel.json answers it with a 301; this stub keeps the old address working
 // on any other host, and in the local preview server, which serves files only.

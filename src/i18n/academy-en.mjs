@@ -16,7 +16,6 @@ export default {
   },
 
   stats: [
-    {value: 8, suffix: '+', label: 'years of experience'},
     {value: 15, suffix: '+', label: 'experts'},
     {value: 100, suffix: '+', label: 'trainees'},
     {value: 20, suffix: '+', label: 'partners'},
@@ -31,7 +30,7 @@ export default {
     ],
     image: 'XPMED Academy physicians',
     points: [
-      {title: 'Expertise', text: '8+ years of combined experience in orthopedics, neurosurgery and sports medicine.'},
+      {title: 'Expertise', text: 'Combined experience in orthopedics, neurosurgery and sports medicine.'},
       {title: 'Innovation', text: 'Current treatment techniques and international training standards.'},
       {title: 'Education', text: 'Regular masterclasses, seminars and consultations.'},
     ],

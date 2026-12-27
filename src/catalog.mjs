@@ -1,3 +1,7 @@
+import {inArea,productAreas} from './catalog-engine.js';
+import {areaIcon} from './area-icons.mjs';
+import {areaManufacturers,manufacturerName,onRequest,areaKeys} from './clinical-taxonomy.mjs';
+import {CONTACT_DIALOG_ID} from './contact-panel.mjs';
 import {brandName} from './i18n/discovery.mjs';
 import {discovery} from './i18n/discovery.mjs';
 import { catalogRoute, homeRoute } from './navigation.mjs';
@@ -62,7 +66,7 @@ export function renderCatalogTileArray(lang,t,products,otherLanguage){
   const brandLabels={...t.labels,...copy.extraBrands};
   return products.map(product=>{
     const {brand,specialty}=product;
-    const search=[product['name_'+lang],product['name_'+otherLanguage.lang],product['tagline_'+lang],product.searchText,...(product.refCodes||[]),product['tagline_'+otherLanguage.lang],product['description_'+lang],brandLabels[brand]??(brand==='unspecified'?'':brand),taxonomyLabel(lang,product.area),taxonomyLabel(otherLanguage.lang,product.area),taxonomyLabel(lang,product.taxonomySubcategory),taxonomyLabel(otherLanguage.lang,product.taxonomySubcategory),productTypeLabels[product.productType]?.[lang],...specialty.flatMap(key=>[t.labels[key],otherLanguage.t.labels[key]])].join(' ');
+    const search=[product['name_'+lang],product['name_'+otherLanguage.lang],product['tagline_'+lang],product.searchText,...(product.refCodes||[]),product['tagline_'+otherLanguage.lang],product['description_'+lang],brandLabels[brand]??(brand==='unspecified'?'':brand),...productAreas(product).flatMap(area=>[taxonomyLabel(lang,area),taxonomyLabel(otherLanguage.lang,area)]),taxonomyLabel(lang,product.taxonomySubcategory),taxonomyLabel(otherLanguage.lang,product.taxonomySubcategory),productTypeLabels[product.productType]?.[lang],...specialty.flatMap(key=>[t.labels[key],otherLanguage.t.labels[key]])].join(' ');
     return renderProductTile(product,lang,t.homepage.learnMore,search);
   });
 }
@@ -77,13 +81,15 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
   const hasBrandIntro=Object.hasOwn(copy.brandIntro,scope);
   const route = catalogRoute(lang, scope);
   const scopedProducts = products.filter((product) => (
-    scope === 'all' || (scope === 'new' ? product.isNew : taxonomyScope ? product.area===taxonomyScope.area&&(!taxonomyScope.subcategory||product.taxonomySubcategory===taxonomyScope.subcategory) : product.brand === scope)
+    scope === 'all' || (scope === 'new' ? product.isNew : taxonomyScope ? inArea(product,taxonomyScope.area)&&(!taxonomyScope.subcategory||product.taxonomySubcategory===taxonomyScope.subcategory) : product.brand === scope)
   ));
+
+  if(taxonomyScope&&!scopedProducts.length)return `<section class="info-hero sp-dark hex-pattern"><div class="container">${areaIcon(taxonomyScope.area)}<h1>${escape(heading)}</h1><p>${escape(areaManufacturers[taxonomyScope.area].map(manufacturerName).join(' · '))}</p></div></section><section class="section area-request"><div class="container"><h2>${escape(onRequest(lang))}</h2><p>${lang==='ru'?'Свяжитесь с нами, чтобы подобрать изделия и получить информацию о поставках.':'Contact us for product selection and supply information.'}</p><button class="button" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${escape(t.contactUs)}</button></div></section>`;
 
   const introProduct = scopedProducts.find(({ id }) => id === introProducts[scope]) ?? scopedProducts[0];
   const categoryFacet=taxonomyScope?.area?'taxonomySubcategory':'area';
-  const categories = [...new Set(scopedProducts.map(p=>p[categoryFacet]))].flatMap(key => {
-    const matching = scopedProducts.filter((product) => product[categoryFacet] === key);
+  const categories = [...new Set(scopedProducts.flatMap(p=>categoryFacet==='area'?productAreas(p):[p[categoryFacet]]))].filter(Boolean).flatMap(key => {
+    const matching = scopedProducts.filter((product) => (categoryFacet==='area'?inArea(product,key):product[categoryFacet]===key));
     if (!matching.length) return [];
     const imageProduct = categoryImageProduct(key,products,matching);
     const target=taxonomyScope?.area?areaRoute(lang,taxonomyScope.area,key):areaRoute(lang,key);
@@ -98,7 +104,7 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
 
   const brandLabels = { ...t.labels, ...copy.extraBrands };
   const facets = [
-    ['area', copy.area, Object.fromEntries(Object.keys(clinicalAreas).map(key=>[key,taxonomyLabel(lang,key)])), scopedProducts.map(({area})=>area)],
+    ['area', copy.area, Object.fromEntries(Object.keys(clinicalAreas).map(key=>[key,taxonomyLabel(lang,key)])), areaKeys],
     ['subcategory', d.subcategory, Object.fromEntries(Object.keys(subcategoryLabels).map(key=>[key,taxonomyLabel(lang,key)])), scopedProducts.map(p=>p.taxonomySubcategory)],
     ['brand', copy.brand, brandLabels,scopedProducts.map(({ brand }) => brand).filter((brand) => brand && !['unspecified','unassigned'].includes(brand))],
     ['type',copy.type,Object.fromEntries(Object.keys(productTypeLabels).map(key=>[key,productTypeLabels[key][lang]])),scopedProducts.map(p=>p.productType)],
@@ -106,14 +112,14 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
   ];
   const checkboxes = facets.filter(([, , , values]) => new Set(values).size>1).map(([key, title, labels, values]) => `<fieldset>
     <legend>${escape(title)}</legend>
-    ${[...new Set(values)].map((value) => `<label class="catalog-option"><input type="checkbox"
-      name="${key}" value="${escape(value)}"><span>${escape(labels[value] ?? value)}</span><small data-facet-count>${values.filter(v=>v===value).length}</small></label>`).join('')}
+    ${[...new Set(values)].filter(Boolean).map((value) => key==='area'&&!scopedProducts.some(p=>inArea(p,value))?`<a class="catalog-option catalog-option--request" href="${escape(areaRoute(lang,value))}">${areaIcon(value)}<span>${escape(labels[value])}</span><small>${escape(onRequest(lang))}</small></a>`:`<label class="catalog-option"><input type="checkbox"
+      name="${key}" value="${escape(value)}">${key==='area'?areaIcon(value):''}<span>${escape(labels[value] ?? value)}</span><small data-facet-count>${key==='area'?scopedProducts.filter(p=>inArea(p,value)).length:values.filter(v=>v===value).length}</small></label>`).join('')}
   </fieldset>`).join('');
 
   const tiles=renderCatalogTileArray(lang,t,scopedProducts,otherLanguage).slice(0,pageSize).join('');
-  const brandAreaGroups=brandPage?[...new Set(scopedProducts.map(p=>p.area))].map(area=>{
-    const members=scopedProducts.filter(p=>p.area===area);
-    return `<details class="brand-area-group"><summary><span>${escape(taxonomyLabel(lang,area))}</span><small>${escape(copy.categoryCount(members.length))}</small></summary><ul>${members.map(product=>`<li><a href="${escape(product.documents.find(d=>d.type==='product-page')[lang])}">${escape(product['name_'+lang])}</a></li>`).join('')}</ul></details>`;
+  const brandAreaGroups=brandPage?[...new Set(scopedProducts.flatMap(productAreas))].map(area=>{
+    const members=scopedProducts.filter(p=>inArea(p,area));
+    return `<details class="brand-area-group"><summary><span>${escape(area?taxonomyLabel(lang,area):(lang==='ru'?'Клиническое направление уточняется':'Clinical placement under review'))}</span><small>${escape(copy.categoryCount(members.length))}</small></summary><ul>${members.map(product=>`<li><a href="${escape(product.documents.find(d=>d.type==='product-page')[lang])}">${escape(product['name_'+lang])}</a></li>`).join('')}</ul></details>`;
   }).join(''):'';
 
   return `<section class="catalog-banner section--dark hex-pattern" aria-labelledby="catalog-title">

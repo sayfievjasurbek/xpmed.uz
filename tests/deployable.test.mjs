@@ -30,7 +30,7 @@ async function referencedAssets() {
   systems.forEach(collect);
   const about = await loadAboutData();
   for (const client of about.clients) assets.add(clientLogo(client.id));
-  for (const record of about.certificates) { assets.add(certificateThumb(record.id)); assets.add(certificateDocument(record.id)); }
+  for (const record of about.certificates) for(const asset of [record.image,record.document,record.originalUrl].filter(Boolean))assets.add(asset);
   return assets;
 }
 
@@ -47,6 +47,18 @@ test('Every asset the build copies is in the repository, or restorable by the bu
       assert.ok(tracked.has(`catalogs-source/${brand.name}/${name}`), `catalogs-source/${brand.name}/${name} is not tracked`);
       restorable.add(`/catalogs/${brand.name}/${slug(name.replace(/\.pdf$/i, ''))}/source.pdf`);
     }
+  }
+
+  // Certificate originals are a new build input. Include non-ignored pending
+  // source files so this check works before the user's changes are staged.
+  const certificateSources=new Set(execFileSync('git',['ls-files','--cached','--others','--exclude-standard','content/certificates'],{encoding:'utf8'}).split('\n').filter(Boolean));
+  const {certificates}=await loadAboutData();
+  for(const record of certificates)if(record.file){
+    const source='content/certificates/'+record.file;
+    assert.ok(certificateSources.has(source),`${source} is missing or ignored by git`);
+    await fs.access(source);
+    restorable.add(record.originalUrl);
+    if(record.file.endsWith('.pdf'))restorable.add(record.image);
   }
 
   const missing = [...await referencedAssets()]

@@ -1,3 +1,5 @@
+import {productAreas} from '../src/catalog-engine.js';
+import {areaKeys,areaManufacturers} from '../src/clinical-taxonomy.mjs';
 // The brand switcher over the homepage area tiles. Every brand's grid is
 // rendered into the page and the script only decides which one is shown, so
 // what matters here is that each grid holds the right areas, the right counts
@@ -34,7 +36,7 @@ test('Every brand has its own grid and only "all brands" is visible without scri
       assert.ok(html.includes(`data-brand-tiles="${brand}" hidden`), `${lang}: ${brand}'s grid is not hidden`);
     }
     // The visible grid is the one with all eight clinical areas.
-    assert.equal((grid(html, 'all').match(/class="area-tile"/g) || []).length, 8);
+    assert.equal((grid(html, 'all').match(/class="area-tile(?: area-tile--request)?"/g) || []).length, areaKeys.length);
   }
 });
 
@@ -42,9 +44,9 @@ test('A brand grid holds exactly the areas that brand sells into, with its own c
   const html = section(await page('ru'));
   for (const brand of brands) {
     const areas = new Map();
-    for (const product of products.filter(p => p.brand === brand)) areas.set(product.area, (areas.get(product.area) || 0) + 1);
+    for (const product of products.filter(p => p.brand === brand)) for(const area of productAreas(product))areas.set(area,(areas.get(area)||0)+1);
     const markup = grid(html, brand);
-    assert.equal((markup.match(/class="area-tile"/g) || []).length, areas.size, `${brand}: tile count`);
+    assert.equal((markup.match(/class="area-tile(?: area-tile--request)?"/g) || []).length, areaKeys.filter(a=>areaManufacturers[a].includes(brand)||areas.has(a)).length, `${brand}: tile count`);
     for (const [area, count] of areas) {
       assert.ok(markup.includes(`?area=${area}#catalog-results`), `${brand}: no tile linking to ${area}`);
       const plural = count % 10 === 1 && count % 100 !== 11 ? 'продукт'
@@ -52,7 +54,7 @@ test('A brand grid holds exactly the areas that brand sells into, with its own c
       assert.ok(markup.includes(`${count} ${plural}`), `${brand}/${area}: expected ${count} ${plural}`);
     }
     // The tab already names the brand, so the tiles do not repeat it.
-    assert.ok(!markup.includes('area-tile__brands'), `${brand}: tiles still carry the brand line`);
+    if(areaKeys.some(a=>areaManufacturers[a].includes(brand)&&!areas.has(a)))assert.ok(markup.includes('Продукция по запросу'));
   }
   // The all-brands grid is the one that keeps the brand line on the tile.
   assert.ok(grid(html, 'all').includes('area-tile__brands'));

@@ -5,8 +5,6 @@ export const catalogSlugs = {
   conmed: 'conmed/',
   synimed: 'synimed/',
   new: 'new/',
-  biotechni: 'biotechni/',
-  'ge-healthcare': 'ge-healthcare/',
 };
 
 export function homeRoute(lang) {
@@ -45,9 +43,10 @@ export function destination(key, lang) {
   if (areaKeys.includes(key)) return areaRoute(lang,key);
   if (Object.hasOwn(catalogSlugs, key)) return catalogRoute(lang, key);
   if (Object.hasOwn(categoryDestinations, key)) return catalogRoute(lang, ...categoryDestinations[key]);
-  if (key === 'certificates' || key === 'clients') return homeRoute(lang) + 'about/#' + key;
+  if (key === 'certificates') return homeRoute(lang)+'certificates/';
+  if (key === 'clients') return homeRoute(lang)+'#clients';
   if (key === 'partners') return homeRoute(lang) + 'contacts/#partnership';
-  if (key === 'company') return homeRoute(lang) + 'about/';
+  if (key === 'company') return homeRoute(lang);
   if (key === 'partners-page') return homeRoute(lang) + 'brands/';
   if (key === 'academy') return homeRoute(lang) + 'academy/';
   if (key === 'conferences') return homeRoute(lang) + 'conferences/';
@@ -60,17 +59,13 @@ export const brands = {
   synimed: ['cement', 'needles'],
 };
 
-export const about = ['company', 'academy', 'conferences', 'partners-page', 'certificates', 'clients', 'partners'];
+export const about = ['academy', 'conferences', 'partners-page', 'certificates', 'clients', 'partners'];
 
 export const contact = {
-  phones: [
-    { label: '+998 95 476 66 60', tel: '+998954766660' },
-    { label: '+998 77 371 66 60', tel: '+998773716660' },
-    { label: '+998 99 022 66 60', tel: '+998990226660' },
-  ],
-  phone: '+998 95 476 66 60',
-  tel: '+998954766660',
-  email: 'info@xpmed.com',
+  phones: [{ label: '+998 99 794 66 60', tel: '+998997946660' }],
+  phone: '+998 99 794 66 60',
+  tel: '+998997946660',
+  email: 'info@xpmedgroup.com',
   website: 'https://www.xpmed.uz',
   coordinates: { latitude: 41.269680, longitude: 69.240328 },
 };

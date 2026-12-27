@@ -1,3 +1,5 @@
+import {renderEventsPage} from './editorial-sections.mjs';
+import {renderCertificatesPage} from './certificates-page.mjs';
 import {CONTACT_DIALOG_ID} from './contact-panel.mjs';
 import {renderClients, renderCertificates} from './about-sections.mjs';
 import {brandCatalogRoute, contact, destination, socialLinks} from './navigation.mjs';
@@ -16,6 +18,8 @@ const map = (t) => {
 };
 
 export function renderInfoPage(lang,t,products,scope,siteData={}) {
+  if(scope==='events-page')return renderEventsPage(lang,siteData.editorial?.events);
+  if(scope==='certificates-page')return renderCertificatesPage(lang,t,siteData.certificates);
   const c=t.info,about=scope==='about-page',brandsPage=scope==='brands-page',notFound=scope==='not-found',title=notFound?c.notFoundTitle:about?c.aboutTitle:brandsPage?c.brandsPageTitle:c.contactsTitle,description=notFound?c.notFoundDescription:about?c.aboutDescription:brandsPage?c.brandsPageDescription:c.contactsDescription;
   if(notFound)return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">404</p><h1>${escape(title)}</h1><p>${escape(description)}</p><a class="button" href="${escape(destination('catalog',lang))}">${escape(c.notFoundAction)}</a></div></section>`;
   const social=Object.entries(socialLinks).map(([key,url])=>`<li>${url?`<a href="${escape(url)}" target="_blank" rel="noopener">${escape(t.platforms[key])}</a>`:`<span>${escape(t.platforms[key])} · ${escape(c.socialPending)}</span>`}</li>`).join('');
@@ -38,7 +42,6 @@ export function renderInfoPage(lang,t,products,scope,siteData={}) {
 
   return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">XPMED</p><h1>${escape(title)}</h1><p>${escape(description)}</p></div></section>
   ${about?`<section class="info-story section"><div class="container info-story-grid"><div><p class="eyebrow">XPMED</p><h2>${escape(c.storyTitle)}</h2><p>${escape(c.story)}</p></div><img src="/assets/home/mission-clinicians.webp" alt="${escape(t.homepage.mission.image)}" loading="lazy" decoding="async"></div></section>
-  <section class="info-stats sp-dark hex-pattern"><div class="container">${['8+','7000+','500+','3'].map((value,i)=>`<div><strong>${value}</strong><span>${escape(c.stats[i])}</span>${i===3?'<small>USA · France · China</small>':''}</div>`).join('')}</div></section>
   <section class="section info-brands"><div class="container"><p class="eyebrow">XPMED</p><h2>${escape(c.brandsTitle)}</h2><p>${escape(c.brandsDescription)}</p><div class="info-brand-grid">${brands}</div></div></section>
   ${renderClients(lang,t,siteData.clients)}
   ${renderCertificates(lang,t,siteData.certificates)}`

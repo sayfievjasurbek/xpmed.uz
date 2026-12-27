@@ -1067,3 +1067,78 @@ img.is-light-mark { filter: invert(1); opacity: .78; }
 .social-links--header a:hover { color: var(--navy); }
 
 @media (max-width: 680px) { .social-links--header { display: none; } }
+
+/* Shared single-row header and compact footer. */
+:root { --header-height: 88px; }
+.header-bar { gap: 24px; grid-template-columns: auto minmax(0, 1fr) auto; }
+.header-side { display: flex; align-items: center; justify-content: flex-end; gap: clamp(16px, 2vw, 30px); }
+.header-actions { gap: 12px; min-height: 44px; flex-shrink: 0; }
+.desktop-nav { gap: clamp(18px, 2vw, 30px); }
+.footer-top { grid-template-columns: minmax(0, 360px) minmax(0, 1fr) auto; gap: 40px; padding-block: 56px 40px; border-bottom: 0; }
+.footer-brand p { max-width: 42ch; }
+.footer-contact { display: grid; gap: 8px; max-width: 43ch; font-size: 13px; font-style: normal; line-height: 1.6; color: var(--footer-muted); }
+.footer-contact a { width: fit-content; }
+.footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.footer-socials { justify-content: flex-end; }
+.footer-socials a { border: 0; border-radius: 50%; background: rgba(255,255,255,.06); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.partner-card:not(.partner-card--detailed) .partner-card__logo { background: transparent; border-radius: 0; padding-inline: 0; }
+@media (max-width: 1100px) and (min-width: 1025px) {
+  .header-bar { gap: 16px; }
+  .header-bar .logo { width: 140px; }
+  .desktop-nav { gap: 18px; }
+  .header-side { gap: 16px; }
+}
+@media (max-width: 1024px) {
+  :root { --header-height: 76px; }
+  .header-bar { grid-template-areas: "logo side menu"; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
+  .desktop-nav { display: none; }
+  .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .footer-socials { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  :root { --header-height: 72px; }
+  .header-bar { gap: 10px; }
+  .header-bar .logo { width: 124px; }
+  .header-actions { gap: 8px; }
+  .footer-top { grid-template-columns: 1fr; gap: 30px; padding-block: 40px 30px; }
+  .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 18px; gap: 20px; }
+  .footer-nav .link-list { font-size: 14px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+/* Negative wordmarks retain the manufacturer's exact artwork. SPINENDOS
+   uses this same white rendering on its official dark header and footer. */
+.partner-card__logo img.is-negative-mark { filter: brightness(0) invert(1); }
+
+/* Client-approved clinical areas and document library. */
+.desktop-nav {gap:clamp(12px,1.4vw,25px)}
+.desktop-nav .nav-trigger{font-size:clamp(14px,1.2vw,17px)}
+.area-menu__areas{max-height:min(72vh,720px);overflow-y:auto}
+.area-menu__areas [role=tab]{padding-block:11px}
+.area-tile>.area-icon{position:absolute;top:24px;right:24px;width:28px;height:28px}
+.area-tile__art>.area-icon{width:100px;height:100px;stroke-width:1.5}
+.area-tile__brands{display:block;white-space:normal;line-height:1.6;overflow-wrap:anywhere}
+.area-tile--request .area-tile__go{border:1px solid currentColor;padding:7px 12px;border-radius:2px}
+.area-tile--request .area-tile__art{display:grid;place-items:center;background:radial-gradient(ellipse,rgba(0,187,152,.08),transparent 70%)}
+.area-tile--request .area-tile__art>.area-icon{width:80px;height:80px}
+.area-tile--request .area-tile__art path{vector-effect:non-scaling-stroke}
+.area-tile--request .area-tile__foot{align-items:flex-start;flex-direction:column;gap:14px}
+.area-tile--request .area-tile__go{opacity:1;transform:none;background:transparent;cursor:pointer}
+.certificate-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d9e3e7;margin-top:56px;border:1px solid #d9e3e7}
+.certificate-categories a{display:flex;gap:14px;padding:24px;background:#f6fafb;color:var(--navy);font-size:16px;line-height:1.5}
+.certificate-categories a:hover,.certificate-categories a:focus-visible{background:#e2f5ef}
+.certificate-categories span{color:#008e77}
+.certificate-category{scroll-margin-top:130px;border-bottom:1px solid #d9e3e7}
+.certificate-category h2{max-width:1000px;margin-bottom:32px}
+.certificate-request{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.certificate-image-viewer{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:24px;background:#101d26;color:white;border:0}
+.certificate-image-viewer>img{display:block;max-width:100%;height:calc(100% - 80px);margin:auto;object-fit:contain}
+.area-request .button{margin-top:24px}
+
+@media(max-width:700px){.certificate-categories{grid-template-columns:1fr}.certificate-categories a{padding:18px}.area-tile__foot{flex-wrap:wrap;gap:12px}.certificate-category{scroll-margin-top:90px}}
+.certificate-card__frame img{object-fit:contain;object-position:center;background:#fff}
+.certificate-card__status{font-size:13px;font-weight:500;line-height:1.5}
+.certificate-card__status.is-expired{color:#8e421c}
+.certificate-card__note{font-size:13px;line-height:1.6;color:#546a75}
+.certificate-card__source{font-size:14px;justify-self:start}
+.certificate-card__meta dd{overflow-wrap:anywhere}

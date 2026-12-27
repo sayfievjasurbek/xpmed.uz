@@ -1,3 +1,4 @@
+import {productAreas} from './catalog-engine.js';
 import {isSelfComponent} from './system-layout.mjs';
 import {isListCatalog,separateListComponents} from './list-catalog.mjs';
 import {prepareCatalogCover} from './catalog-cover.mjs';
@@ -15,7 +16,7 @@ export async function buildDiscovery(systems,translations){
  const systemCatalogs={}; const items=[];
  for(const s of systems.filter(s=>s.status==='published')){
   const taxonomy=classifySystem(s);
-  const categoryLabel=Object.fromEntries(['ru','en'].map(l=>[l,taxonomyLabel(l,taxonomy.area)]));
+  const categoryLabel=Object.fromEntries(['ru','en'].map(l=>[l,productAreas(taxonomy).map(area=>taxonomyLabel(l,area)).join(' · ')]));
   const base={brand:s.brand,brandLabel:brandName(s.brand),categoryLabel,thumbnail:s.heroImage};
   const keywords=catalogSearchText(s);
   items.push({...base,id:s.brand+'/'+s.slug,group:'systems',name:s.name,description:s.description,refCodes:s.refCodes,keywords,url:systemRoute(s),url_en:systemRoute(s,'en')});

@@ -1,66 +1,123 @@
 {
-  "comment": "The manufacturers XPMED distributes. One record per partner, used by the homepage section, /brands and the About page, so the three lists cannot drift apart. 'brand' is the catalog key when the site carries that manufacturer's products; a partner without one shows 'Продукция по запросу' instead of a catalog link. 'areas' are clinical-taxonomy keys, and 'focus' overrides the chip label where the partnership is narrower than the area. Logos: src/assets/home for the marks the site already had, public/images/partners for the ones prepared by scripts/prepare-partner-assets.py.",
-  "order": ["double-medical", "conmed", "synimed", "spinendos", "bonss", "xishan", "boneunion"],
+  "comment": "Official manufacturer partners. Clinical-area memberships follow the client-approved table in src/clinical-taxonomy.mjs. BNS country and logo verified at https://www.bnsmed.com/.",
+  "order": [
+    "double-medical",
+    "conmed",
+    "synimed",
+    "spinendos",
+    "bonss",
+    "xishan",
+    "boneunion",
+    "bns"
+  ],
   "partners": {
     "double-medical": {
       "name": "Double Medical",
       "brand": "double",
-      "country": {"ru": "Китай", "en": "China"},
+      "country": {
+        "ru": "Китай",
+        "en": "China"
+      },
       "logo": "/assets/home/brand-double.webp",
       "light": false,
-      "areas": ["trauma", "joint-replacement", "sports-arthroscopy", "spine"],
+      "areas": [
+        "trauma",
+        "joint-replacement",
+        "sports-arthroscopy",
+        "spine",
+        "neurosurgery"
+      ],
       "website": "https://www.double-medical.com/home_5.html",
       "description": {
         "ru": "Ортопедические импланты для травматологии, эндопротезирования и хирургии позвоночника.",
         "en": "Orthopedic implants for trauma, joint replacement and spine surgery."
-      }
+      },
+      "darkNegative": true
     },
     "conmed": {
       "name": "CONMED",
       "brand": "conmed",
-      "country": {"ru": "США", "en": "USA"},
+      "country": {
+        "ru": "США",
+        "en": "USA"
+      },
       "logo": "/assets/home/brand-conmed.webp",
       "light": false,
-      "areas": ["sports-arthroscopy"],
+      "areas": [
+        "trauma",
+        "joint-replacement",
+        "sports-arthroscopy",
+        "spine",
+        "neurosurgery",
+        "ent",
+        "general-surgery"
+      ],
       "website": "https://www.conmed.com/",
       "description": {
         "ru": "Оборудование и инструменты для артроскопии и спортивной медицины.",
         "en": "Equipment and instruments for arthroscopy and sports medicine."
-      }
+      },
+      "darkLogo": "/images/partners/conmed-official.png"
     },
     "synimed": {
       "name": "Synimed",
       "brand": "synimed",
-      "country": {"ru": "Франция", "en": "France"},
+      "country": {
+        "ru": "Франция",
+        "en": "France"
+      },
       "logo": "/assets/home/brand-synimed.webp",
       "light": false,
-      "areas": ["bone-cements"],
+      "areas": [
+        "joint-replacement",
+        "spine",
+        "neurosurgery",
+        "bone-cements"
+      ],
       "website": "https://www.synimed.com/",
       "description": {
         "ru": "Костные цементы Synicem и изделия для ортопедии и хирургии позвоночника.",
         "en": "Synicem bone cements and devices for orthopedics and spine surgery."
-      }
+      },
+      "darkNegative": true,
+      "darkLogo": "/images/partners/synimed-transparent.png"
     },
     "spinendos": {
       "name": "SPINENDOS",
       "brand": "spinendos",
-      "country": {"ru": "Германия", "en": "Germany"},
+      "country": {
+        "ru": "Германия",
+        "en": "Germany"
+      },
       "logo": "/assets/home/brand-spinendos.webp",
       "light": false,
-      "areas": ["spine"],
-      "focus": {"ru": "Эндоскопическая хирургия позвоночника", "en": "Endoscopic spine surgery"},
+      "areas": [
+        "spine"
+      ],
       "website": "https://spinendos.com/",
       "description": {
         "ru": "Эндоскопы и инструменты для малоинвазивной хирургии позвоночника, Мюнхен.",
         "en": "Endoscopes and instruments for minimally invasive spine surgery, Munich."
-      }
+      },
+      "darkNegative": true
     },
     "bonss": {
       "name": "BONSS",
-      "country": {"ru": "Китай", "en": "China"},
+      "country": {
+        "ru": "Китай",
+        "en": "China"
+      },
       "logo": "/images/partners/bonss.webp",
       "light": false,
-      "areas": ["spine", "ent"],
+      "areas": [
+        "sports-arthroscopy",
+        "spine",
+        "neurosurgery",
+        "ent",
+        "urology",
+        "gynecology",
+        "general-surgery"
+      ],
       "website": "https://en.bonss.com.cn/",
       "description": {
         "ru": "Радиочастотные плазменные системы и инструменты для спинальной и ЛОР-хирургии, Тайчжоу.",
@@ -69,10 +126,18 @@
     },
     "xishan": {
       "name": "Xishan",
-      "country": {"ru": "Китай", "en": "China"},
+      "country": {
+        "ru": "Китай",
+        "en": "China"
+      },
       "logo": "/images/partners/xishan.webp",
       "light": false,
-      "areas": ["spine", "ent"],
+      "areas": [
+        "sports-arthroscopy",
+        "spine",
+        "neurosurgery",
+        "general-surgery"
+      ],
       "website": "https://xishanmed.com/",
       "description": {
         "ru": "Хирургические силовые инструменты и эндоскопические системы, с 1999 года, Чунцин.",
@@ -81,15 +146,43 @@
     },
     "boneunion": {
       "name": "Boneunion Medical",
-      "country": {"ru": "Китай", "en": "China"},
+      "country": {
+        "ru": "Китай",
+        "en": "China"
+      },
       "logo": "/images/partners/boneunion.webp",
       "light": false,
-      "areas": ["trauma", "spine"],
+      "areas": [
+        "trauma",
+        "spine"
+      ],
       "website": "https://www.boneunionmedical.com/",
       "description": {
         "ru": "Пластины, интрамедуллярные системы, аппараты внешней фиксации и спинальные изделия, Сямынь.",
         "en": "Plates, intramedullary nails, external fixators and spinal devices, Xiamen."
-      }
+      },
+      "darkLogo": "/images/partners/boneunion-official.png"
+    },
+    "bns": {
+      "name": "BNS",
+      "legalName": "Beijing Neo Science Co., Ltd.",
+      "brand": "bns",
+      "country": {
+        "ru": "Китай",
+        "en": "China"
+      },
+      "logo": "/images/partners/bns-official.png",
+      "website": "https://www.bnsmed.com/",
+      "areas": [
+        "neurosurgery",
+        "pain-management"
+      ],
+      "description": {
+        "ru": "BNS Neo Science Co., Ltd. — радиочастотные технологии для нейрохирургии и интервенционного лечения хронической боли, Пекин.",
+        "en": "BNS Neo Science Co., Ltd. — radiofrequency technology for neurosurgery and interventional pain management, Beijing."
+      },
+      "light": false,
+      "darkLogo": "/images/partners/bns-official-white.png"
     }
   }
 }

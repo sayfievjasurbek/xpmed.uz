@@ -1,5 +1,5 @@
 // The desktop header row. The sizing is CSS, so what a test can hold is the
-// markup it needs: seven items in order, the two forms of the Academy and
+// markup it needs: six items in order, the two forms of the Academy and
 // ICOST entries (standalone links above 1280px, one folded menu below), and
 // the breakpoints they switch on - including the hamburger, which the script
 // and the stylesheet have to agree about or the row disappears with no way
@@ -11,9 +11,9 @@ import fs from 'node:fs/promises';
 const read = path => fs.readFile(path, 'utf8');
 const nav = html => html.slice(html.indexOf('class="desktop-nav"'), html.indexOf('</nav>', html.indexOf('class="desktop-nav"')));
 
-test('The desktop row carries the seven items in order', async () => {
-  for (const [page, items] of [['dist/index.html', ['Продукция', 'Партнёры', 'Специальности', 'О нас', 'Академия', 'Конференции', 'Контакты']],
-    ['dist/en/index.html', ['Products', 'Partners', 'Specialties', 'About', 'Academy', 'Conferences', 'Contacts']]]) {
+test('The desktop row carries the six items in order', async () => {
+  for (const [page, items] of [['dist/index.html', ['Продукция', 'Партнёры', 'Сертификаты', 'Академия', 'Конференции', 'Контакты']],
+    ['dist/en/index.html', ['Products', 'Partners', 'Certificates', 'Academy', 'Conferences', 'Contacts']]]) {
     const row = nav(await read(page));
     let cursor = -1;
     for (const item of items) {
@@ -24,18 +24,12 @@ test('The desktop row carries the seven items in order', async () => {
   }
 });
 
-test('Academy and Conferences exist both standalone and folded into one menu', async () => {
-  for (const [page, label] of [['dist/index.html', 'Обучение и события'], ['dist/en/index.html', 'Training &amp; events']]) {
-    const row = nav(await read(page));
-    assert.equal((row.match(/nav-link--wide/g) || []).length, 2, `${page}: two standalone links`);
-    assert.ok(row.includes('nav-item--compact'), `${page}: no folded menu`);
-    assert.ok(row.includes(label), `${page}: the folded menu is not labelled`);
-    assert.ok(row.includes('aria-controls="panel-training"'), `${page}: the folded menu has no panel`);
-    const panel = row.slice(row.indexOf('id="panel-training"'));
-    for (const route of page.includes('/en/') ? ['/en/academy/', '/en/conferences/'] : ['/academy/', '/conferences/']) {
-      assert.ok(panel.includes(`href="${route}"`), `${page}: the folded menu is missing ${route}`);
-    }
-  }
+test('Academy and Conferences stay standalone in the final six-item menu',async()=>{
+ for(const page of ['dist/index.html','dist/en/index.html']){
+  const row=nav(await read(page));
+  assert.ok(!row.includes('panel-training'));
+  for(const name of ['academy','conferences'])assert.ok(row.includes(`href="${page.includes('/en/')?'/en':''}/${name}/"`));
+ }
 });
 
 test('The breakpoints are the ones the header is built for', async () => {

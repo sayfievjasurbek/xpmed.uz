@@ -11,5 +11,32 @@
     "en": "USS II 6.0 universal spinal system with its components"
   },
   "registeredAt": "2018-07-06",
-  "order": 2
+  "order": 2,
+  "category": "uzbekistan-registration",
+  "title": {
+    "ru": "Универсальная спинальная система USS II 6.0 с комплектующими",
+    "en": "USS II 6.0 universal spinal system with its components"
+  },
+  "image": "/images/certificates/tbx-01854-07-18.webp",
+  "document": "/catalogs/certificates/tbx-01854-07-18/source.pdf",
+  "issuer": {
+    "ru": "Государственный центр экспертизы и стандартизации лекарственных средств, изделий медицинского назначения и медицинской техники, Министерство здравоохранения Республики Узбекистан",
+    "en": "State Centre of Expertise and Standardization of Medicines, Medical Devices and Medical Equipment, Ministry of Health of the Republic of Uzbekistan"
+  },
+  "issuedAt": null,
+  "expiresAt": "2023-07-06",
+  "sourceUrl": "https://xpmed.uz/",
+  "fileUrl": null,
+  "file": "tbx-01854-07-18.jpg",
+  "sha256": "7f015c6b38b650152a650326599f868016ddda2ea42d42ce4002ebd5bf11eb34",
+  "sourceStatus": "preserved-existing",
+  "series": "tbx-01854-07-18",
+  "newerVersionSearch": {
+    "checkedAt": "2026-12-27",
+    "sources": [
+      "https://xpmed.uz/",
+      "https://old.uzpharm-control.uz/ru/pages/state-register-of-medicines-and-medical-products"
+    ],
+    "result": "No newer original certificate located. Existing supplied scan retained as instructed; its printed expiry is shown."
+  }
 }

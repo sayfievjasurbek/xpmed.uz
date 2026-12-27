@@ -1,0 +1,47 @@
+{
+  "initial": {
+    "uniqueImages": 5992,
+    "flagged": 5286,
+    "byKind": {
+      "photograph/product": 5959,
+      "interface/logo": 20,
+      "vector": 1,
+      "source-reference": 12
+    },
+    "flaggedByKind": {
+      "photograph/product": 5266,
+      "interface/logo": 20
+    }
+  },
+  "final": {
+    "uniqueImages": 5995,
+    "flagged": 3016,
+    "byKind": {
+      "photograph/product": 5962,
+      "interface/logo": 20,
+      "vector": 1,
+      "source-reference": 12
+    },
+    "flaggedByKind": {
+      "photograph/product": 2996,
+      "interface/logo": 20
+    }
+  },
+  "processing": {
+    "native-realesrgan-4x": 3207,
+    "cached-realesrgan-refreshed": 1086,
+    "replaced-from-pdf": 421,
+    "generated-derivative": 55,
+    "realesrgan-2x-from-reviewed-composite": 249,
+    "unresolved": 82,
+    "unresolved-cutout-geometry": 99,
+    "reviewed-native": 3,
+    "new-realesrgan-upscale": 64
+  },
+  "newEnhancementsIncludingEditorial": 3521,
+  "remainingContentFlags": 2996,
+  "remainingUnder1200": 2939,
+  "remainingLowVariance": 237,
+  "nativePassSourceRejections": 484,
+  "nativePassOutputRejections": 897
+}

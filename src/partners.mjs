@@ -3,7 +3,7 @@
 // lists cannot drift apart: adding a manufacturer is one record in the JSON.
 import {readFileSync} from 'node:fs';
 import {brandCatalogRoute, destination} from './navigation.mjs';
-import {taxonomyLabel} from './clinical-taxonomy.mjs';
+import {taxonomyLabel,areaKeys,areaManufacturers} from './clinical-taxonomy.mjs';
 import {escape} from './html.mjs';
 import {icon} from './icons.mjs';
 
@@ -12,18 +12,11 @@ const data = JSON.parse(readFileSync(new URL('../content/partners.json', import.
 export const partners = data.order.map(key => {
   const record = data.partners[key];
   if (!record) throw new Error(`content/partners.json lists "${key}" in order but has no record for it`);
-  return {key, ...record};
+  return {key, ...record, areas:areaKeys.filter(area=>areaManufacturers[area].includes(record.brand||key))};
 });
 
-// Every area any partner works in, in taxonomy order where possible, with
-// ENT last: it has no products yet, so it is not a clinical-taxonomy area.
-export const partnerAreas = [...new Set(partners.flatMap(partner => partner.areas))]
-  .sort((a, b) => (a === 'ent') - (b === 'ent'));
-
-// ENT is a specialty rather than a clinical area of the product taxonomy -
-// the site carries no ENT products yet - and the chip wants the short form,
-// not the full "Оториноларингология (ЛОР)" the specialty menus use.
-export const areaLabel = (lang, t, area) => area === 'ent' ? t.partners.areaEnt : taxonomyLabel(lang, area);
+export const partnerAreas=areaKeys;
+export const areaLabel=(lang,t,area)=>taxonomyLabel(lang,area);
 
 export const partnerHasProducts = (partner, products) =>
   Boolean(partner.brand) && products.some(product => product.brand === partner.brand);
@@ -46,7 +39,7 @@ export function renderPartnerCard(lang, t, partner, products, {index = 0, detail
   const [open, close] = detailed
     ? [`<article class="partner-card partner-card--detailed" id="${escape(partner.key)}"`, '</article>']
     : [`<a class="partner-card" href="${escape(destination('brands', lang) + '#' + partner.key)}"`, '</a>'];
-  const logo = `<span class="partner-card__logo"><img src="${escape(partner.logo)}"${partner.light ? ' class="is-light-mark"' : ''}
+  const logo = `<span class="partner-card__logo"><img src="${escape(!detailed && partner.darkLogo ? partner.darkLogo : partner.logo)}"${!detailed && partner.darkNegative ? ' class="is-negative-mark"' : partner.light ? ' class="is-light-mark"' : ''}
       alt="${escape(partner.name)}" loading="lazy" decoding="async"></span>`;
   return `${open} style="--card-index:${index}" data-partner-areas="${escape(partner.areas.join(' '))}">
     ${logo}

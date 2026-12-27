@@ -1,0 +1,19 @@
+{
+  "provider": "Official upstream Real-ESRGAN release",
+  "model": "realesrgan-x4plus",
+  "sourceUrl": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0",
+  "files": {
+    "realesrgan-x4plus.bin": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf",
+    "realesrgan-x4plus.param": "35330ececcea33b6c397a72548e788d5d53becee4734c50b7fada36e89f10a86"
+  },
+  "runtime": "Real-ESRGAN ncnn Vulkan v0.2.0 macOS; original upstream weights",
+  "postprocessing": {
+    "unsharpMask": {
+      "radius": 0.65,
+      "percent": 45,
+      "threshold": 3
+    },
+    "webpQuality": 90,
+    "cutout": "Manufacturer/source alpha plus conservative connected-background key"
+  }
+}

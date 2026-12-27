@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {loadSystems,prepareSystem} from '../src/catalog-data.mjs';
 import {renderSystem} from '../src/system-page.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
+const retired=new Map(JSON.parse(await readFile('content/catalog-retirements.json','utf8')).map(r=>[`content/products/${r.brand}/${r.slug}.json`,r.archive]));
 const profile=await read('scripts/profiles/double-medical-trauma-part1.json');
 const report=await read('reports/double-medical/trauma-catalogue-part1.json');
 const all=await loadSystems();const systems=all.filter(s=>s.importPartition==='trauma-part1');
@@ -17,7 +18,7 @@ test('Trauma Part 1 imports only the four authorized sections and preserves exis
  for(const [path,hash]of Object.entries(await read('reports/double-medical/trauma-catalogue-part1/existing-system-hashes.json'))){
   const merged=part2.merges?.find(m=>path.endsWith('/'+m.slug+'.json'));
   const sportsMerge=path.endsWith('/m-link-all-inside-meniscal-repair-system.json');
-  const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:merged?`reports/double-medical/trauma-catalogue/merge-backups/${part2.sha256}/${merged.slug}.json`:path;
+  const original=sportsMerge?`reports/double-medical/sports-medicine-catalogue/merge-backups/0564b2ce17c049fc1e77ab714414dcbe4f74e00e785b2ae3e0895b169868e09e/m-link-all-inside-meniscal-repair-system.json`:merged?`reports/double-medical/trauma-catalogue/merge-backups/${part2.sha256}/${merged.slug}.json`:(retired.get(path)||path);
   assert.equal(createHash('sha256').update(await readFile(original)).digest('hex'),hash,path);
   if(merged||sportsMerge){const before=await read(original),after=await read(path);for(const field of ['name','shortDescription','description','specTables','variants','features','hotspots','heroImage','status','sourcePdf','sourcePages'])assert.deepEqual(after[field],before[field],path+': '+field);}
  }

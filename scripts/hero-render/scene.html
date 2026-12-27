@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#02090e;overflow:hidden}canvas{display:block}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(1920,1080);renderer.setPixelRatio(1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#02090e');scene.fog=new THREE.FogExp2('#02090e',.035);
+const camera=new THREE.PerspectiveCamera(35,1920/1080,.1,100);camera.position.set(1,1,13);camera.lookAt(0,0,0);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.06).texture;
+const key=new THREE.DirectionalLight('#d8fbf2',5);key.position.set(4,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight('#17cfbd',7);rim.position.set(-4,1,-2);scene.add(rim);
+const blue=new THREE.DirectionalLight('#2781ce',4);blue.position.set(4,-2,-1);scene.add(blue);
+scene.add(new THREE.AmbientLight('#174653',.5));
+const metal=new THREE.MeshStandardMaterial({color:'#adb9bd',metalness:.97,roughness:.22});
+const bone=new THREE.MeshStandardMaterial({color:'#a9bfba',metalness:.18,roughness:.36});
+const disc=new THREE.MeshStandardMaterial({color:'#174c50',metalness:.3,roughness:.36});
+const lights=new THREE.Group(),spine=new THREE.Group();scene.add(lights,spine);
+// Generic surgical-light canopy; the former implant/plate is removed.
+const housing=new THREE.MeshStandardMaterial({color:'#153039',metalness:.65,roughness:.3});
+const diffuser=new THREE.MeshStandardMaterial({color:'#bdede3',emissive:'#5ed6c4',emissiveIntensity:2,roughness:.4});
+for(let cluster=0;cluster<2;cluster++){const lamp=new THREE.Group();const rim=new THREE.Mesh(new THREE.TorusGeometry(1.05,.10,16,64),housing);lamp.add(rim);for(let n=0;n<7;n++){const angle=n*Math.PI/3,r=n===6?0:.62;const cell=new THREE.Mesh(new THREE.SphereGeometry(.24,24,16),diffuser);cell.scale.z=.22;cell.position.set(r*Math.cos(angle),r*Math.sin(angle),0);lamp.add(cell);}lamp.position.set(cluster?3.9:-3.8,cluster?2.3:1.9,-1-cluster);lamp.rotation.y=cluster?-.4:.35;lights.add(lamp);}
+for(let i=0;i<13;i++){
+ const v=new THREE.Group();const y=-2.7+i*.43,x=.22*Math.sin(i*.27),z=.12*Math.cos(i*.25);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.48-i*.009,.51-i*.009,.29,32,1),bone);body.scale.z=.75;v.add(body);
+ const pad=new THREE.Mesh(new THREE.CylinderGeometry(.45-i*.009,.45-i*.009,.10,32),disc);pad.scale.z=.75;pad.position.y=.205;v.add(pad);
+ const arch=new THREE.Mesh(new THREE.TorusGeometry(.34,.09,10,32,Math.PI*1.65),bone);arch.rotation.x=Math.PI/2;arch.position.z=-.42;v.add(arch);
+ const process=new THREE.Mesh(new THREE.ConeGeometry(.15,.55,10),bone);process.rotation.x=-Math.PI/2;process.position.z=-.92;v.add(process);
+ for(const sign of [-1,1]){const wing=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.47,4,12),bone);wing.rotation.z=sign*1.1;wing.position.set(sign*.52,0,-.28);v.add(wing);}
+ v.position.set(x,y,z);v.rotation.x=.06*Math.sin(i*.3);spine.add(v);
+}
+spine.rotation.y=-.7;spine.rotation.z=.10;
+window.renderFrame=(kind,time)=>{lights.visible=kind==='lights';spine.visible=kind==='spine';const p=time/7;lights.rotation.z=-.08+p*.05;spine.rotation.y=-.7+p*.4;camera.position.z=13-p*.5;camera.position.x=1+.1*Math.sin(p*Math.PI);camera.lookAt(0,0,0);key.position.set(-3+8*p,4,5);rim.intensity=5+3*Math.sin(p*Math.PI);renderer.render(scene,camera);};
+window.renderFrame('lights',0);window.sceneReady=true;
+</script></body></html>

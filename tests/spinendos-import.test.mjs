@@ -55,6 +55,6 @@ test('SPINENDOS photos retain originals and exact 2x enhancement; dimensions are
 });
 
 test('SPINENDOS brand routes, bilingual labels and ordering are integrated',async()=>{
- assert.equal(brandName('spinendos'),'SPINENDOS');assert.deepEqual(orderedBrands(['spinendos','conmed','ge-healthcare','double','synimed','biotechni']),['double','conmed','synimed','biotechni','ge-healthcare','spinendos']);
+ assert.equal(brandName('spinendos'),'SPINENDOS');assert.deepEqual(orderedBrands(['spinendos','conmed','bns','double','synimed','bonss']),['double','conmed','synimed','spinendos','bonss','bns']);
  for(const prefix of ['','en/']){const html=await fs.readFile(`dist/${prefix}catalog/spinendos/index.html`,'utf8');assert.ok(html.includes('brand-spinendos.webp'));assert.ok(html.includes('https://spinendos.com/'));assert.ok(!html.includes('undefined'));}
 });

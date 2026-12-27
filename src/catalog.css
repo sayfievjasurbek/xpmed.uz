@@ -226,3 +226,5 @@
 .catalog-filter-form fieldset[hidden]{display:none}
 @media(max-width:820px){.category-grid>.category-tile{flex-basis:calc((100% - 22px)/2)}}
 @media(max-width:540px){.category-grid>.category-tile,.category-grid[data-columns="2"]>.category-tile{flex-basis:100%}}
+.catalog-option>.area-icon{width:24px;height:24px;flex-shrink:0}
+.catalog-option{align-items:center}

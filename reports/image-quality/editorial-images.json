@@ -1,0 +1,26 @@
+{
+  "3d-interbody-cage": {
+    "status": "new-realesrgan-upscale",
+    "beforeSize": [
+      1080,
+      1080
+    ],
+    "afterSize": [
+      2160,
+      2160
+    ],
+    "sourceUrl": "https://www.double-medical.com/nwdt/137.html",
+    "sourceImageUrl": "https://omo-oss-image.thefastimg.com/portal-saas/pg2024092719322562875/cms/image/54de377d-a71a-4be0-993a-f00610a5f82c.png",
+    "original": "content/innovations/images/_originals/3d-interbody-cage.png",
+    "image": "/editorial/innovations/3d-interbody-cage.webp",
+    "enhancement": {
+      "model": "realesrgan-x4plus",
+      "scale": 2,
+      "originalSize": [
+        1080,
+        1080
+      ],
+      "pipeline": "Official manufacturer photograph; 4x inference downsampled to 2x, light unsharp mask, source-alpha preservation and paper cutout, WebP q90. No generated product design."
+    }
+  }
+}

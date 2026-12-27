@@ -1,0 +1,8 @@
+import {certificateCategories} from './certificate-categories.mjs';
+import {renderCertificateCard} from './about-sections.mjs';
+import {CONTACT_DIALOG_ID} from './contact-panel.mjs';
+import {escape as e} from './html.mjs';
+export function renderCertificatesPage(lang,t,certificates=[]){
+ const title=t.labels.certificates;
+ return `<section class="info-hero sp-dark hex-pattern"><div class="container"><p class="eyebrow">XPMED</p><h1>${e(title)}</h1><p>${e(t.info.certificatesPageDescription)}</p></div></section><div class="container certificates-page"><nav class="certificate-categories" aria-label="${e(title)}">${certificateCategories.map((cat,i)=>`<a href="#${cat.key}"><span>${String(i+1).padStart(2,'0')}</span>${e(cat[lang])}</a>`).join('')}</nav>${certificateCategories.map((cat,i)=>{const docs=certificates.filter(doc=>doc.category===cat.key);return `<section class="certificate-category section" id="${cat.key}" aria-labelledby="title-${cat.key}"><p class="eyebrow">${String(i+1).padStart(2,'0')}</p><h2 id="title-${cat.key}">${e(cat[lang])}</h2>${docs.length?`<div class="certificate-grid">${docs.map(doc=>renderCertificateCard(lang,t,doc)).join('')}</div>`:`<div class="certificate-request"><p>${lang==='ru'?'Документы предоставляются по запросу':'Documents are available on request'}</p><button class="button" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${e(t.info.requestDocuments)}</button></div>`}</section>`}).join('')}</div><dialog class="certificate-image-viewer" id="certificate-image-viewer" aria-labelledby="certificate-image-title"><div class="dialog-heading"><h2 id="certificate-image-title"></h2><button class="icon-button" type="button" data-close aria-label="${e(t.close)}">×</button></div><img alt=""></dialog>`;
+}

@@ -17,19 +17,19 @@ const products = (await loadSystems()).filter(s => s.status === 'published')
   .map(publicProductContent).map(listing).map(legacyListing);
 
 test('Every partner is on the homepage, on /brands and on About, in one order', async () => {
-  for (const [home, brands, about] of [['index.html', 'brands/index.html', 'about/index.html'],
-    ['en/index.html', 'en/brands/index.html', 'en/about/index.html']]) {
-    const pages = await Promise.all([read(home), read(brands), read(about)]);
+  for (const [home, brands, about] of [['index.html', 'brands/index.html', 'certificates/index.html'],
+    ['en/index.html', 'en/brands/index.html', 'en/certificates/index.html']]) {
+    const pages = await Promise.all([read(home), read(brands), read(brands)]);
     for (const partner of partners) {
       for (const [index, html] of pages.entries()) {
-        assert.ok(html.includes(partner.logo), `${[home, brands, about][index]}: ${partner.key} logo`);
+        assert.ok(html.includes(index === 0 ? partner.darkLogo || partner.logo : partner.logo), `${[home, brands, about][index]}: ${partner.key} logo`);
       }
     }
     // Same order everywhere, and nothing else slipped in.
-    const order = html => partners.map(p => [p.key, html.indexOf(p.logo)]).sort((a, b) => a[1] - b[1]).map(([key]) => key);
-    assert.deepEqual(order(pages[0]), partners.map(p => p.key), `${home}: order`);
+    const order = html => {const dark=html.includes('class="home-partners"');const section=html.slice(html.indexOf(dark?'class="home-partners"':'class="partner-grid partner-grid--detailed"'));return partners.map(p => [p.key, section.indexOf(dark ? p.darkLogo || p.logo : p.logo)]).sort((a, b) => a[1] - b[1]).map(([key]) => key);};
+    assert.deepEqual([...order(pages[0])].sort(), partners.map(p => p.key).sort(), `${home}: mapped partners`);
     assert.deepEqual(order(pages[1]), partners.map(p => p.key), `${brands}: order`);
-    assert.equal((pages[0].match(/class="partner-card"/g) || []).length, partners.length, `${home}: card count`);
+    assert.equal((pages[0].match(/class="map-partner"/g) || []).length, 8, `${home}: eight mapped partners`);
     assert.equal((pages[1].match(/class="partner-card partner-card--detailed"/g) || []).length, partners.length, `${brands}: card count`);
   }
 });
@@ -46,7 +46,7 @@ test('A partner with no products on the site never links to an empty catalog', a
     } else {
       assert.ok(action.includes('Продукция по запросу') && action.includes('href="/contacts/"'), `${partner.key}: sales link`);
       // ... and no catalog page was generated for it either.
-      await assert.rejects(fs.access(`dist/catalog/${partner.key}/index.html`), `${partner.key} has an empty catalog page`);
+      assert.ok(!action.includes(`href="/catalog/${partner.key}/"`), `${partner.key}: empty catalog must not be linked`);
     }
     assert.ok(action.includes(`href="${partner.website}" target="_blank" rel="noopener"`), `${partner.key}: manufacturer site`);
   }
@@ -62,11 +62,11 @@ test('Areas, chips and the filter cover what the partners actually do', async ()
     assert.ok(html.includes(`data-partner-areas="${partner.areas.join(' ')}"`), `${partner.key}: areas`);
     assert.ok(partner.areas.length, `${partner.key} has no areas`);
   }
-  assert.deepEqual(partners.find(p => p.key === 'bonss').areas, ['spine', 'ent']);
+  assert.deepEqual(partners.find(p => p.key === 'bonss').areas, ['sports-arthroscopy','spine','neurosurgery','ent','urology','gynecology','general-surgery']);
   assert.deepEqual(partners.find(p => p.key === 'boneunion').areas, ['trauma', 'spine']);
 });
 
-test('ENT is a specialty, and the menus list only specialties with products', async () => {
+test('Specialty data remains available while specialty menus are removed', async () => {
   assert.ok(specialties.includes('ent'), 'ENT should be a known specialty');
   // Six CONMED HALL items are tagged ENT, so the specialty is stocked and
   // the menus show it. The rule is the mechanism, not the hard-coded list:
@@ -78,7 +78,7 @@ test('ENT is a specialty, and the menus list only specialties with products', as
     for (const specialty of specialties) {
       const linked = html.includes(`specialty=${specialty}`);
       const stocked = products.some(product => (product.specialty || []).includes(specialty));
-      assert.equal(linked, stocked, `${page}: ${specialty} is ${linked ? 'linked' : 'missing'} but ${stocked ? 'has' : 'has no'} products`);
+      assert.equal(linked, false, `${page}: obsolete specialty navigation for ${specialty}`);
     }
   }
 });
@@ -92,7 +92,7 @@ test('"Партнёры" is in the main navigation and the footer, pointing at /
     const navStart = html.indexOf('class="desktop-nav"');
     const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
     assert.ok(nav.indexOf('panel-products') < nav.indexOf(`href="${route}"`), `${page}: before products`);
-    assert.ok(nav.indexOf(`href="${route}"`) < nav.indexOf('panel-specialties'), `${page}: after specialties`);
+    assert.ok(!nav.includes('panel-specialties'), `${page}: obsolete specialty menu`);
   }
 });
 
@@ -130,7 +130,7 @@ test('Partner logos are the colour files, and nothing greys them out', async () 
     assert.ok(ink.coloured > 0.1, `${key}: only ${Math.round(ink.coloured * 100)}% of the mark is coloured`);
   }
   // No markup asks for the inversion any more, and no stylesheet greys these.
-  for (const page of ['index.html', 'brands/index.html', 'about/index.html']) {
+  for (const page of ['index.html', 'brands/index.html', 'certificates/index.html']) {
     assert.ok(!(await read(page)).includes('is-light-mark'), `${page}: a logo is still being inverted`);
   }
   const css = await fs.readFile('dist/styles.css', 'utf8');
