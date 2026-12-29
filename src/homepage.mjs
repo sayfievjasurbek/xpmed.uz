@@ -39,18 +39,17 @@ function sharpArtwork(src, dimensions) {
 }
 
 // The product chosen to represent each clinical area: the sharpest, most
-// recognisable item rather than the first in the list. A tile image is never
-// below this width; an area with nothing that large falls back to its best
-// image on a soft gradient instead.
+// recognisable item rather than the first in the list. Reviewed choices can
+// be smaller than the fallback threshold; real dimensions cap their display.
 const MIN_TILE_IMAGE_WIDTH = 800;
 const areaShowcase = {
-  'joint-replacement': 'cynthia-knee-system',
-  trauma: 'distal-femoral-locking-plate-instrument-set',
-  spine: 'hobbit-5-5-6-0-instrument-set',
-  'sports-arthroscopy': 'hip-arthroscopy-anchors',
-  'endoscopy-visualization': 'camera-systems',
+  'joint-replacement': ['cynthia-knee-system', 'hall-electric-consoles-and-accessories'],
+  trauma: ['distal-radius-locking-plate-ii-twin-hole', 'hall-micropower-plus'],
+  spine: ['hobbit-spine-system', 'hall-e9000-system', 'working-tubes'],
+  'sports-arthroscopy': ['anchor-3-3mm-poplok-single-strand-2-hifi', 'knee-repair-and-reconstruction-system'],
+  neurosurgery: 'hall-e9000-system',
+  ent: 'hall-e9000-system',
   'general-surgery': 'airseal-intelligent-flow-system',
-  'powered-instruments': 'hall-sternum-saws',
   'bone-cements': 'synicem-bone-cements',
 };
 
@@ -70,13 +69,14 @@ const productBrands = products => orderedBrands(products.map(p => p.brand)
   .filter(brand => brand && !['unassigned', 'unspecified'].includes(brand)));
 
 function areaArtwork(area, products) {
-  const members = products.filter(product => inArea(product,area));
+  const members = products.filter(product => inArea(product,area) && product.slug !== 'distal-femoral-locking-plate-instrument-set');
   const size = product => product.imageDimensions?.[product.image] || {};
-  const curated = members.find(product => product.slug === areaShowcase[area]);
+  const choices = [areaShowcase[area]].flat();
+  const curated = choices.map(slug => members.find(product => product.slug === slug)).find(Boolean);
   const widest = members
     .filter(product => product.imageType === 'cutout' && (size(product).width || 0) >= MIN_TILE_IMAGE_WIDTH)
     .sort((a, b) => (size(b).width * size(b).height) - (size(a).width * size(a).height));
-  const pick = (curated && (size(curated).width || 0) >= MIN_TILE_IMAGE_WIDTH ? curated : widest[0])
+  const pick = (curated || widest[0])
     || [...members].sort((a, b) => (size(b).width || 0) - (size(a).width || 0))[0];
   if (!pick?.image) return null;
   const {width = 0, height = 0} = size(pick);
@@ -167,7 +167,6 @@ export function renderHomepage(lang, t, products,siteData={}) {
         <div class="hero-buttons"><a class="hero-button hero-button--primary" href="${catalogRoute(lang)}">${escape(copy.hero.viewProducts)}</a><a class="hero-button hero-button--outline" href="${destination('brands',lang)}">${escape(copy.hero.becomePartner)}</a></div>
       </div></div>
       <div class="hero-bottom-bar"><div class="container hero-bottom-inner">
-        <p class="hero-facts">${copy.hero.facts.map(escape).join(' <span aria-hidden="true">·</span> ')}</p>
         <div class="hero-playback"><div class="hero-progress" data-hero-progress role="progressbar" aria-label="${lang==='ru'?'Ход воспроизведения видео':'Video playback progress'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="hero-progress__step" data-hero-step="0" aria-hidden="true"><span></span></span></div>
         <button class="hero-pause" data-hero-pause hidden type="button" aria-label="${lang==='ru'?'Приостановить видео':'Pause video'}" aria-pressed="false">Ⅱ</button></div>
       </div></div>
@@ -177,6 +176,8 @@ export function renderHomepage(lang, t, products,siteData={}) {
     <section class="section home-mission" aria-label="${lang==='ru'?'Миссия XPmed':'XPmed mission'}">
       <div class="container home-split" data-reveal>
         <div class="home-split__copy">
+          <p class="eyebrow">${escape(copy.mission.eyebrow)}</p>
+          <h2>${escape(copy.mission.title)}</h2>
           <p>${escape(copy.mission.description)}</p>
           <p>${escape(copy.mission.education)}</p>
         </div>
@@ -193,7 +194,7 @@ export function renderHomepage(lang, t, products,siteData={}) {
           <h2 id="numbers-title">${escape(copy.numbers.title)}</h2>
           <p class="numbers-intro__line">${escape(copy.numbers.description)}</p>
         </header>
-        <div class="number-grid">${[10,10,100,300,7000,3000,50,200].map((value,index)=>{const formatted=new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{useGrouping:true}).format(value).replace(/[,.\u00a0\u202f]/g,' ');const suffix=index<2?'':'+';return `<div class="number-tile" style="--number-index:${index}"><div class="number-tile__content">${numberIcon(index)}<strong aria-label="${formatted+suffix}"><span class="number-tile__value"><span data-home-count="${value}" aria-hidden="true">${formatted}</span><span class="number-tile__suffix" aria-hidden="true">${suffix}</span></span></strong><p>${escape(copy.stats[index])}</p></div></div>`;}).join('')}</div>
+        <div class="number-grid">${[10,8,100,300,7000,3000,50,200].map((value,index)=>{const formatted=new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{useGrouping:true}).format(value).replace(/[,.\u00a0\u202f]/g,' ');const suffix=index<2?'':'+';return `<div class="number-tile" style="--number-index:${index}"><div class="number-tile__content">${numberIcon(index)}<strong aria-label="${formatted+suffix}"><span class="number-tile__value"><span data-home-count="${value}" aria-hidden="true">${formatted}</span><span class="number-tile__suffix" aria-hidden="true">${suffix}</span></span></strong><p>${escape(copy.stats[index])}</p></div></div>`;}).join('')}</div>
       </div>
     </section>
 

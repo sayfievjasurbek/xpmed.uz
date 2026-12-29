@@ -11,9 +11,9 @@ export const clinicalAreas={
       "en": "Trauma"
     },
     "description": {
-      "ru": "Травматология.",
-      "en": "Trauma."
-    },
+      "ru": "Пластины, винты и интрамедуллярные системы для фиксации переломов и восстановления костей.",
+      "en": "Plates, screws and intramedullary systems for fracture fixation and bone reconstruction."
+},
     "manufacturers": [
       "double",
       "boneunion"
@@ -38,9 +38,9 @@ export const clinicalAreas={
       "en": "Joint replacement"
     },
     "description": {
-      "ru": "Эндопротезирование.",
-      "en": "Joint replacement."
-    },
+      "ru": "Импланты и инструменты для эндопротезирования тазобедренного, коленного и плечевого суставов.",
+      "en": "Implants and instruments for hip, knee and shoulder joint replacement."
+},
     "manufacturers": [
       "double",
       "synimed"
@@ -60,9 +60,9 @@ export const clinicalAreas={
       "en": "Sports medicine & arthroscopy"
     },
     "description": {
-      "ru": "Спортивная медицина и артроскопия.",
-      "en": "Sports medicine & arthroscopy."
-    },
+      "ru": "Импланты и инструменты для восстановления связок, сухожилий и менисков при артроскопических вмешательствах.",
+      "en": "Implants and instruments for ligament, tendon and meniscus repair during arthroscopic procedures."
+},
     "manufacturers": [
       "conmed",
       "double",
@@ -90,9 +90,9 @@ export const clinicalAreas={
       "en": "Spine surgery"
     },
     "description": {
-      "ru": "Хирургия позвоночника.",
-      "en": "Spine surgery."
-    },
+      "ru": "Импланты и инструменты для шейного, грудного и поясничного отделов позвоночника.",
+      "en": "Implants and instruments for the cervical, thoracic and lumbar spine."
+},
     "manufacturers": [
       "double",
       "spinendos",
@@ -117,9 +117,9 @@ export const clinicalAreas={
       "en": "Neurosurgery"
     },
     "description": {
-      "ru": "Нейрохирургия.",
-      "en": "Neurosurgery."
-    },
+      "ru": "Инструменты и хирургические системы для вмешательств на головном мозге и нервных структурах.",
+      "en": "Instruments and surgical systems for procedures involving the brain and neural structures."
+},
     "manufacturers": [
       "double",
       "xishan",
@@ -135,9 +135,9 @@ export const clinicalAreas={
       "en": "ENT"
     },
     "description": {
-      "ru": "Оториноларингология (ЛОР).",
-      "en": "ENT."
-    },
+      "ru": "Инструменты и хирургические системы для операций на ухе, носу и околоносовых пазухах.",
+      "en": "Instruments and surgical systems for ear, nose and sinus procedures."
+},
     "manufacturers": [
       "bonss"
     ],
@@ -149,9 +149,9 @@ export const clinicalAreas={
       "en": "Urology"
     },
     "description": {
-      "ru": "Урология.",
-      "en": "Urology."
-    },
+      "ru": "Электрохирургические технологии и инструменты для урологических вмешательств.",
+      "en": "Electrosurgical technologies and instruments for urological procedures."
+},
     "manufacturers": [
       "bonss"
     ],
@@ -163,9 +163,9 @@ export const clinicalAreas={
       "en": "Gynecology"
     },
     "description": {
-      "ru": "Гинекология.",
-      "en": "Gynecology."
-    },
+      "ru": "Электрохирургические технологии и инструменты для гинекологических вмешательств.",
+      "en": "Electrosurgical technologies and instruments for gynecological procedures."
+},
     "manufacturers": [
       "bonss"
     ],
@@ -177,9 +177,9 @@ export const clinicalAreas={
       "en": "General surgery"
     },
     "description": {
-      "ru": "Общая хирургия.",
-      "en": "General surgery."
-    },
+      "ru": "Инструменты, системы визуализации и оборудование для открытой и лапароскопической хирургии.",
+      "en": "Instruments, visualization systems and equipment for open and laparoscopic surgery."
+},
     "manufacturers": [
       "conmed",
       "xishan",
@@ -204,9 +204,9 @@ export const clinicalAreas={
       "en": "Interventional pain management"
     },
     "description": {
-      "ru": "Интервенционное лечение хронической боли.",
-      "en": "Interventional pain management."
-    },
+      "ru": "Инструменты и технологии для интервенционных процедур при хронической боли.",
+      "en": "Instruments and technologies for interventional procedures in chronic pain management."
+},
     "manufacturers": [
       "bns"
     ],
@@ -218,9 +218,9 @@ export const clinicalAreas={
       "en": "Bone cements"
     },
     "description": {
-      "ru": "Костные цементы.",
-      "en": "Bone cements."
-    },
+      "ru": "Костные цементы, канюли и инструменты для фиксации имплантов и вертебропластики.",
+      "en": "Bone cements, cannulas and instruments for implant fixation and vertebroplasty."
+},
     "manufacturers": [
       "synimed"
     ],
@@ -235,6 +235,18 @@ for(const key of ['trauma','joint-replacement','spine','neurosurgery','ent','gen
  const area=clinicalAreas[key];
  area.subcategories=[...new Set([...area.subcategories,'power-systems','blades','burs','powered-accessories'])];
  if(!area.manufacturers.includes('conmed'))area.manufacturers.push('conmed');
+}
+// Implants/anatomical groups, then manual instruments, then powered equipment/accessories.
+export const subcategoryRank = sub => ['power-systems','blades','burs','powered-accessories','resection','fluid-management','arthroscopy-electrosurgery','cameras','light-sources','monitors','scopes','video-accessories','surgical-imaging','access-insufflation','smoke-evacuation','electrosurgery'].includes(sub) ? 2 : ['instruments','manual-instruments','cement-instruments','laparoscopic-instruments','endoscopic-spine'].includes(sub) ? 1 : 0;
+for (const area of Object.values(clinicalAreas)) area.subcategories.sort((a,b) => subcategoryRank(a)-subcategoryRank(b));
+export const orderedSubcategories = (area, values) => [...new Set(values)].filter(Boolean).sort((a,b) => {
+ const order = clinicalAreas[area]?.subcategories || [];
+ const rank = subcategoryRank(a)-subcategoryRank(b);
+ return rank || (order.includes(a)?order.indexOf(a):999)-(order.includes(b)?order.indexOf(b):999);
+});
+export function orderAreaProducts(products) {
+ const group = p => subcategoryRank(p.taxonomySubcategory) === 2 ? 2 : p.productType === 'implants' ? 0 : p.productType === 'equipment' ? 2 : 1;
+ return [...products].sort((a,b) => group(a)-group(b));
 }
 export const manufacturerName=key=>({double:'Double Medical',conmed:'CONMED',synimed:'Synimed',spinendos:'SPINENDOS',bonss:'BONSS',xishan:'Xishan',boneunion:'Boneunion Medical',bns:'BNS'})[key]||key;
 export const areaManufacturers=Object.fromEntries(Object.entries(clinicalAreas).map(([key,area])=>[key,area.manufacturers]));

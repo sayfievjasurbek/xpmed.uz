@@ -5,11 +5,11 @@ export default {
     description: "Implants, instruments and medical technology from leading global manufacturers",
     viewProducts: 'Products →',
     becomePartner: 'Partners',
-    facts: ["10 years of experience","10 international partners","3 000+ products"],
   },
 
   mission: {
-    title: 'An exclusive distributor united by a shared purpose',
+    eyebrow: 'ABOUT US',
+    title: 'A partner to healthcare in Uzbekistan',
     description: "At XPmed, our mission is to support healthcare professionals in delivering better care and improving patients' quality of life. As a medical device distributor in Uzbekistan, we partner with leading international manufacturers to provide advanced implants, surgical instruments, and medical technologies across orthopedics, neurosurgery, ENT, urology, gynecology, and general surgery.",
     education: "Through XPmed Academy, we further our commitment to medical education by bringing together local and international experts to share knowledge, develop surgical skills, and advance clinical practice.",
     action: 'About XPMED',

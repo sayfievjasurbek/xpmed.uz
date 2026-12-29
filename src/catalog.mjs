@@ -11,7 +11,7 @@ import { icon } from './icons.mjs';
 import { brandMedia } from './brand-media.mjs';
 import { renderProductTile, renderTileImage } from './product-tile.mjs';
 import {createHash} from 'node:crypto';
-import {areaRoute,clinicalAreas,parseTaxonomyScope,productTypeLabels,subcategoryLabels,taxonomyLabel} from './clinical-taxonomy.mjs';
+import {areaRoute,clinicalAreas,orderedSubcategories,orderAreaProducts,parseTaxonomyScope,productTypeLabels,subcategoryLabels,taxonomyLabel} from './clinical-taxonomy.mjs';
 
 const bannerImages = {
   all: 'hero-devices',
@@ -80,15 +80,18 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
   const brandPage = !['all','new'].includes(scope)&&!taxonomyScope;
   const hasBrandIntro=Object.hasOwn(copy.brandIntro,scope);
   const route = catalogRoute(lang, scope);
-  const scopedProducts = products.filter((product) => (
+  let scopedProducts = products.filter((product) => (
     scope === 'all' || (scope === 'new' ? product.isNew : taxonomyScope ? inArea(product,taxonomyScope.area)&&(!taxonomyScope.subcategory||product.taxonomySubcategory===taxonomyScope.subcategory) : product.brand === scope)
   ));
 
-  if(taxonomyScope&&!scopedProducts.length)return `<section class="info-hero sp-dark hex-pattern"><div class="container">${areaIcon(taxonomyScope.area)}<h1>${escape(heading)}</h1><p>${escape(areaManufacturers[taxonomyScope.area].map(manufacturerName).join(' · '))}</p></div></section><section class="section area-request"><div class="container"><h2>${escape(onRequest(lang))}</h2><p>${lang==='ru'?'Свяжитесь с нами, чтобы подобрать изделия и получить информацию о поставках.':'Contact us for product selection and supply information.'}</p><button class="button" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${escape(t.contactUs)}</button></div></section>`;
+  if (taxonomyScope) scopedProducts = orderAreaProducts(scopedProducts);
+
+  if(taxonomyScope&&!scopedProducts.length)return `<section class="info-hero sp-dark hex-pattern"><div class="container">${areaIcon(taxonomyScope.area)}<h1>${escape(heading)}</h1><p>${escape(clinicalAreas[taxonomyScope.area].description[lang])}</p><p>${escape(areaManufacturers[taxonomyScope.area].map(manufacturerName).join(' · '))}</p></div></section><section class="section area-request"><div class="container"><h2>${escape(onRequest(lang))}</h2><p>${lang==='ru'?'Свяжитесь с нами, чтобы подобрать изделия и получить информацию о поставках.':'Contact us for product selection and supply information.'}</p><button class="button" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${escape(t.contactUs)}</button></div></section>`;
 
   const introProduct = scopedProducts.find(({ id }) => id === introProducts[scope]) ?? scopedProducts[0];
   const categoryFacet=taxonomyScope?.area?'taxonomySubcategory':'area';
-  const categories = [...new Set(scopedProducts.flatMap(p=>categoryFacet==='area'?productAreas(p):[p[categoryFacet]]))].filter(Boolean).flatMap(key => {
+  const categoryKeys = scopedProducts.flatMap(p=>categoryFacet==='area'?productAreas(p):[p[categoryFacet]]);
+  const categories = (taxonomyScope ? orderedSubcategories(taxonomyScope.area, categoryKeys) : [...new Set(categoryKeys)].filter(Boolean)).flatMap(key => {
     const matching = scopedProducts.filter((product) => (categoryFacet==='area'?inArea(product,key):product[categoryFacet]===key));
     if (!matching.length) return [];
     const imageProduct = categoryImageProduct(key,products,matching);
@@ -105,7 +108,7 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
   const brandLabels = { ...t.labels, ...copy.extraBrands };
   const facets = [
     ['area', copy.area, Object.fromEntries(Object.keys(clinicalAreas).map(key=>[key,taxonomyLabel(lang,key)])), areaKeys],
-    ['subcategory', d.subcategory, Object.fromEntries(Object.keys(subcategoryLabels).map(key=>[key,taxonomyLabel(lang,key)])), scopedProducts.map(p=>p.taxonomySubcategory)],
+    ['subcategory', d.subcategory, Object.fromEntries(Object.keys(subcategoryLabels).map(key=>[key,taxonomyLabel(lang,key)])), taxonomyScope ? orderedSubcategories(taxonomyScope.area, scopedProducts.map(p=>p.taxonomySubcategory)) : scopedProducts.map(p=>p.taxonomySubcategory)],
     ['brand', copy.brand, brandLabels,scopedProducts.map(({ brand }) => brand).filter((brand) => brand && !['unspecified','unassigned'].includes(brand))],
     ['type',copy.type,Object.fromEntries(Object.keys(productTypeLabels).map(key=>[key,productTypeLabels[key][lang]])),scopedProducts.map(p=>p.productType)],
     ['specialty', copy.specialty, t.labels, scopedProducts.flatMap(({ specialty }) => specialty)],
@@ -113,7 +116,7 @@ export function renderCatalog(lang, t, scope, products, otherLanguage) {
   const checkboxes = facets.filter(([, , , values]) => new Set(values).size>1).map(([key, title, labels, values]) => `<fieldset>
     <legend>${escape(title)}</legend>
     ${[...new Set(values)].filter(Boolean).map((value) => key==='area'&&!scopedProducts.some(p=>inArea(p,value))?`<a class="catalog-option catalog-option--request" href="${escape(areaRoute(lang,value))}">${areaIcon(value)}<span>${escape(labels[value])}</span><small>${escape(onRequest(lang))}</small></a>`:`<label class="catalog-option"><input type="checkbox"
-      name="${key}" value="${escape(value)}">${key==='area'?areaIcon(value):''}<span>${escape(labels[value] ?? value)}</span><small data-facet-count>${key==='area'?scopedProducts.filter(p=>inArea(p,value)).length:values.filter(v=>v===value).length}</small></label>`).join('')}
+      name="${key}" value="${escape(value)}">${key==='area'?areaIcon(value):''}<span>${escape(labels[value] ?? value)}</span><small data-facet-count>${key==='area'?scopedProducts.filter(p=>inArea(p,value)).length:key==='subcategory'?scopedProducts.filter(p=>p.taxonomySubcategory===value).length:values.filter(v=>v===value).length}</small></label>`).join('')}
   </fieldset>`).join('');
 
   const tiles=renderCatalogTileArray(lang,t,scopedProducts,otherLanguage).slice(0,pageSize).join('');

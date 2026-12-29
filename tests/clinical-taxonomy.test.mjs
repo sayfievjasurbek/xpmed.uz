@@ -52,3 +52,28 @@ test('Legacy category query URLs have permanent redirects to the clinical areas'
     assert(redirects.includes(`/en/catalog/?category=${legacy} /en/catalog/${area}/ 301`));
   }
 });
+
+test('All bilingual area pages have real descriptions and complete implant-first pagination',async()=>{
+ const {subcategoryRank}=await import('../src/clinical-taxonomy.mjs');
+ for(const lang of ['ru','en'])for(const area of areaKeys){
+  const base='dist'+areaRoute(lang,area);
+  const html=await fs.readFile(base+'index.html','utf8');
+  const description=clinicalAreas[area].description[lang];
+  assert.ok(description.length>clinicalAreas[area].label[lang].length+15);
+  assert.ok(html.includes(description),`${lang}/${area}: missing description`);
+  const groupRanks=clinicalAreas[area].subcategories.map(subcategoryRank);
+  assert.deepEqual(groupRanks,[...groupRanks].sort(),area+' subgroup order');
+  let rest='';try{rest=await fs.readFile(base+'catalog-products.html','utf8');}catch(e){if(e.code!=='ENOENT')throw e;}
+  const tiles=[...(html+rest).matchAll(/<article class="product-tile"([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  const members=systems.filter(s=>productAreas(classifySystem(s)).includes(area));
+  assert.equal(tiles.length,members.length,area+' tile count');
+  const urls=tiles.map(t=>t.match(/class="product-tile__link"/)&&t.match(/<a href="([^"]+)"/)[1]);
+  assert.equal(new Set(urls).size,members.length,area+' no pagination duplicates');
+  for(const s of members)assert.ok(urls.includes(systemRoute(s,lang)),area+'/'+s.slug);
+  const ranks=tiles.map(t=>{
+   const sub=t.match(/data-subcategory="([^"]*)"/)[1],type=t.match(/data-type="([^"]*)"/)[1];
+   return subcategoryRank(sub)===2?2:type==='implants'?0:type==='equipment'?2:1;
+  });
+  assert.deepEqual(ranks,[...ranks].sort(),area+' product order');
+ }
+});

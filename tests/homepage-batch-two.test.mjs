@@ -13,9 +13,10 @@ test('Bilingual homepage has poster-first video, exact mission paragraphs, and e
   assert.match(html,/data-mobile-src="\/home\/hero\/hero-xpmed-mobile.mp4"/);
   assert.doesNotMatch(html,/<source src=/);
   const mission=html.match(/<section class="section home-mission"[\s\S]*?<\/section>/)?.[0]||'';
-  assert.doesNotMatch(mission,/<h2|class="button"/);
+  assert.ok(mission.includes(`<h2>${escape(t.homepage.mission.title)}</h2>`));
+  assert.ok(mission.includes(escape(t.homepage.mission.eyebrow)));
   for(const copy of [t.homepage.mission.description,t.homepage.mission.education])assert.ok(mission.includes(`<p>${escape(copy)}</p>`));
-  assert.deepEqual([...html.matchAll(/data-home-count="(\d+)"/g)].map(m=>Number(m[1])),[10,10,100,300,7000,3000,50,200]);
+  assert.deepEqual([...html.matchAll(/data-home-count="(\d+)"/g)].map(m=>Number(m[1])),[10,8,100,300,7000,3000,50,200]);
   assert.equal((html.match(/class="number-tile"/g)||[]).length,8);
   assert.ok(html.includes('aria-label="7 000+"'));
   for(const label of t.homepage.stats)assert.ok(html.includes(escape(label)));

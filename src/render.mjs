@@ -183,8 +183,8 @@ ${pageScript ? `  <script type="module" src="${pageScript}"></script>\n` : ''}  
           </address>
         </div>
         <nav class="footer-nav" aria-label="${escape(t.footerNav)}">
-          ${footerGroup('products', ['catalog', 'catalogs', 'brands', 'new'])}
-          ${footerGroup('company', about)}
+          ${footerGroup('products', ['catalog', 'brands', 'new'])}
+          ${footerGroup('company', about.filter(key => key !== 'partners'))}
         </nav>
         <ul class="social-links footer-socials" aria-label="${escape(t.socials)}">${socialItems()}</ul>
       </div>

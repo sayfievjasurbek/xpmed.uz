@@ -936,8 +936,9 @@ button.text-link { background: none; border: 0; padding: 0; font-family: inherit
 .client-marquee__row:hover .client-marquee__track,
 .client-marquee__row:focus-within .client-marquee__track { animation-play-state: paused; }
 
-.client-card { filter: grayscale(1); opacity: .7; }
-.client-card:hover { filter: grayscale(0); opacity: 1; transform: translateY(-2px); border-color: #CDD6DA; }
+.client-marquee .client-card { width: 220px; height: 88px; padding: 16px 24px; background: transparent; border: 0; filter: none; opacity: 1; }
+.client-marquee .client-card img { max-height: 56px; }
+.client-card:hover { filter: none; opacity: 1; transform: none; }
 
 @keyframes client-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -1000,12 +1001,13 @@ img.is-light-mark { filter: invert(1); opacity: .78; }
   .info-brand-grid { gap: 14px; }
 }
 
-/* Reduced motion: no marquee at all. One row of nine logos becomes a grid. */
+/* Reduced motion: one static, horizontally scrollable row without clones. */
 @media (prefers-reduced-motion: reduce) {
-  .client-marquee { mask-image: none; -webkit-mask-image: none; padding: 0 var(--gutter); }
+  .client-marquee { padding: 0 var(--gutter); }
   .client-marquee__track { animation: none; width: auto; }
   .client-marquee__row--reverse, .client-marquee [data-marquee-clone] { display: none; }
-  .client-marquee__set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-right: 0; justify-items: center; }
+  .client-marquee__set { display: flex; gap: 20px; padding-right: 0; }
+  .client-marquee__row { overflow-x: auto; }
   .logo-card { width: 100%; max-width: 260px; }
   .client-card:hover, .info-brand:hover, .certificate-card:hover { transform: none; }
 }

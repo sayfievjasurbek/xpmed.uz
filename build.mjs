@@ -19,7 +19,7 @@ import {createCanvas,loadImage} from '@napi-rs/canvas';
 import { catalogSlugs, catalogRoute, homeRoute } from './src/navigation.mjs';
 import ru from './src/i18n/ru.mjs';
 import en from './src/i18n/en.mjs';
-import {areaKeys,clinicalAreas,parseTaxonomyScope} from './src/clinical-taxonomy.mjs';
+import {areaKeys,clinicalAreas,parseTaxonomyScope,orderAreaProducts} from './src/clinical-taxonomy.mjs';
 import {legacyCategoryAreas} from './src/catalog-engine.js';
 import {existsSync} from 'node:fs';
 import {ACADEMY_IMAGES} from './src/academy-media.mjs';
@@ -133,7 +133,8 @@ const thumbs=new Map();
 const taxonomyScopes=areaKeys.flatMap(area=>[area,...clinicalAreas[area].subcategories.map(sub=>area+'/'+sub)]);
 const filterScope=(scope,product)=>{const taxonomy=parseTaxonomyScope(scope);return scope==='all'||(scope==='new'?product.isNew:taxonomy?inArea(product,taxonomy.area)&&(!taxonomy.subcategory||product.taxonomySubcategory===taxonomy.subcategory):product.brand===scope);};
 for(const scope of ['all','new',...Object.keys(catalogSlugs),...taxonomyScopes]){
-  const scoped=products.filter(product=>filterScope(scope,product));
+  const members=products.filter(product=>filterScope(scope,product));
+  const scoped=parseTaxonomyScope(scope)?orderAreaProducts(members):members;
   const taxonomy=parseTaxonomyScope(scope);
   const facet=taxonomy?.area?'taxonomySubcategory':'area';
   for(const category of new Set(scoped.flatMap(product=>facet==='area'?productAreas(product):[product[facet]]))){
@@ -176,7 +177,8 @@ const pages = Object.entries(translations).flatMap(([lang, t]) => {
     // Only catalog listings have a tile grid, and only those with more than one
     // page of products need the rest of the tiles as a separate fragment.
     if(scope && !['library','events-page','certificates-page','contacts-page','brands-page','academy-page','conferences-page','not-found'].includes(scope)){
-      const scoped=products.filter(product=>filterScope(scope,product));
+      const members=products.filter(product=>filterScope(scope,product));
+      const scoped=parseTaxonomyScope(scope)?orderAreaProducts(members):members;
       const rest=renderCatalogTileArray(lang,t,scoped,otherLanguage).slice(24);
       if(rest.length)await writeFile(new URL('catalog-products.html',directory),constrainImageMarkup(rest.join('')));
     }

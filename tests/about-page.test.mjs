@@ -33,12 +33,12 @@ test('The marquee carries each client once for screen readers and twice for the 
   for (const [lang, t] of [['ru', ru], ['en', en]]) {
     const html = renderClients(lang, t, clients);
     const rows = html.match(/class="client-marquee__row/g) || [];
-    assert.equal(rows.length, 2, `${lang}: expected two rows`);
-    assert.ok(html.includes('client-marquee__row--reverse'), `${lang}: second row must run the other way`);
-    // Four sets in total: two per row, so translating -50% loops seamlessly.
-    assert.equal((html.match(/client-marquee__set/g) || []).length, 4, `${lang}: expected two sets per row`);
-    assert.equal((html.match(/data-marquee-clone/g) || []).length, 2, `${lang}: each row needs one clone`);
-    assert.equal((html.match(/class="logo-card client-card"/g) || []).length, clients.length * 4, `${lang}: card count`);
+    assert.equal(rows.length, 1, `${lang}: expected two rows`);
+    assert.ok(!html.includes('client-marquee__row--reverse'));
+    // Two horizontal sets in one row make the loop seamless.
+    assert.equal((html.match(/client-marquee__set/g) || []).length, 2, `${lang}: expected two sets in one row`);
+    assert.equal((html.match(/data-marquee-clone/g) || []).length, 1, `${lang}: one clone in the single row`);
+    assert.equal((html.match(/class="logo-card client-card"/g) || []).length, clients.length * 2, `${lang}: card count`);
 
     for (const client of clients) {
       assert.ok(html.includes(clientLogo(client.id)), `${lang}: ${client.id} logo missing`);
@@ -54,7 +54,7 @@ test('The marquee carries each client once for screen readers and twice for the 
   }
 });
 
-test('Reduced motion replaces the marquee with a static grid', async () => {
+test('Reduced motion keeps a single manually scrollable logo row', async () => {
   const css = await fs.readFile('dist/styles.css', 'utf8');
   const block = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce) {\n  .client-marquee'));
   assert.ok(block, 'no reduced-motion block for the marquee');
@@ -62,7 +62,8 @@ test('Reduced motion replaces the marquee with a static grid', async () => {
   assert.match(rule, /\.client-marquee__track\s*{[^}]*animation:\s*none/, 'the track must stop animating');
   assert.match(rule, /\.client-marquee__row--reverse[^{]*{\s*display:\s*none/, 'the second row must go');
   assert.match(rule, /data-marquee-clone[^{]*{\s*display:\s*none/, 'the clones must go');
-  assert.match(rule, /\.client-marquee__set\s*{[^}]*grid-template-columns:\s*repeat\(3/, 'a 3-wide grid must remain');
+  assert.match(rule, /\.client-marquee__set\s*{[^}]*display:\s*flex/);
+  assert.match(rule, /overflow-x:\s*auto/);
 });
 
 test('Certificates show their source values and open in the PDF viewer', () => {

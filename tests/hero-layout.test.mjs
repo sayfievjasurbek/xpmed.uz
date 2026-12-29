@@ -19,7 +19,7 @@ test('Bilingual hero has accessible word spans, exact supporting copy, working l
   assert.match(hero,new RegExp(`class="hero-button hero-button--primary" href="${prefix}/catalog/"`));
   assert.match(hero,new RegExp(`class="hero-button hero-button--outline" href="${prefix}/brands/"`));
   const bar=hero.slice(hero.indexOf('class="hero-bottom-bar"'));
-  for(const fact of t.homepage.hero.facts)assert.ok(bar.includes(fact));
+  assert.doesNotMatch(bar,/hero-facts|10 лет опыта|10 years of experience/);
   assert.equal((bar.match(/data-hero-step=/g)||[]).length,1);
   assert.ok(bar.includes('data-hero-pause'));
   assert.match(hero,/class="hero-scroll" aria-hidden="true"/);
@@ -28,6 +28,6 @@ test('Bilingual hero has accessible word spans, exact supporting copy, working l
 
 test('The hero keeps the requested horizontal navy gradient and cover crop',async()=>{
  const css=await fs.readFile('dist/homepage.css','utf8');
- assert.ok(css.includes('linear-gradient(to right, rgba(0,20,27,.75) 0%, transparent 60%)'));
+ assert.ok(css.includes('linear-gradient(90deg, rgba(0,20,27,.85) 0%, rgba(0,20,27,.6) 35%, rgba(0,20,27,0) 65%)'));
  assert.match(css,/object-fit: cover/);
 });

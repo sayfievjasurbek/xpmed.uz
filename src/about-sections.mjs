@@ -70,7 +70,7 @@ export function renderClients(lang, t, clients = []) {
     `<figure class="logo-card client-card"${clone ? ' aria-hidden="true"' : ''} title="${e(client.name[lang])}">` +
     `<img src="${e(clientLogo(client.id))}" alt="${clone ? '' : e(client.name[lang])}" width="360" height="150" loading="lazy" decoding="async">` +
     `</figure>`;
-  // Each row carries the set twice so the -50% translation loops seamlessly.
+  // One visible row; its hidden horizontal clone makes the loop seamless.
   const row = (list, modifier, hidden) =>
     `<div class="client-marquee__row${modifier}"${hidden ? ' aria-hidden="true"' : ''}>` +
     `<div class="client-marquee__track">` +
@@ -86,7 +86,6 @@ export function renderClients(lang, t, clients = []) {
     </div>
     <div class="client-marquee" role="group" aria-label="${e(c.clientsTitle)}">
       ${row(clients, '', false)}
-      ${row([...clients].reverse(), ' client-marquee__row--reverse', true)}
     </div>
   </section>`;
 }
