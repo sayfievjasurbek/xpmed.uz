@@ -1,17 +1,16 @@
 # Homepage media
 
-The hero uses the four 7-second clips in `hero/`, listed in `hero/clips.json`.
-See [sources, licenses and render details](hero/CREDITS.md). Each is silent
-1080p H.264, below 3 MB, with a matching JPEG poster and a common navy/teal LUT.
-The browser crossfades over 1.2 seconds and loops the sequence continuously.
-Only the current and next clip load. Mobile (768px and below), reduced-motion
-users and visitors without JavaScript receive only `hero/poster.jpg`.
-Desktop visitors have a pause/play control; hidden tabs pause playback.
+The hero uses `hero/hero-xpmed.mp4` (1920×1080) on desktop and
+`hero/hero-xpmed-mobile.mp4` (720×1280) below 768px. Only the selected video
+loads. Both autoplay muted, loop, play inline and fill the hero with cover cropping.
+`hero/hero-xpmed-poster.jpg` remains visible while loading or if playback fails.
+Reduced-motion users and visitors without JavaScript receive only the poster.
+The pause/play control works on desktop and mobile; hidden tabs pause playback.
 
-Replace individual clips and posters in `hero/`, update `hero/clips.json`, then
-run `node build.mjs`. Each new clip must remain 5–8 seconds and under 3 MB.
-The original single-clip `scripts/prepare-home-video.py` utility is retained
-for older workflows but does not prepare this four-shot sequence.
+Replace these files and run `node build.mjs` to update the hero. The current
+poster was extracted from the user-supplied desktop video at one second.
+See [media provenance](hero/CREDITS.md). The scripts in `scripts/hero-render/`
+and the LUT are retained for the previous procedural-video workflow.
 
 The homepage About image is `content/home/about.jpg`, currently an unchanged
 copy of the XPmed Academy group photograph (`content/academy/course-2.jpg`).

@@ -18,7 +18,7 @@ import {renderPartnerMap} from './partner-map.mjs';
 import {existsSync, readFileSync} from 'node:fs';
 
 const assets = '/assets/home/';
-const heroClips = JSON.parse(readFileSync(new URL('../content/home/hero/clips.json', import.meta.url), 'utf8'));
+const heroMedia = '/home/hero/';
 
 const artworkCache = new Map();
 function sharpArtwork(src, dimensions) {
@@ -158,9 +158,8 @@ export function renderHomepage(lang, t, products,siteData={}) {
     `<div class="area-tiles" data-brand-tiles="${escape(brand)}"${brand === ALL_BRANDS ? '' : ' hidden'}>${brandTiles(brand)}</div>`).join('')
 
   return `<section class="home-hero" data-hero-sequence aria-labelledby="hero-title">
-      <img class="home-hero__poster" src="/home/hero/poster.jpg" alt="" fetchpriority="high" aria-hidden="true">
-      ${[0,1].map(buffer=>`<video class="home-hero__video" data-hero-video data-hero-buffer="${buffer}" muted autoplay playsinline preload="none" poster="/home/hero/poster.jpg" aria-hidden="true" tabindex="-1"><source data-src="${heroClips[buffer].src}" type="video/mp4"></video>`).join('')}
-      <script type="application/json" data-hero-clips>${JSON.stringify(heroClips).replaceAll('<','\\u003c')}</script>
+      <img class="home-hero__poster" src="${heroMedia}hero-xpmed-poster.jpg" alt="" fetchpriority="high" aria-hidden="true">
+      <video class="home-hero__video" data-hero-video data-desktop-src="${heroMedia}hero-xpmed.mp4" data-mobile-src="${heroMedia}hero-xpmed-mobile.mp4" muted autoplay loop playsinline preload="none" poster="${heroMedia}hero-xpmed-poster.jpg" aria-hidden="true" tabindex="-1"><source type="video/mp4"></video>
       <div class="container hero-content"><div class="hero-copy">
         <p class="hero-eyebrow"><span aria-hidden="true"></span>${escape(copy.hero.eyebrow)}</p>
         <h1 id="hero-title" aria-label="${escape(copy.hero.title)}">${copy.hero.title.split(' ').map((word,index,words)=>`<span class="hero-word${index===words.length-1?' hero-word--accent':''}" style="--word-index:${index}" aria-hidden="true">${escape(word)}</span>`).join(' ')}</h1>
@@ -169,7 +168,7 @@ export function renderHomepage(lang, t, products,siteData={}) {
       </div></div>
       <div class="hero-bottom-bar"><div class="container hero-bottom-inner">
         <p class="hero-facts">${copy.hero.facts.map(escape).join(' <span aria-hidden="true">·</span> ')}</p>
-        <div class="hero-playback"><div class="hero-progress" data-hero-progress role="progressbar" aria-label="${lang==='ru'?'Ход воспроизведения видео':'Video playback progress'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${heroClips.map((clip,index)=>`<span class="hero-progress__step" data-hero-step="${index}" aria-hidden="true"><span></span></span>`).join('')}</div>
+        <div class="hero-playback"><div class="hero-progress" data-hero-progress role="progressbar" aria-label="${lang==='ru'?'Ход воспроизведения видео':'Video playback progress'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="hero-progress__step" data-hero-step="0" aria-hidden="true"><span></span></span></div>
         <button class="hero-pause" data-hero-pause hidden type="button" aria-label="${lang==='ru'?'Приостановить видео':'Pause video'}" aria-pressed="false">Ⅱ</button></div>
       </div></div>
       <span class="hero-scroll" aria-hidden="true"><span></span></span>

@@ -9,8 +9,8 @@ test('Bilingual homepage has poster-first video, exact mission paragraphs, and e
  for(const [lang,t]of [['ru',ru],['en',en]]){
   const html=await readFile(`dist/${lang==='en'?'en/':''}index.html`,'utf8');
   assert.ok(html.includes(`<h1 id="hero-title" aria-label="${escape(t.homepage.hero.title)}">`));
-  assert.match(html, /<video[^>]*muted autoplay playsinline[^>]*preload="none"[^>]*poster="\/home\/hero\/poster.jpg"/);
-  assert.match(html,/<source data-src="\/home\/hero\/01-operating-team.mp4"/);
+  assert.match(html, /<video[^>]*muted autoplay loop playsinline[^>]*preload="none"[^>]*poster="\/home\/hero\/hero-xpmed-poster.jpg"/);
+  assert.match(html,/data-mobile-src="\/home\/hero\/hero-xpmed-mobile.mp4"/);
   assert.doesNotMatch(html,/<source src=/);
   const mission=html.match(/<section class="section home-mission"[\s\S]*?<\/section>/)?.[0]||'';
   assert.doesNotMatch(mission,/<h2|class="button"/);
@@ -20,7 +20,7 @@ test('Bilingual homepage has poster-first video, exact mission paragraphs, and e
   assert.ok(html.includes('aria-label="7 000+"'));
   for(const label of t.homepage.stats)assert.ok(html.includes(escape(label)));
  }
- await stat('dist/home/hero/poster.jpg');
+ await stat('dist/home/hero/hero-xpmed-poster.jpg');
 });
 
 test('Map includes eight partner connections, the five countries, and a mobile list',async()=>{

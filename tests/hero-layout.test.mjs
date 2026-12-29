@@ -20,18 +20,14 @@ test('Bilingual hero has accessible word spans, exact supporting copy, working l
   assert.match(hero,new RegExp(`class="hero-button hero-button--outline" href="${prefix}/brands/"`));
   const bar=hero.slice(hero.indexOf('class="hero-bottom-bar"'));
   for(const fact of t.homepage.hero.facts)assert.ok(bar.includes(fact));
-  assert.equal((bar.match(/data-hero-step=/g)||[]).length,4);
+  assert.equal((bar.match(/data-hero-step=/g)||[]).length,1);
   assert.ok(bar.includes('data-hero-pause'));
   assert.match(hero,/class="hero-scroll" aria-hidden="true"/);
  }
 });
 
-test('The active sequence has no implant/plate shot and retains all four silent clips',async()=>{
- const clips=JSON.parse(await fs.readFile('content/home/hero/clips.json','utf8'));
- assert.equal(clips.length,4);
- assert.equal(clips[1].src,'/home/hero/02-or-lights.mp4');
- assert.ok(clips.every(c=>!c.src.includes('implant')&&!c.src.includes('plate')));
- const source=await fs.readFile('scripts/hero-render/scene.html','utf8');
- assert.doesNotMatch(source,/new THREE\.ExtrudeGeometry\(plate/);
- await assert.rejects(fs.access('dist/home/hero/02-titanium-implant.mp4'));
+test('The hero keeps the requested horizontal navy gradient and cover crop',async()=>{
+ const css=await fs.readFile('dist/homepage.css','utf8');
+ assert.ok(css.includes('linear-gradient(to right, rgba(0,20,27,.75) 0%, transparent 60%)'));
+ assert.match(css,/object-fit: cover/);
 });

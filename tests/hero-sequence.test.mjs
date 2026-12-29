@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-const clips=JSON.parse(await fs.readFile('content/home/hero/clips.json','utf8'));
 
 function boxes(buffer,start=0,end=buffer.length){
  const result=[];
@@ -10,49 +9,59 @@ function boxes(buffer,start=0,end=buffer.length){
  return result;
 }
 const children=(b,node)=>boxes(b,node.start,node.end);
-test('Four actual MP4 files meet resolution, codec, duration, silence and size requirements',async()=>{
- assert.equal(clips.length,4);
- for(const clip of clips){
-  const b=await fs.readFile('content'+clip.src);
-  assert.ok(b.length<3_000_000&&b.length===clip.bytes,clip.src);
-  assert.deepEqual(await fs.readFile('dist'+clip.src),b);
+test('Supplied desktop and mobile MP4s retain their resolutions and build copies',async()=>{
+ for(const [name,width,height]of [['hero-xpmed.mp4',1920,1080],['hero-xpmed-mobile.mp4',720,1280]]){
+  const b=await fs.readFile('content/home/hero/'+name);
+  assert.deepEqual(await fs.readFile('dist/home/hero/'+name),b);
   const moov=boxes(b).find(n=>n.type==='moov');assert.ok(moov);
-  const tracks=children(b,moov).filter(n=>n.type==='trak');const handlers=[];
-  for(const track of tracks){
-   const parts=children(b,track),mdia=parts.find(n=>n.type==='mdia'),media=children(b,mdia),hdlr=media.find(n=>n.type==='hdlr');const handler=b.toString('ascii',hdlr.start+8,hdlr.start+12);handlers.push(handler);
-   if(handler!=='vide')continue;
-   const tkhd=parts.find(n=>n.type==='tkhd');assert.equal(b.readUInt32BE(tkhd.end-8)/65536,1920);assert.equal(b.readUInt32BE(tkhd.end-4)/65536,1080);
-   const mdhd=media.find(n=>n.type==='mdhd');const v=b[mdhd.start],scale=b.readUInt32BE(mdhd.start+(v?20:12)),duration=v?Number(b.readBigUInt64BE(mdhd.start+24)):b.readUInt32BE(mdhd.start+16);assert.ok(duration/scale>=5&&duration/scale<=8,clip.src);
-   const minf=media.find(n=>n.type==='minf'),stbl=children(b,minf).find(n=>n.type==='stbl'),stsd=children(b,stbl).find(n=>n.type==='stsd');assert.equal(b.toString('ascii',stsd.start+12,stsd.start+16),'avc1');
+  let found=false;
+  for(const track of children(b,moov).filter(n=>n.type==='trak')){
+   const parts=children(b,track),mdia=parts.find(n=>n.type==='mdia'),media=children(b,mdia),hdlr=media.find(n=>n.type==='hdlr');
+   if(b.toString('ascii',hdlr.start+8,hdlr.start+12)!=='vide')continue;
+   found=true;const tkhd=parts.find(n=>n.type==='tkhd');assert.equal(b.readUInt32BE(tkhd.end-8)/65536,width);assert.equal(b.readUInt32BE(tkhd.end-4)/65536,height);
   }
-  assert.deepEqual(handlers,['vide'],clip.src+' must have no audio track');
-  const jpg=await fs.readFile('dist'+clip.poster);assert.equal(jpg.readUInt16BE(0),0xffd8);
+  assert.ok(found);
  }
- await fs.access('content/home/hero/CREDITS.md');await fs.access('content/home/hero/navy-teal.cube');
+ const jpg=await fs.readFile('dist/home/hero/hero-xpmed-poster.jpg');assert.equal(jpg.readUInt16BE(0),0xffd8);
 });
-
-async function harness(matches){
+async function harness({width=1440,reduced=false,reject=false}={}){
  const code=(await fs.readFile('src/hero-sequence.js','utf8')).replace('export function','function')+'\nglobalThis.run=startHeroSequence;';
- const timers=[];
- const videos=[0,1].map(()=>{const listeners={},classes=new Set(),attributes={};return {listeners,classes,style:{},duration:7,currentTime:0,paused:true,preload:'none',classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)},source:{set src(v){attributes.src=v;},get src(){return attributes.src;},removeAttribute:k=>delete attributes[k]},querySelector(){return this.source;},load(){},play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;},addEventListener:(type,fn)=>listeners[type]=fn};});
- const button={hidden:true,attributes:{},setAttribute(k,v){this.attributes[k]=v;},addEventListener(){}};
- const steps=clips.map(()=>{const classes=new Set();return{classes,style:{values:{},setProperty(k,v){this.values[k]=v;}},classList:{toggle(c,on){on?classes.add(c):classes.delete(c);},remove(...cs){cs.forEach(c=>classes.delete(c));}}};});
+ const events=()=>({listeners:{},addEventListener(k,f){this.listeners[k]=f;},removeEventListener(k){delete this.listeners[k];}});
+ const classes=new Set();
+ const video={...events(),dataset:{desktopSrc:'/home/hero/hero-xpmed.mp4',mobileSrc:'/home/hero/hero-xpmed-mobile.mp4'},duration:20,currentTime:0,paused:true,preload:'none',classes,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)},source:{removeAttribute(k){delete this[k];}},querySelector(){return this.source;},load(){},play(){if(reject)return Promise.reject(Error('autoplay'));this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
+ const button={...events(),hidden:true,attributes:{},setAttribute(k,v){this.attributes[k]=v;}};
+ const step={classes:new Set(),style:{values:{},setProperty(k,v){this.values[k]=v;}},classList:{toggle(){}}};
  const progress={attributes:{},setAttribute(k,v){this.attributes[k]=v;}};
- const root={querySelectorAll:selector=>selector==='[data-hero-video]'?videos:steps,querySelector:selector=>selector==='[data-hero-pause]'?button:selector==='[data-hero-progress]'?progress:{textContent:JSON.stringify(clips)}};
- const context=vm.createContext({document:{hidden:false,documentElement:{lang:'en'},addEventListener(){}},matchMedia:query=>{assert.ok(query.includes('prefers-reduced-motion: no-preference'));return {matches,addEventListener(){}};},setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout(){}});vm.runInContext(code,context);context.run(root);await new Promise(setImmediate);return{videos,button,timers,steps,progress};
+ const root={querySelector:s=>({'[data-hero-video]':video,'[data-hero-pause]':button,'[data-hero-progress]':progress,'[data-hero-step]':step})[s]};
+ const mobile={...events(),matches:width<768},motion={...events(),matches:reduced};
+ const document={...events(),hidden:false,documentElement:{lang:'en'}};
+ const context=vm.createContext({document,matchMedia:q=>q.includes('767px')?mobile:motion});vm.runInContext(code,context);
+ const controller=context.run(root);await new Promise(setImmediate);return{video,button,progress,step,mobile,motion,document,controller};
 }
-test('Desktop playback advances through all four shots and crossfades back to the first',async()=>{
- const {videos,button,timers}=await harness(true);assert.equal(button.hidden,false);assert.ok(videos.every(v=>v.autoplay===false),'prepared buffers must not autoplay on load');
- for(let shot=1;shot<=4;shot++){
-  const active=(shot-1)%2;videos[active].currentTime=6;videos[active].listeners.timeupdate();await new Promise(setImmediate);
-  const next=1-active;assert.equal(videos[next].source.src,clips[shot%4].src);assert.ok(videos[next].classes.has('is-visible'));assert.ok(videos[active].classes.has('is-visible'),'old frame stays visible during fade');timers.shift()();assert.equal(videos[active].paused,true);
+test('The 767/768 breakpoint selects only the corresponding looping muted inline video',async()=>{
+ for(const width of [390,767,768,1440]){
+  const {video,button}=await harness({width});
+  assert.equal(video.source.src,video.dataset[width<768?'mobileSrc':'desktopSrc']);
+  assert.ok(video.loop&&video.muted&&video.defaultMuted&&video.autoplay&&video.playsInline);
+  assert.equal(video.paused,false);assert.equal(button.hidden,false);assert.ok(video.classes.has('is-visible'));
  }
 });
-test('Poster-only mode assigns no video sources and hides the playback control',async()=>{
- const {videos,button}=await harness(false);assert.equal(button.hidden,true);assert.ok(videos.every(v=>!v.source.src&&v.paused&&v.preload==='none'));
+test('Reduced motion loads no video and switching to it unloads the current source',async()=>{
+ const initial=await harness({reduced:true});assert.equal(initial.video.source.src,undefined);assert.equal(initial.button.hidden,true);
+ const h=await harness();h.motion.matches=true;h.motion.listeners.change();assert.equal(h.video.source.src,undefined);assert.equal(h.video.paused,true);assert.equal(h.button.hidden,true);
+ h.motion.matches=false;h.motion.listeners.change();await new Promise(setImmediate);assert.equal(h.video.paused,false);
 });
-
-test('Progress follows real clip time, switches with the active shot and resets in poster mode',async()=>{
- const {videos,steps,progress}=await harness(true);videos[0].currentTime=2.9;videos[0].listeners.timeupdate();assert.equal(progress.attributes['aria-valuenow'],'50');assert.ok(steps[0].classes.has('is-active'));
- const poster=await harness(false);assert.equal(poster.progress.attributes['aria-valuenow'],'0');assert.ok(poster.steps.every(s=>!s.classes.has('is-active')));
+test('Manual pause survives viewport and tab changes; play resumes the selected video',async()=>{
+ const h=await harness();h.button.listeners.click();assert.equal(h.video.paused,true);
+ h.mobile.matches=true;h.mobile.listeners.change();await new Promise(setImmediate);assert.equal(h.video.source.src,h.video.dataset.mobileSrc);assert.equal(h.video.paused,true);assert.equal(h.video.autoplay,false);
+ h.document.hidden=true;h.document.listeners.visibilitychange();h.document.hidden=false;h.document.listeners.visibilitychange();assert.equal(h.video.paused,true);
+ h.button.listeners.click();await new Promise(setImmediate);assert.equal(h.video.paused,false);
+ h.document.hidden=true;h.document.listeners.visibilitychange();assert.equal(h.video.paused,true);
+ h.document.hidden=false;h.document.listeners.visibilitychange();await new Promise(setImmediate);assert.equal(h.video.paused,false);
+});
+test('Progress follows real time and resets on loop; failed autoplay keeps the poster and play control',async()=>{
+ const h=await harness();h.video.currentTime=10;h.video.listeners.timeupdate();assert.equal(h.progress.attributes['aria-valuenow'],'50');
+ h.video.currentTime=0;h.video.listeners.timeupdate();assert.equal(h.progress.attributes['aria-valuenow'],'0');
+ const fail=await harness({reject:true});assert.equal(fail.video.classes.has('is-visible'),false);assert.equal(fail.button.attributes['aria-label'],'Play video');assert.equal(fail.button.hidden,false);
+ h.controller.stop();assert.equal(h.video.source.src,undefined);assert.equal(h.button.hidden,true);
 });
