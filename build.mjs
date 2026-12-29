@@ -200,6 +200,7 @@ await Promise.all([
   // src/assets; scripts/prepare-partner-assets.py writes them.
   existsSync(PARTNER_IMAGES) ? cp(PARTNER_IMAGES, new URL('images/partners/', output), { recursive: true }) : null,
   cp(new URL('./public/home/', import.meta.url), new URL('home/', output), {recursive: true}),
+  cp(new URL('./public/images/home/areas/', import.meta.url), new URL('images/home/areas/', output), {recursive: true, filter: file => !file.includes('/_originals')}),
   cp(new URL('assets/', source), new URL('assets/', output), { recursive: true }),
 ]);
 

@@ -19,6 +19,7 @@ import {existsSync, readFileSync} from 'node:fs';
 
 const assets = '/assets/home/';
 const heroMedia = '/home/hero/';
+const requestAreaImages = JSON.parse(readFileSync(new URL('../content/home/area-images.json', import.meta.url), 'utf8'));
 
 const artworkCache = new Map();
 function sharpArtwork(src, dimensions) {
@@ -102,7 +103,9 @@ export function renderHomepage(lang, t, products,siteData={}) {
       .filter(area => brand===ALL_BRANDS || areaManufacturers[area].includes(brand) || scope.some(product => inArea(product,area)))
       .map((area, index) => {
         const members = scope.filter(product => inArea(product,area));
-        const art = areaArtwork(area, scope);
+        const requestImage = requestAreaImages[area];
+        const art = areaArtwork(area, scope) || (!members.length && requestImage && (brand === ALL_BRANDS || brand === requestImage.brand)
+          ? {src: requestImage.image, width: requestImage.width, height: requestImage.height} : null);
         const names = brand === ALL_BRANDS ? areaManufacturers[area].map(manufacturerName) : [];
         const shown = names;
         const rest = names.length - shown.length;
@@ -111,7 +114,7 @@ export function renderHomepage(lang, t, products,siteData={}) {
         const href = brand === ALL_BRANDS
           ? areaRoute(lang, area)
           : brandCatalogRoute(lang, brand) + '?area=' + encodeURIComponent(area) + '#catalog-results';
-        if(!members.length)return `<article class="area-tile area-tile--request" style="--tile-index:${index}"><span class="area-tile__index" aria-hidden="true">${String(areaKeys.indexOf(area)+1).padStart(2,'0')}</span><span class="area-tile__art">${areaIcon(area)}</span><a class="area-tile__name" href="${escape(areaRoute(lang,area))}">${escape(taxonomyLabel(lang,area))}</a><span class="area-tile__brands">${areaManufacturers[area].map(manufacturerName).map(escape).join(' · ')}</span><span class="area-tile__foot"><span class="area-tile__count">${escape(onRequest(lang))}</span><button class="area-tile__go" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${lang==='ru'?'Связаться':'Contact us'} →</button></span></article>`;
+        if(!members.length)return `<article class="area-tile area-tile--request" style="--tile-index:${index}"><span class="area-tile__index" aria-hidden="true">${String(areaKeys.indexOf(area)+1).padStart(2,'0')}</span><span class="area-tile__art${art ? ' area-tile__art--product' : ''}">${art ? `<img src="${escape(art.src)}" alt="" width="${art.width}" height="${art.height}" loading="lazy" decoding="async">` : areaIcon(area)}</span>${art ? areaIcon(area) : ''}<a class="area-tile__name" href="${escape(areaRoute(lang,area))}">${escape(taxonomyLabel(lang,area))}</a><span class="area-tile__brands">${areaManufacturers[area].map(manufacturerName).map(escape).join(' · ')}</span><span class="area-tile__foot"><span class="area-tile__count">${escape(onRequest(lang))}</span><button class="area-tile__go" type="button" data-open="${CONTACT_DIALOG_ID}" aria-haspopup="dialog">${lang==='ru'?'Связаться':'Contact us'} →</button></span></article>`;
         return `<a class="area-tile${members.length?'':' area-tile--request'}" href="${escape(members.length?href:areaRoute(lang,area))}" style="--tile-index:${index}">
       <span class="area-tile__index" aria-hidden="true">${String(areaKeys.indexOf(area) + 1).padStart(2, '0')}</span>
       <span class="area-tile__art${art?.soft ? ' area-tile__art--soft' : ''}">${art ? `<img src="${escape(art.src)}" alt="" width="${art.width}" height="${art.height}" loading="lazy" decoding="async">` : areaIcon(area)}</span>

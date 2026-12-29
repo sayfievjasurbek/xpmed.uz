@@ -672,3 +672,6 @@ strong.brand-line__mark { font-size: 20px; font-weight: 400; }
 .hero-bottom-inner { justify-content: flex-end; }
 .home-mission .home-split__copy > .eyebrow { color: var(--green); font-size: 12px; letter-spacing: .2em; margin: 0 0 20px; }
 .home-mission .home-split__copy > h2 { margin: 0 0 28px; font-weight: 300; }
+
+/* Product photos use the same fixed image box as stocked area cards. */
+.area-tile--request .area-tile__art--product { display: block; flex: none; background: transparent; }

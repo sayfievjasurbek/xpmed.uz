@@ -1,0 +1,36 @@
+{
+  "urology": {
+    "brand": "bonss",
+    "product": "PKRP / PKRU resectoscope",
+    "image": "/images/home/areas/bonss-urology-resectoscope.webp",
+    "sourceUrl": "https://en.bonss.com.cn/wp-content/uploads/2023/07/UrologyGynae_RF-Plasma_BONSS_2021.08.06.pdf#page=5",
+    "sourcePage": 5,
+    "imageXref": 155,
+    "maskXref": 154,
+    "processing": "Original PDF image and native soft mask extracted; WebP quality 90. No generated imagery.",
+    "width": 1018,
+    "height": 511
+  },
+  "gynecology": {
+    "brand": "bonss",
+    "product": "MROHS hysteroscope and working sheath",
+    "image": "/images/home/areas/bonss-mrohs-hysteroscope.webp",
+    "sourceUrl": "https://en.bonss.com.cn/wp-content/uploads/2023/07/UrologyGynae_RF-Plasma_BONSS_2021.08.06.pdf#page=2",
+    "sourcePage": 2,
+    "imageXref": 40,
+    "maskXref": 39,
+    "processing": "Original PDF image and native soft mask extracted; WebP quality 90. No generated imagery.",
+    "width": 2415,
+    "height": 679
+  },
+  "pain-management": {
+    "brand": "bns",
+    "product": "RFE2-B 2-channel RF lesion generator",
+    "image": "/images/home/areas/bns-rfe2-b.webp",
+    "sourceUrl": "https://www.bnsmed.com/2-ch-rf-lesion-generator-for-pain/2-ch-rf-lesion-generator-for-pain-management.html",
+    "sourceImageUrl": "https://www.bnsmed.com/data/watermark/20200924/5f6c39c261136.jpg",
+    "processing": "Non-generative background mask only; original product details and manufacturer watermark preserved; WebP quality 90.",
+    "width": 800,
+    "height": 600
+  }
+}
